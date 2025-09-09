@@ -8,16 +8,16 @@ import {
   Text,
   Flex,
 } from '@chakra-ui/react';
+import { Toaster, toaster } from "../../components/ui/toaster"
 
 const Chat: React.FC = () => {
   const [messages, setMessages] = useState<string[]>([]);
   const [input, setInput] = useState('');
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
-  const handleSend = () => {
-    if (input.trim() === '') return;
-    setMessages([...messages, input]);
-    setInput('');
+const handleSend = () => {
+    if (input.trim() === "") return;
+
     fetch("http://localhost:3000/api/message", {
       method: "POST",
       headers: {
@@ -26,8 +26,33 @@ const Chat: React.FC = () => {
       body: JSON.stringify({ message: input }),
     })
       .then((res) => res.json())
-      .then((data) => console.log(data));
-
+      .then((data) => {
+        if (data.status === "ok") {
+          setMessages((prev) => [...prev, input]);
+          setInput("");
+        } else {
+          toaster.create({
+            title: "Error",
+            description: data.error || "Ha ocurrido un error inesperado.",
+            status: "error",
+            duration: 3000,
+            isClosable: true,
+            position: "top",
+            colorScheme: "red",
+          });
+        }
+      })
+      .catch((err) => {
+        toaster.create({
+          title: "Error de conexión",
+          description: err.message || "No se pudo conectar con el servidor.",
+          status: "error",
+          duration: 3000,
+          isClosable: true,
+          position: "top",
+          colorScheme: "red",
+        });
+      });
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -40,6 +65,7 @@ const Chat: React.FC = () => {
 
   return (
     <Flex direction="column" h="100vh" p={4} bg="gray.50">
+      <Toaster />
       <Box
         flex="1"
         overflowY="auto"

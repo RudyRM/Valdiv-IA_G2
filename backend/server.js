@@ -4,6 +4,9 @@ import cors from "cors";
 const app = express();
 const PORT = 3000;
 
+// Almacenar el último tiempo de request por IP
+const lastRequestTime = new Map();
+
 app.use(cors());
 app.use(express.json());
 
@@ -15,10 +18,31 @@ app.get("/api/ping", (req, res) => {
 // Nuevo endpoint POST para recibir mensajes
 app.post("/api/message", (req, res) => {
   const { message } = req.body;
+  const ip = req.ip; // Identificador del cliente
+  const now = Date.now();
 
+  // Validación: campo requerido
   if (!message) {
     return res.status(400).json({ error: "Se requiere el campo 'message'" });
   }
+
+  // Validación: longitud máxima
+  if (message.length > 500) {
+    return res
+      .status(400)
+      .json({ error: "El mensaje no puede superar los 500 caracteres" });
+  }
+
+  // Validación: rate limit de 3 segundos
+  const lastTime = lastRequestTime.get(ip) || 0;
+  if (now - lastTime < 3000) {
+    return res
+      .status(429)
+      .json({ error: "Debes esperar al menos 3 segundos entre mensajes" });
+  }
+
+  // Actualizar último request
+  lastRequestTime.set(ip, now);
 
   // Mostrar el mensaje en consola
   console.log("📩 Mensaje recibido:", message);
