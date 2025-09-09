@@ -92,6 +92,7 @@ const handleSend = () => {
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
           bg="white"
+          maxLength={500}
         />
         <Button colorScheme="blue" onClick={handleSend}>
           Enviar
