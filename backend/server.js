@@ -15,6 +15,14 @@ app.get("/api/ping", (req, res) => {
   res.json({ message: "pong desde backend 🚀" });
 });
 
+app.get("/api/get-ip", (req, res) => {
+  // Si hay proxy, usa x-forwarded-for, si no, usa socket.remoteAddress
+  const ip = req.headers['x-forwarded-for'] || req.socket.remoteAddress;
+  console.log("IP del cliente:", ip); //
+  res.json({ ip });
+});
+
+
 // Nuevo endpoint POST para recibir mensajes
 app.post("/api/message", (req, res) => {
   const { message } = req.body;

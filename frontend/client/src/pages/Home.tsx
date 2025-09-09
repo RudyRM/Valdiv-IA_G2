@@ -6,6 +6,8 @@ const Home: React.FC = () => {
     <div>
       <h1>Página Home</h1>
       <Link to="/chat">Ir a Chat</Link>
+      <p></p>
+      <Link to="/user">Ir a información del usuario:</Link>
     </div>
   );
 };
