@@ -1,0 +1,10 @@
+para crear la network
+
+docker network create some-network
+
+Para hacer andar la imagen de docker
+
+docker run --name valdiv-ia --network some-network -v <Donde se guarda la base de datos>:/data -d redis redis-server --save 60 1 --loglevel warning
+
+Para hacer andar el cliente de redis
+docker run -it --network some-network --rm redis redis-cli -h valdiv-ia

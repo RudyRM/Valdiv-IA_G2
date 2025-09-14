@@ -1,14 +1,23 @@
+import 'dotenv/config';
 import express from "express";
 import cors from "cors";
+import routes from './src/routes.js';
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Almacenar el último tiempo de request por IP
 const lastRequestTime = new Map();
 
 app.use(cors());
 app.use(express.json());
+
+app.use(routes);
+
+app.use((err, _req, res, _next) => {
+  console.error('Unhandled error:', err);
+  res.status(500).json({ error: 'Error interno del servidor' });
+});
 
 // GET de prueba
 app.get("/api/ping", (req, res) => {
@@ -59,5 +68,5 @@ app.post("/api/message", (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`✅ Backend corriendo en http://localhost:${PORT}`);
+  console.log(`Servidor escuchando en http://localhost:${PORT}`);
 });
