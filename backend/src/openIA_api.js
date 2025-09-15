@@ -1,5 +1,8 @@
 import 'dotenv/config';
+import dotenv from 'dotenv';
+import path from 'path';
 
+dotenv.config({ path: path.resolve('../.env') });
 const OPENAI_URL = 'https://api.openai.com/v1/chat/completions';
 const MODEL = 'gpt-5-mini'; // cambia aqui si usas otro
 
@@ -7,7 +10,7 @@ export async function askChatGPT(messages, { temperature = 0.3 } = {}) {
     // modo mock para desarrollo sin gastar tokens
   if (process.env.MOCK === 'true') {
     const last = messages.at(-1)?.content || '';
-    return `(mock) Recibí: "${last}". Ok en modo prueba.`;
+    return `Recibí: "${last}". Ok en modo prueba.`;
   }    
 
   const resp = await fetch(OPENAI_URL, {
@@ -26,7 +29,6 @@ export async function askChatGPT(messages, { temperature = 0.3 } = {}) {
     const msg = detail?.error?.message || JSON.stringify(detail);
     throw new Error(`OpenAI ${resp.status}: ${msg}`);
   }
-
   const data = await resp.json();
   return data?.choices?.[0]?.message?.content ?? 'Lo siento, no pude responder.';
 }
