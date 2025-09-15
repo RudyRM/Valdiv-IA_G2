@@ -9,50 +9,59 @@ import {
   Flex,
 } from '@chakra-ui/react';
 import { Toaster, toaster } from "../../components/ui/toaster"
+import { useNavigate } from "react-router-dom";
+
+type ChatMessage = {
+  role: 'user' | 'assistant';
+  content: string;
+};
 
 const Chat: React.FC = () => {
-  const [messages, setMessages] = useState<string[]>([]);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
-const handleSend = () => {
+  const handleSend = async () => {
     if (input.trim() === "") return;
+    setInput("");
 
-    fetch("http://localhost:3000/api/message", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ message: input }),
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.status === "ok") {
-          setMessages((prev) => [...prev, input]);
-          setInput("");
-        } else {
-          toaster.create({
-            title: "Error",
-            description: data.error || "Ha ocurrido un error inesperado.",
-            status: "error",
-            duration: 3000,
-            isClosable: true,
-            position: "top",
-            colorScheme: "red",
-          });
-        }
+    const userMessage: ChatMessage = { role: 'user', content: input };
+    setMessages(prev => [...prev, userMessage]);
+
+    // --- Enviar prompt a Ollama ---
+    const res = await fetch('http://localhost:11434/api/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'llama3:8b',
+        prompt: input,
+        stream: true
       })
-      .catch((err) => {
-        toaster.create({
-          title: "Error de conexión",
-          description: err.message || "No se pudo conectar con el servidor.",
-          status: "error",
-          duration: 3000,
-          isClosable: true,
-          position: "top",
-          colorScheme: "red",
-        });
-      });
+    });
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let text = '';
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      const chunk = decoder.decode(value, { stream: true });
+
+      for (const line of chunk.split('\n')) {
+        if (!line.trim()) continue;
+        try {
+          const obj = JSON.parse(line);
+          if (obj.response) text += obj.response;
+        } catch (e) {
+          console.error("Error parsing:", e);
+        }
+      }
+    }
+
+    // Agregar respuesta del LLM al chat
+    const assistantMessage: ChatMessage = { role: 'assistant', content: text };
+    setMessages(prev => [...prev, assistantMessage]);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -65,6 +74,13 @@ const handleSend = () => {
 
   return (
     <Flex direction="column" h="100vh" p={4} bg="gray.50">
+        <Button  
+        colorScheme={"blue"} 
+        alignSelf={"flex-end"}
+        onClick={() => setMessages([])}
+        >
+          Iniciar Nuevo Chat
+        </Button>
       <Toaster />
       <Box
         flex="1"
@@ -75,11 +91,21 @@ const handleSend = () => {
         borderRadius="md"
         bg="white"
       >
-        <VStack align="start" gap={3}>
+        <VStack align="stretch" gap={3}>
           {messages.map((msg, idx) => (
-            <Box key={idx} bg="blue.100" p={2} borderRadius="md" maxW="80%">
-              <Text>{msg}</Text>
-            </Box>
+            <Flex
+              key={idx}
+              justify={msg.role === 'user' ? 'flex-start' : 'flex-end'}
+            >
+              <Box
+                bg={msg.role === 'user' ? 'blue.100' : 'green.100'}
+                p={2}
+                borderRadius="md"
+                maxW="80%"
+              >
+                <Text whiteSpace="pre-wrap">{msg.content}</Text>
+              </Box>
+            </Flex>
           ))}
           <div ref={messagesEndRef} />
         </VStack>
