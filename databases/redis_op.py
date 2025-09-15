@@ -1,9 +1,26 @@
 import redis
+import requests
+import time
+import datetime
 
 opt_array = ['1','2','3','4','5','6','0']
+opt_yn_array = ['SI','Si','si','s','NO','No','no','n']
+type_org_array = ['Restaurantes','Negocios','Supermercados','Shopping','Plaza','Lugar turistico','Mecanicos','Salud','Mall','Otros']
 
 def spacing():
     print("=" * 30)
+
+def check_opt_yn(message):
+    while(True):
+        print(f"Si: {opt_yn_array[:4]}")
+        print(f"NO: {opt_yn_array[4:]}")
+        opt_link = input(message)
+        if opt_link in opt_yn_array[:4]:
+            return True
+        elif opt_link in opt_yn_array[4:]:
+            return False
+        else:
+            print("ERROR! opcion incorrecta")
 
 def redis_conection():
     #Establece coneccion
@@ -26,17 +43,53 @@ def redis_conection():
 
     return r
 
+def ping_http(url, timeout=5):
+    """
+    Verifica si una página web responde (HTTP ping)
+    """
+    if not url.startswith(('http://', 'https://')):
+        url = 'https://' + url
+    
+    try:
+        start_time = time.time()
+        response = requests.get(url, timeout=timeout)
+        end_time = time.time()
+        
+        response_time = (end_time - start_time) * 1000  # En milisegundos
+        
+        if response.status_code == 200:
+            print(f"✓ {url} responde - Status: {response.status_code} - Tiempo: {response_time:.2f}ms")
+            return True
+        else:
+            print(f"⚠ {url} responde con status: {response.status_code}")
+            return False
+            
+    except requests.exceptions.Timeout:
+        print(f"✗ Timeout al acceder a {url}")
+        return False
+    except requests.exceptions.ConnectionError:
+        print(f"✗ Error de conexión a {url}")
+        return False
+    except requests.exceptions.RequestException as e:
+        print(f"✗ Error al acceder a {url}: {e}")
+        return False
 
-def add_place(name, street, type_org, days, opening, closing, description):
+
+def add_place(name, street, type_org, days, opening, closing,link, description):
     spacing()
     r = redis_conection()
     # Codigo de subida va aqui
+    date_update = datetime.datetime.now()
+    date_update = date_update.strftime("%d/%m/%y - %H:%M:%S")
+
     r.hset(f'local:{name}','calle',street)
     r.hset(f'local:{name}','tipo_local',type_org)
     r.hset(f'local:{name}','dias',days)
     r.hset(f'local:{name}','apertura',opening)
     r.hset(f'local:{name}','cierre',closing)
+    r.hset(f'local:{name}','links',link)
     r.hset(f'local:{name}','descripcion',description)
+    r.hset(f'local:{name}','update',str(date_update))
 
 
 def mod_place():
@@ -171,24 +224,73 @@ if __name__ == "__main__":
         opt = int(opt)
 
         match(opt):
-            case 1:
-                name        = input("Nombre             : ")
+            case 1: #Agrega un nuevo local
+                #Agrega nombre
+                name        = input("\nNombre                         : ")
+
+                #Agrega Calle
+                street      = input("\nCalle                          : ")
+                
+                #Agrega tipo de local
 
 
-                street      = input("Calle              : ")
+                check_type = True
+                while(check_type):
+                    print("\nSeleccione uno de los siguientes tipos:")
+                    for i in range(0,len(type_org_array)):
+                        print(f"{i+1}.-{type_org_array[i]}")
+                    opt_type = input("Ingrese tipo: ")
+                    try:
+                        type_org = type_org_array[int(opt_type) - 1]
+                        check_type = False
+                    except:
+                        print("ERROR! opcion incorrecta")
+
+                #Agrega dias en los que esta abierto el local
+                days        = input("\Dias abierto                   : ")
+
+                #Agrega la hora a la que abre
+                opening     = input("\Hora de apertura               : ")
+
+                #Agrega la hora a la que se ciera
+                closing     = input("Hora de cierre                 : ")
+
+                #Agrega links, preguntando si quiere o no agregarlos
+                
+                link_array = []
+
+                message     =       "¿Desea agregar link?(Si/No)    :"
+                check_add_link = check_opt_yn(message)
+                
+                while(check_add_link):
+                    link = input("Ingrese link      : ")
+                    check_link = ping_http(link)
+
+                    if check_link:
+                        print("Link encontrado")
+                        link_array.append(link)
+                        message = "Desea agregar otro link?(Si/No)   : "
+                        check_add_link = check_opt_yn(message)
+
+                    else:
+                        print("ERROR! Link no encontrado")
+                        message = "¿Cancelar?(Si/No)   : "
+                        check_add_link = check_opt_yn(message)
+                    
+                if len(link_array) != 0:
+                    aux_str = ""
+                    for i in link_array:
+                        aux_str = aux_str + i + ","
+                    link = aux_str[:-1]
+                else:
+                    link = "No link"
+
+                    
 
 
-                type_org    = input("Tipo de local      : ")
+                
 
-
-                days        = input("Dias abierto       : ")
-
-
-                opening     = input("Hora de apertura   : ")
-
-
-                closing     = input("Hora de cierre     : ")
-
+                #Agrega descripcion
                 check_len = True
                 while(check_len):
                     description = input("Descripcion breve  : ")
@@ -197,9 +299,8 @@ if __name__ == "__main__":
                     else:
                         check_len = False
 
-                add_place(name,street,type_org,days,opening,closing,description)
-                
-                
+                add_place(name,street,type_org,days,opening,closing,link,description)
+
             case 2:
                 spacing()
                 print()
