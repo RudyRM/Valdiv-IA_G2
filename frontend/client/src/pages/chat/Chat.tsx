@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useNavigate } from "react-router-dom";
 import {
   Box,
   Button,
@@ -65,6 +66,14 @@ const handleSend = () => {
 
   return (
     <Flex direction="column" h="100vh" p={4} bg="gray.50">
+      <Button  
+        colorScheme={"blue"} 
+        alignSelf={"flex-end"}
+        onClick={() => setMessages([])}
+        >
+          Iniciar Nuevo Chat
+        </Button>
+
       <Toaster />
       <Box
         flex="1"
