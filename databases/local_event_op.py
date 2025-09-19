@@ -5,13 +5,15 @@ import datetime
 from pymongo.mongo_client import MongoClient
 from pymongo.server_api import ServerApi
 
-opt_array = ['1','2','3','4','5','6','0']
+opt_array = ['1','2','3','4','5','6','7','8','9','10','11','12','13','14', '0']
 opt_yn_array = ['SI','Si','si','s','NO','No','no','n']
 type_org_array = ['Restaurantes','Negocios','Supermercados','Shopping','Plaza','Lugar turistico','Mecanicos','Salud','Mall','Otros']
 
+##Separador
 def spacing():
     print("=" * 30)
 
+##Conectarse a la base de datos en mongoDB (Sacado de la pagina oficial)
 def connect_mongo():
     uri = "mongodb+srv://Admin:admin123098@valdiv-ia.cgyloye.mongodb.net/?retryWrites=true&w=majority&appName=Valdiv-IA"
     # Create a new client and connect to the server
@@ -32,7 +34,7 @@ def connect_mongo():
         return None
     
 
-
+##Checkea si o no con distintas pociones
 def check_opt_yn(message):
     while(True):
         print(f"Si: {opt_yn_array[:4]}")
@@ -45,7 +47,7 @@ def check_opt_yn(message):
         else:
             print("ERROR! opcion incorrecta")
 
-
+##Hace ping a la pagina para ver si es una pagina real
 def ping_http(url, timeout=5):
     """
     Verifica si una página web responde (HTTP ping)
@@ -79,7 +81,7 @@ def ping_http(url, timeout=5):
 
 
 ## Agrega una local a la base de datos
-def add_place(name, street, type_org, days, opening, closing,link, description):
+def add_place(name, id, street, type_org, days, opening, closing,link, description):
     spacing()
 
     db = connect_mongo()
@@ -94,6 +96,7 @@ def add_place(name, street, type_org, days, opening, closing,link, description):
         data_local = {
             "tipo"          : "local",
             "nombre_local"  : name,
+            "id_local"      : id,
             "calle"         : street,
             "tipo_local"    : type_org,
             "dias"          : days,
@@ -112,12 +115,12 @@ def add_place(name, street, type_org, days, opening, closing,link, description):
 
     
 
-
+## Modifica el local(Hacer solo si no se quiere guardare una version anterior del dato)
 def mod_place():
     spacing()
 
 
-
+## Agrega un evento a la base de datos
 def add_event(name, street, days, opening, closing,link, description):
     spacing()
 
@@ -151,11 +154,11 @@ def add_event(name, street, days, opening, closing,link, description):
 
     
 
-
+## Modifica el evento(Hacer solo si no se quiere guardare una version anterior del dato)
 def mod_event():
     spacing()
 
-
+## Muestra todo, locales y eventos
 def print_all():
     spacing()
 
@@ -167,7 +170,8 @@ def print_all():
     if local_count > 0:
         local_list= collection.find()
         count = 1
-        print("\nLista de locales:")
+        print(f"\nCantidad de locales: {local_count}")
+        print("Lista de locales:")
         for i in local_list:
             print(f"{count} : {i}")
             count += 1
@@ -183,6 +187,7 @@ def print_all():
     if evento_count > 0:
         evento_list= collection.find()
         count = 1
+        print(f"\nCantidad de eventos: {evento_count}")
         print("\nLista de eventos:")
         for i in evento_list:
             print(f"{count} : {i}")
@@ -190,35 +195,220 @@ def print_all():
     else:
         print("\nNo se encontraron eventos")
 
-    
-    
-
-
-def delete_all():
+## Muestra todos los locales
+def print_all_places():
     spacing()
+    db = connect_mongo()
+
+    collection = db['Locales']
+
+    local_count= collection.count_documents({})
+    if local_count > 0:
+        local_list= collection.find()
+        count = 1
+        print(f"\nCantidad de locales: {local_count}")
+        print("Lista de locales:")
+        for i in local_list:
+            print(f"{count} : {i}")
+            count += 1
+    else:
+        print("\nNo se encontraron locales")
+
+## Muestra todos los locales que tengan el mismo nombre
+def print_place(name):
+    spacing()
+    db = connect_mongo()
+
+    collection = db['Locales']
+
+    filter_place = {"nombre_local" : name}
+
+    local_count= collection.count_documents(filter_place)
+    if local_count > 0:
+        local_list= collection.find(filter_place)
+        count = 1
+        print(f"\nCantidad de instancias del local: {local_count}")
+        print("Lista de instancias del local:")
+        for i in local_list:
+            print(f"{count} : {i}")
+            count += 1
+    else:
+        print("\nNo se encontraron instancias del local")
+
+## Muestra todos los eventos
+def print_all_events():
+    spacing()
+
+    db = connect_mongo()
+
+    collection = db['Eventos']
+
+    evento_count= collection.count_documents({})
+    evento_list= collection.find()
+    count = 1
+
+    if evento_count > 0:
+        evento_list= collection.find()
+        count = 1
+        print(f"\nCantidad de eventos: {evento_count}")
+        print("\nLista de eventos:")
+        for i in evento_list:
+            print(f"{count} : {i}")
+            count += 1
+    else:
+        print("\nNo se encontraron eventos")
+
+## Muestra todos los eventos que tienen el mismo nombre
+def print_event(name):
+    spacing()
+
+    db = connect_mongo()
+
+    collection = db['Eventos']
+
+    filter_event = {"nombre_evento" : name}
+
+    evento_count= collection.count_documents(filter_event)
+    count = 1
+
+    if evento_count > 0:
+        evento_list= collection.find(filter_event)
+        count = 1
+        print(f"\nCantidad de instancias del evento: {evento_count}")
+        print("\nLista de instancias de evento:")
+        for i in evento_list:
+            print(f"{count} : {i}")
+            count += 1
+    else:
+        print("\nNo se encontraron instancias de evento")
+
+
+
+## Borra todo, locales y eventos
+def delete_all():
+    db = connect_mongo()
+    collection = db['Locales']
+
+    print("\nBorrando locales")
+
+    try:
+        result = collection.delete_many({})
+        if result.deleted_count == 0:
+            print("No hay locales para eliminar")
+        else:
+            print(f"\nSe han borrado {result.deleted_count} locales")
+    except:
+        print("ERROR! no se ha podido eliminar locales")
+
+    collection = db['Eventos']
+
+    print("\nBorrando eventos")
+
+    try:
+        result = collection.delete_many({})
+        if result.deleted_count == 0:
+            print("No hay eventos para eliminar")
+        else:
+            print(f"\nSe han borrado {result.deleted_count} eventos")
+    except:
+        print("ERROR! no se ha podido eliminar eventos")
+
+## Borra todos los locales
+def delete_all_places():
+    spacing()
+
+    db = connect_mongo()
+    collection = db['Locales']
+
+    print("\nBorrando locales")
+
+    try:
+        result = collection.delete_many({""})
+        if result.deleted_count == 0:
+            print("No hay locales para eliminar")
+        else:
+            print(f"\nSe han borrado {result.deleted_count} locales")
+    except:
+        print("ERROR! no se ha podido eliminar locales")
+
+## Borra todos los lugares que tengan el nombre ingresado
+def delete_place(name):
+    spacing()
+    db = connect_mongo()
+    collection = db['Locales']
+
+    print("\nBorrando locales")
+
+    try:
+        result = collection.delete_many({"nombre_local": name})
+        if result.deleted_count == 0:
+            print("No se encontro el local")
+        else:
+            print(f"\nSe han borrado {result.deleted_count} instancias del local")
+    except:
+        print("ERROR! no se ha podido eliminar local")
+
+## Borra todos los eventos
+def delete_all_events():
+    spacing()
+
+    db = connect_mongo()
+    collection = db['Eventos']
+
+    print("\nBorrando eventos")
+
+    try:
+        result = collection.delete_many({})
+        if result.deleted_count == 0:
+            print("No hay eventos para eliminar")
+        else:
+            print(f"\nSe han borrado {result.deleted_count} eventos")
+    except:
+        print("ERROR! no se ha podido eliminar eventos")
+
+## Borra todos los eventos que tengan el nombre ingresado
+def delete_event(name):
+    spacing()
+
+    db = connect_mongo()
+    collection = db['Eventos']
+
+    print("\nBorrando eventos")
+
+    try:
+        result = collection.delete_many({"nombre_evento" : name})
+        if result.deleted_count == 0:
+            print("No se encontro el local")
+        else:
+            print(f"\nSe han borrado {result.deleted_count} instancias del event")
+    except:
+        print("ERROR! no se ha podido eliminar evento")
     
-
-
-
-
+## Funcion principal y menu    
 if __name__ == "__main__":
     
     check = True
-
-    
 
     while(check):
         spacing()
         print()
         print("Opciones menu:")
-        print("1.- Agregar lugar")
-        print("2.- Agregar evento")
-        print("3.- Modificar lugar")
-        print("4.- Modificar evento")
-        print("5.- Mostrar todo")
-        print("6.- Eliminar todo")
-        print()
-        print("0.- Salir")
+        print("\n1.-  Agregar local")
+        print("2.-  Agregar evento")
+        print("3.-  Modificar local")
+        print("4.-  Modificar evento")
+        print("\n5.-  Mostrar todo")
+        print("6.-  Mostrar todos los locales")
+        print("7.-  Mostrar local")
+        print("8.-  Mostrar todos los eventos")
+        print("9.-  Mostrar evento")
+        print("\n10.- Eliminar todo")
+        print("11.- Eliminar todos los locales")
+        print("12.- Eliminar local")
+        print("13.- Eliminar todos los eventos")
+        print("14.- Eliminar evento")
+
+        print("\n0.- Salir")
 
         opt = input("Ingrese opcion: ")
         check_opt = True
@@ -364,31 +554,59 @@ if __name__ == "__main__":
 
                 add_event(name, street, days, opening, closing,link, description)
 
-            case 3:
+            case 3: #Modifica local
                 spacing()
                 print()
                 print("⚠️ EN CONSTRUCCION ⚠️")
                 print()
                 spacing()
                 
-            case 4:
+            case 4: #Modifica evento
                 spacing()
                 print()
                 print("⚠️ EN CONSTRUCCION ⚠️")
                 print()
                 spacing()
                 
-            case 5:
+            case 5: # Muestra todo
                 print_all()
                 
-            case 6:
+            case 6: # Muestra todos los locales
+                print_all_places()
+            
+            case 7: # Muestra los locales que tengan el mismo nombre
                 spacing()
-                print()
-                print("⚠️ EN CONSTRUCCION ⚠️")
-                print()
+                name = input("Ingrese nombre del local :")
+                print_place(name)
+            
+
+            case 8: # Muestra todos los eventos
+                print_all_events
+
+            case 9: # Muestra eventos que tengan el mismo nombre
                 spacing()
+                name = input("Ingrese nombre del evento :")
+                print_event(name)
+
+            case 10: # Elimina todos los elementos
+                delete_all()
                 
-                
+            case 11: # Elimina todos los locales
+                delete_all_places()
+
+            case 12: # Elimina los locales que tengan el mismo ingresado
+                spacing()
+                name = input("Ingrese nombre del local que quiere eliminar :")
+                delete_place(name)
+
+            case 13: # Elimina todos los eventos
+                delete_all_events()
+
+            case 14: # Elimina los eventos que tenga el mismo nombre ingresado
+                spacing()
+                name = input("Ingrese nombre del evento que quiere eliminar :")
+                delete_event(name)
+
             case 0:
                 spacing()
                 print()
