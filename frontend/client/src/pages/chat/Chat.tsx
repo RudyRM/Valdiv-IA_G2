@@ -1,58 +1,81 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Box, Button, Input, VStack, HStack, Text, Flex } from '@chakra-ui/react';
 import { Toaster, toaster } from "../../components/ui/toaster";
+import { ErrorCode, ErrorMessages } from "../../../../../shared/errors";
 
 type ChatMsg = { role: 'user' | 'assistant'; content: string };
 
-const API_URL = 'http://localhost:3000'; // opcional .env
+const API_URL =  import.meta.env.VITE_API_URL;
+const MAX_CHARS = parseInt(import.meta.env.VITE_MAX_CHARS);
 
 const Chat: React.FC = () => {
-  const [messages, setMessages] = useState<ChatMsg[]>([]);
+  const [messages, setMessages] = useState<ChatMsg[]>([
+    { role: "assistant", content: "¡Hola! 👋 Soy tu asistente, ¿en qué puedo ayudarte hoy?" }
+  ]);
   const [input, setInput] = useState('');
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const [isSending, setIsSending] = useState(false);
+const handleSend = async () => {
+  const text = input.trim();
+  if (!text || isSending) return;
 
-  const handleSend = async () => {
-    const text = input.trim();
-    if (!text) return;
+  // agrega el mensaje del usuario
+  setMessages((prev) => [...prev, { role: 'user', content: text }]);
+  setInput('');
+  setIsSending(true);
 
-    // Pinta de inmediato el mensaje del usuario
-    setMessages((prev) => [...prev, { role: 'user', content: text }]);
-    setInput('');
+  try {
+    const res = await fetch(`${API_URL}/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text }),
+    });
 
+    const payloadText = await res.text();
+    let data: any = null;
     try {
-      const res = await fetch(`${API_URL}/chat`, {  // <-- sin /api/message
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text }),
-      });
-      const data = await res.json();
-
-      // Opción A (devuelve {status, reply})
-      if (data.status === 'ok') {
-        setMessages((prev) => [...prev, { role: 'assistant', content: data.reply || '(sin respuesta)' }]);
-      } else if (data.reply) {
-        // Opción B (devuelve {reply})
-        setMessages((prev) => [...prev, { role: 'assistant', content: data.reply }]);
-      } else {
-        throw new Error(data.error || 'Respuesta inválida del servidor');
-      }
-    } catch (err: any) {
-      toaster.create({
-        title: 'Error',
-        description: err.message || 'No se pudo conectar con el servidor.',
-        status: 'error',
-        duration: 3000,
-        isClosable: true,
-        position: 'top',
-        colorScheme: 'red',
-      });
-      // Reversa si quieres eliminar el último "user" cuando hay error:
-      // setMessages((prev) => prev.slice(0, -1));
+      data = payloadText ? JSON.parse(payloadText) : null;
+    } catch {
+      // si el servidor devolvió basura, lo tratamos como error
+      data = null;
     }
-  };
+
+    // Caso 1: error HTTP (400, 500, etc.)
+    if (!res.ok) {
+      const msg = data?.error || `Error HTTP ${res.status}`;
+      setMessages((prev) => [...prev, { role: 'assistant', content: `⚠️ ${msg}` }]);
+      return;
+    }
+
+    // Caso 2: backend respondió con { status:"error" }
+    if (data?.status === 'error') {
+      const code = data?.code ? ` (${data.code})` : '';
+      const msg = data?.error || 'Error desconocido';
+      setMessages((prev) => [...prev, { role: 'assistant', content: `⚠️ ${msg}${code}` }]);
+      return;
+    }
+
+    // Caso 3: respuesta normal
+    setMessages((prev) => [
+      ...prev,
+      { role: 'assistant', content: data?.reply || '(sin respuesta)' },
+    ]);
+  } catch (e: any) {
+    // Errores de red o de conexión
+    setMessages((prev) => [
+      ...prev,
+      { role: 'assistant', content: '⚠️ No se pudo conectar con el servidor.' },
+    ]);
+  } finally {
+    setIsSending(false);
+  }
+};
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') handleSend();
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (!isSending) handleSend();
+    }
   };
 
   useEffect(() => {
@@ -82,18 +105,33 @@ const Chat: React.FC = () => {
       </Box>
 
       <HStack gap={2}>
-        <Input
-          placeholder="Escribe un mensaje..."
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={handleKeyDown}
-          bg="white"
-          maxLength={500}
-        />
-        <Button colorScheme="blue" onClick={handleSend}>Enviar</Button>
+        <VStack align="start" flex="1">
+          <Input
+            placeholder="Escribe un mensaje..."
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={handleKeyDown}
+            bg="white"
+            maxLength={MAX_CHARS}                 // límite duro en el input
+            disabled={isSending}
+            aria-busy={isSending}
+          />
+          <Text fontSize="sm" color={input.length > MAX_CHARS ? "red.500" : "gray.500"}>
+            {input.length} / {MAX_CHARS}
+          </Text>
+        </VStack>
+
+        <Button
+          colorScheme="blue"
+          onClick={handleSend}
+          disabled={isSending || !input.trim() || input.length > MAX_CHARS}
+          loading={isSending}
+          loadingText="Enviando…"
+        >
+          Enviar
+        </Button>
       </HStack>
     </Flex>
   );
 };
-
 export default Chat;
