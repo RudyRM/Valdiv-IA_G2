@@ -10,7 +10,6 @@ import {
   Flex,
 } from '@chakra-ui/react';
 import { Toaster, toaster } from "../../components/ui/toaster"
-import { useNavigate } from "react-router-dom";
 
 type ChatMessage = {
   role: 'user' | 'assistant';
