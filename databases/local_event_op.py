@@ -5,9 +5,9 @@ import datetime
 from pymongo.mongo_client import MongoClient
 from pymongo.server_api import ServerApi
 
-opt_array = ['1','2','3','4','5','6','7','8','9','10','11','12','13','14', '0']
-opt_yn_array = ['SI','Si','si','s','NO','No','no','n']
-type_org_array = ['Restaurantes','Negocios','Supermercados','Shopping','Plaza','Lugar turistico','Mecanicos','Salud','Mall','Otros']
+opt_array       = ['1','2','3','4','5','6','7','8','9','10','11','12','13','14', '0']
+opt_yn_array    = ['SI','Si','si','s','NO','No','no','n']
+type_org_array  = ['Restaurantes','Negocios','Supermercados','Shopping','Plaza','Lugar turistico','Mecanicos','Salud','Mall','Otros']
 
 ##Separador
 def spacing():
@@ -78,10 +78,24 @@ def ping_http(url, timeout=5):
     except requests.exceptions.RequestException as e:
         print(f"✗ Error al acceder a {url}: {e}")
         return False
+    
+def upload_mod(data,collection_name):
+
+    db = connect_mongo()
+    collection = db[collection_name]
+
+    try:
+        print("\nSubiendo dato modificado")
+        collection.insert_one(data)
+        print("Subida data modificada")
+    except Exception as e:
+        print(f"ERROR! {e}")
+
+
 
 
 ## Agrega una local a la base de datos
-def add_place(name, id, street, type_org, days, opening, closing,link, description):
+def add_place(data_local):
     spacing()
 
     db = connect_mongo()
@@ -89,39 +103,71 @@ def add_place(name, id, street, type_org, days, opening, closing,link, descripti
     try:
         collection = db['Locales']
         print("Se encontro coleccion")
-
-        date_update = datetime.datetime.now()
-        date_update = date_update.strftime("%d/%m/%y - %H:%M:%S")
-
-        data_local = {
-            "tipo"          : "local",
-            "nombre_local"  : name,
-            "id_local"      : id,
-            "calle"         : street,
-            "tipo_local"    : type_org,
-            "dias"          : days,
-            "apertura"      : opening,
-            "cierre"        : closing,
-            "links"         : link,
-            "descripcion"   : description,
-            "update"        : str(date_update)
-        }
-
         collection.insert_one(data_local)
         print("Se ha subido los datos")
-    except:
-        print("ERROR! no se encontro coleccion")
+    except Exception as e:
+        print(f"ERROR! {e}")
     
 
     
 
 ## Modifica el local(Hacer solo si no se quiere guardare una version anterior del dato)
-def mod_place():
+def mod_place(name):
     spacing()
+
+    db = connect_mongo()
+
+    collection = db['Locales']
+
+    filter_place = {'nombre_local': name}
+    latest_place = collection.find_one(filter_place,sort = [("_id", -1)])
+
+    if len(latest_place) > 0:
+        for i in latest_place:
+            if i != "_id" and i != "update" and i != "tipo":
+                print(f"{i} : {latest_place[i]}")
+
+                message = f"\n¿Desea modificar {i}?: "
+                check_yn = check_opt_yn(message)
+
+                #mira si se quiere modificar el elemento
+                if check_yn:
+                    # mira si la opcion a modificar es el tipo de local
+                    if i == "tipo_local":
+                        check_type = True
+                        while(check_type):
+                            print("\nSeleccione uno de los siguientes tipos:")
+                            for i in range(0,len(type_org_array)):
+                                print(f"{i+1}.-{type_org_array[i]}")
+                            opt_type = input("Ingrese tipo: ")
+                            try:
+                                type_org = type_org_array[int(opt_type) - 1]
+                                check_type = False
+                            except:
+                                print("ERROR! opcion incorrecta")
+                        latest_place["tipo_local"] = type_org
+                    else:    
+                        new_value = input("Ingrese nuevo valor: ")
+                        latest_place[i] = new_value
+                
+        date_update = datetime.datetime.now()
+        date_update = date_update.strftime("%d/%m/%y - %H:%M:%S")
+
+        latest_place["update"] = str(date_update)
+        del latest_place["_id"]
+
+        upload_mod(latest_place, "Locales")
+
+    else:
+        print("ERROR! No se encontro elemento")
+
+    
+
+
 
 
 ## Agrega un evento a la base de datos
-def add_event(name, street, days, opening, closing,link, description):
+def add_event(data_evento):
     spacing()
 
     db = connect_mongo()
@@ -129,34 +175,49 @@ def add_event(name, street, days, opening, closing,link, description):
     try:
         collection = db['Eventos']
         print("Se encontro coleccion")
-
-        date_update = datetime.datetime.now()
-        date_update = date_update.strftime("%d/%m/%y - %H:%M:%S")
-
-
-        data_evento = {
-            "tipo"          : "evento",
-            "nombre_evento" : name,
-            "lugar"         : street,
-            "Fechas"        : days,
-            "apertura"      : opening,
-            "cierre"        : closing,
-            "links"         : link,
-            "descripcion"   : description,
-            "update"        : str(date_update)
-            }
-        
         collection.insert_one(data_evento)
         print("Se ha subido los datos")
-    except:
-        print("ERROR! no se encontro coleccion")
+    except Exception as e:
+        print(f"ERROR! {e}")
     
 
     
 
 ## Modifica el evento(Hacer solo si no se quiere guardare una version anterior del dato)
-def mod_event():
+def mod_event(name):
     spacing()
+
+    db = connect_mongo()
+
+    collection = db['Eventos']
+
+    filter_event = {'nombre_evento': name}
+    latest_event = collection.find_one(filter_event,sort = [("_id", -1)])
+
+    if len(latest_event) > 0:
+        for i in latest_event:
+            if i != "_id" and i != "update" and i != "tipo":
+                print(f"{i} : {latest_event[i]}")
+
+                message = f"\n¿Desea modificar {i}?: "
+                check_yn = check_opt_yn(message)
+
+                #mira si se quiere modificar el elemento
+                if check_yn:
+                    new_value = input("Ingrese nuevo valor: ")
+                    latest_event[i] = new_value
+                
+        date_update = datetime.datetime.now()
+        date_update = date_update.strftime("%d/%m/%y - %H:%M:%S")
+
+        latest_event["update"] = str(date_update)
+        del latest_event["_id"]
+
+        upload_mod(latest_event, "Eventos")
+    else:
+        print("ERROR! No se encontro elemento")
+
+        
 
 ## Muestra todo, locales y eventos
 def print_all():
@@ -297,8 +358,8 @@ def delete_all():
             print("No hay locales para eliminar")
         else:
             print(f"\nSe han borrado {result.deleted_count} locales")
-    except:
-        print("ERROR! no se ha podido eliminar locales")
+    except Exception as e:
+        print(f"ERROR! {e}")
 
     collection = db['Eventos']
 
@@ -310,8 +371,8 @@ def delete_all():
             print("No hay eventos para eliminar")
         else:
             print(f"\nSe han borrado {result.deleted_count} eventos")
-    except:
-        print("ERROR! no se ha podido eliminar eventos")
+    except Exception as e:
+        print(f"ERROR! {e}")
 
 ## Borra todos los locales
 def delete_all_places():
@@ -328,8 +389,8 @@ def delete_all_places():
             print("No hay locales para eliminar")
         else:
             print(f"\nSe han borrado {result.deleted_count} locales")
-    except:
-        print("ERROR! no se ha podido eliminar locales")
+    except Exception as e:
+        print(f"ERROR! {e}")
 
 ## Borra todos los lugares que tengan el nombre ingresado
 def delete_place(name):
@@ -345,8 +406,8 @@ def delete_place(name):
             print("No se encontro el local")
         else:
             print(f"\nSe han borrado {result.deleted_count} instancias del local")
-    except:
-        print("ERROR! no se ha podido eliminar local")
+    except Exception as e:
+        print(f"ERROR! {e}")
 
 ## Borra todos los eventos
 def delete_all_events():
@@ -363,8 +424,8 @@ def delete_all_events():
             print("No hay eventos para eliminar")
         else:
             print(f"\nSe han borrado {result.deleted_count} eventos")
-    except:
-        print("ERROR! no se ha podido eliminar eventos")
+    except Exception as e:
+        print(f"ERROR! {e}")
 
 ## Borra todos los eventos que tengan el nombre ingresado
 def delete_event(name):
@@ -495,7 +556,25 @@ if __name__ == "__main__":
                     else:
                         check_len = False
 
-                add_place(name,street,type_org,days,opening,closing,link,description)
+                date_update = datetime.datetime.now()
+                date_update = date_update.strftime("%d/%m/%y - %H:%M:%S")
+
+
+                data_local = {
+                    "tipo"          : "local",
+                    "nombre_local"  : name,
+                    "calle"         : street,
+                    "tipo_local"    : type_org,
+                    "dias"          : days,
+                    "apertura"      : opening,
+                    "cierre"        : closing,
+                    "links"         : link,
+                    "descripcion"   : description,
+                    "update"        : str(date_update)
+                }
+
+                add_place(data_local)
+                print(f"Agregado local ({date_update})")
 
             case 2: #Agrega nuevo evento
                 #Agrega nombre
@@ -552,21 +631,35 @@ if __name__ == "__main__":
                     else:
                         check_len = False
 
-                add_event(name, street, days, opening, closing,link, description)
+                
+                    date_update = datetime.datetime.now()
+                    date_update = date_update.strftime("%d/%m/%y - %H:%M:%S")
+
+
+                    data_evento = {
+                        "tipo"          : "evento",
+                        "nombre_evento" : name,
+                        "lugar"         : street,
+                        "Fechas"        : days,
+                        "apertura"      : opening,
+                        "cierre"        : closing,
+                        "links"         : link,
+                        "descripcion"   : description,
+                        "update"        : str(date_update)
+                    }
+
+                add_event(data_evento)
+                print(f"Agregado evento ({date_update})")
 
             case 3: #Modifica local
                 spacing()
-                print()
-                print("⚠️ EN CONSTRUCCION ⚠️")
-                print()
-                spacing()
+                name = input("Ingrese nombre del local: ")
+                mod_place(name)
                 
             case 4: #Modifica evento
                 spacing()
-                print()
-                print("⚠️ EN CONSTRUCCION ⚠️")
-                print()
-                spacing()
+                name = input("Ingrese nombre del evento: ")
+                mod_event(name)
                 
             case 5: # Muestra todo
                 print_all()
