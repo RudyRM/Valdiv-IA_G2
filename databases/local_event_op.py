@@ -32,7 +32,6 @@ def connect_mongo():
     except:
         print("ERROR! No se encontro base de datos")
         return None
-    
 
 ##Checkea si o no con distintas pociones
 def check_opt_yn(message):
@@ -88,11 +87,10 @@ def upload_mod(data,collection_name):
         print("\nSubiendo dato modificado")
         collection.insert_one(data)
         print("Subida data modificada")
+        return {"estado" : True}
     except Exception as e:
         print(f"ERROR! {e}")
-
-
-
+        return {"estado" : e}
 
 ## Agrega una local a la base de datos
 def add_place(data_local):
@@ -105,11 +103,10 @@ def add_place(data_local):
         print("Se encontro coleccion")
         collection.insert_one(data_local)
         print("Se ha subido los datos")
+        return True
     except Exception as e:
         print(f"ERROR! {e}")
-    
-
-    
+        return False
 
 ## Modifica el local(Hacer solo si no se quiere guardare una version anterior del dato)
 def mod_place(name):
@@ -156,15 +153,11 @@ def mod_place(name):
         latest_place["update"] = str(date_update)
         del latest_place["_id"]
 
-        upload_mod(latest_place, "Locales")
+        check = upload_mod(latest_place, "Locales")
+        return check
 
     else:
         print("ERROR! No se encontro elemento")
-
-    
-
-
-
 
 ## Agrega un evento a la base de datos
 def add_event(data_evento):
@@ -177,11 +170,10 @@ def add_event(data_evento):
         print("Se encontro coleccion")
         collection.insert_one(data_evento)
         print("Se ha subido los datos")
+        return True
     except Exception as e:
         print(f"ERROR! {e}")
-    
-
-    
+        return False
 
 ## Modifica el evento(Hacer solo si no se quiere guardare una version anterior del dato)
 def mod_event(name):
@@ -213,7 +205,8 @@ def mod_event(name):
         latest_event["update"] = str(date_update)
         del latest_event["_id"]
 
-        upload_mod(latest_event, "Eventos")
+        check = upload_mod(latest_event, "Eventos")
+        return check
     else:
         print("ERROR! No se encontro elemento")
 
@@ -222,6 +215,10 @@ def mod_event(name):
 ## Muestra todo, locales y eventos
 def print_all():
     spacing()
+
+    all_elements = {
+        "locales"   : "",
+        "eventos"   : ""}
 
     db = connect_mongo()
 
@@ -236,6 +233,7 @@ def print_all():
         for i in local_list:
             print(f"{count} : {i}")
             count += 1
+        all_elements["locales"] = local_list
     else:
         print("\nNo se encontraron locales")
     
@@ -253,8 +251,11 @@ def print_all():
         for i in evento_list:
             print(f"{count} : {i}")
             count += 1
+        all_elements["eventos"] = evento_list
     else:
         print("\nNo se encontraron eventos")
+
+    return all_elements
 
 ## Muestra todos los locales
 def print_all_places():
@@ -272,8 +273,11 @@ def print_all_places():
         for i in local_list:
             print(f"{count} : {i}")
             count += 1
+        
+        return {"locales" : local_list}
     else:
         print("\nNo se encontraron locales")
+        return {"locales" : ""}
 
 ## Muestra todos los locales que tengan el mismo nombre
 def print_place(name):
@@ -293,8 +297,10 @@ def print_place(name):
         for i in local_list:
             print(f"{count} : {i}")
             count += 1
+        return {"locales" : local_list}
     else:
         print("\nNo se encontraron instancias del local")
+        return {"locales" : ""}
 
 ## Muestra todos los eventos
 def print_all_events():
@@ -316,8 +322,10 @@ def print_all_events():
         for i in evento_list:
             print(f"{count} : {i}")
             count += 1
+        return  {"eventos" : evento_list}
     else:
         print("\nNo se encontraron eventos")
+        return {"eventos" : ""}
 
 ## Muestra todos los eventos que tienen el mismo nombre
 def print_event(name):
@@ -340,8 +348,10 @@ def print_event(name):
         for i in evento_list:
             print(f"{count} : {i}")
             count += 1
+        return {"evento" : evento_list}
     else:
         print("\nNo se encontraron instancias de evento")
+        return {"evento" : ""}
 
 
 
@@ -360,6 +370,7 @@ def delete_all():
             print(f"\nSe han borrado {result.deleted_count} locales")
     except Exception as e:
         print(f"ERROR! {e}")
+        return e
 
     collection = db['Eventos']
 
@@ -373,6 +384,9 @@ def delete_all():
             print(f"\nSe han borrado {result.deleted_count} eventos")
     except Exception as e:
         print(f"ERROR! {e}")
+        return e
+    
+    return True
 
 ## Borra todos los locales
 def delete_all_places():
@@ -387,10 +401,13 @@ def delete_all_places():
         result = collection.delete_many({""})
         if result.deleted_count == 0:
             print("No hay locales para eliminar")
+            return False
         else:
             print(f"\nSe han borrado {result.deleted_count} locales")
+            return True
     except Exception as e:
         print(f"ERROR! {e}")
+        return e
 
 ## Borra todos los lugares que tengan el nombre ingresado
 def delete_place(name):
@@ -404,10 +421,13 @@ def delete_place(name):
         result = collection.delete_many({"nombre_local": name})
         if result.deleted_count == 0:
             print("No se encontro el local")
+            return False
         else:
             print(f"\nSe han borrado {result.deleted_count} instancias del local")
+            return True
     except Exception as e:
         print(f"ERROR! {e}")
+        return e
 
 ## Borra todos los eventos
 def delete_all_events():
@@ -422,10 +442,13 @@ def delete_all_events():
         result = collection.delete_many({})
         if result.deleted_count == 0:
             print("No hay eventos para eliminar")
+            return False
         else:
             print(f"\nSe han borrado {result.deleted_count} eventos")
+            return True
     except Exception as e:
         print(f"ERROR! {e}")
+        return e
 
 ## Borra todos los eventos que tengan el nombre ingresado
 def delete_event(name):
@@ -440,10 +463,13 @@ def delete_event(name):
         result = collection.delete_many({"nombre_evento" : name})
         if result.deleted_count == 0:
             print("No se encontro el local")
+            return False
         else:
             print(f"\nSe han borrado {result.deleted_count} instancias del event")
-    except:
-        print("ERROR! no se ha podido eliminar evento")
+            return True
+    except Exception as e:
+        print(f"ERROR! {e}")
+        return e
     
 ## Funcion principal y menu    
 if __name__ == "__main__":
