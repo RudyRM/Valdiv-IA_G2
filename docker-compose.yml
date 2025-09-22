@@ -7,6 +7,8 @@ services:
     environment:
       - NODE_ENV=production
     restart: always
+    networks:
+      - valdivia_net
 
   frontend:
     build: ./frontend/client
@@ -16,3 +18,9 @@ services:
     environment:
       - NODE_ENV=production
     restart: always
+    networks:
+      - valdivia_net
+
+networks:
+  valdivia_net:
+    external: true

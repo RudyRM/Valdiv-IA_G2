@@ -1,8 +1,8 @@
 import 'dotenv/config';
 import dotenv from 'dotenv';
 import path from 'path';
-import { HttpError } from "../../shared/http_errors.js";
-import { ErrorCode } from "../../shared/errors.js";
+import { HttpError } from "../shared/http_errors.js";
+import { ErrorCode } from "../shared/errors.js";
 
 dotenv.config({ path: path.resolve('../.env') });
 const OPENAI_URL = 'https://api.openai.com/v1/chat/completions';
