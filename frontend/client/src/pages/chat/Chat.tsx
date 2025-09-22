@@ -8,9 +8,8 @@ import {
   Flex,
   Textarea,
 } from "@chakra-ui/react";
-import { Toaster, toaster } from "../../components/ui/toaster";
+import { Toaster } from "../../components/ui/toaster";
 import { Link } from "react-router-dom";
-import { ErrorCode, ErrorMessages } from "../../../../../shared/errors";
 
 type ChatMsg = { role: "user" | "assistant"; content: string };
 
@@ -145,7 +144,7 @@ const Chat: React.FC = () => {
 
         {/* HEADER */}
         <Box
-          h="50px"
+          h="70px"
           borderBottom="1px solid"
           borderColor="gray.200"
           px={6}
@@ -154,7 +153,7 @@ const Chat: React.FC = () => {
           justifyContent="space-between"
           bg="gray.50"
         >
-          <Text fontSize="2xl" fontWeight="bold" color="green">
+          <Text fontSize="4xl" fontWeight="bold" color="green">
             ValdivIA
           </Text>
         </Box>
@@ -162,15 +161,13 @@ const Chat: React.FC = () => {
         {/* CONTENEDOR CENTRAL DEL CHAT */}
         <Box flex="1" overflowY="auto" display="flex" justifyContent="center">
           <Box
-            w="100%"
-            maxW="1500px"
-            flex="1"
+            w="70%"
             display="flex"
             flexDirection="column"
             p={4}
           >
             {/* Mensajes */}
-            <VStack align="stretch" spacing={3} flex="1">
+            <VStack align="stretch" spacing={20} flex="1">
               {messages.map((msg, idx) => (
                 <Flex
                   key={idx}
@@ -190,7 +187,14 @@ const Chat: React.FC = () => {
             </VStack>
 
             {/* Input */}
-            <Box mt={4} align="center" position="relative">
+            <Box   position="sticky"
+            bottom="0"
+            bg="white"
+            px={4}
+            py={3}
+            borderTop="1px solid"
+            borderColor="gray.200"
+          >
               <Textarea
                 placeholder="Escribe un mensaje..."
                 value={input}
