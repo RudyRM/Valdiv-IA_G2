@@ -28,7 +28,7 @@
 "links"         : link,            # Links del evento
 "descripcion"   : description,     # Descripcion breve del evento
 "update"        : str(date_update) # Marca de tiempo en la que se subio o modifico el local
-                    }
+}
 ```
 ## Programa para interactuar con la base de datos de locales y eventos
 
