@@ -7,7 +7,7 @@ import { errorHandler } from './src/error_handler.js';
 const app = express();
 
 // Middlewares básicos
-app.use(cors({ origin: true })); // o { origin: process.env.VITE_ORIGIN }
+app.use(cors({ origin: true }));
 app.use(express.json());
 
 // Healthcheck
