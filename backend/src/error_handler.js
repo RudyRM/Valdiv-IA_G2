@@ -1,5 +1,5 @@
-import { HttpError } from '../../shared/http_errors.js';
-import { ErrorCode } from '../../shared/errors.js';
+import { HttpError } from '../shared/http_errors.js';
+import { ErrorCode } from '../shared/errors.js';
 
 export function errorHandler(err, req, res, next) {
   if (err instanceof HttpError) {

@@ -10,7 +10,6 @@ import {
 } from "@chakra-ui/react";
 import { Toaster, toaster } from "../../components/ui/toaster";
 import { Link } from "react-router-dom";
-import { ErrorCode, ErrorMessages } from "../../../../../shared/errors";
 
 type ChatMsg = { role: "user" | "assistant"; content: string };
 
@@ -26,55 +25,104 @@ const Chat: React.FC = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
-  const handleSend = async () => {
-    const text = input.trim();
-    if (!text || isSending) return;
+const handleSend = async () => {
+  const text = input.trim();
+  if (!text || isSending) return;
 
-    setMessages((prev) => [...prev, { role: "user", content: text }]);
-    setInput("");
-    setIsSending(true);
+  setInput("");
+  setIsSending(true);
 
+  const userMessage: ChatMsg = { 
+    role: "user", 
+    content: `${text}` 
+  };
+
+  // Guardar mensaje del usuario en Mongo
+  setMessages(prev => [...prev, userMessage]);
+  try {
+    await fetch(`http://localhost:4005/api/chats/matiasbernoulli@ejemplo.com`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        session_id: "matiasbernoulli@ejemplo.com",
+        role: "user",
+        content: text,
+      }),
+    });
+  } catch (err) {
+    console.error("Error guardando mensaje de usuario:", err);
+  }
+
+  // Enviar mensaje al backend para obtener respuesta
+  try {
+    const res = await fetch(`http://localhost:4005/api/chat`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: text }),
+    });
+
+    let data: any = null;
     try {
-      const res = await fetch(`${API_URL}/chat`, {
+      const payloadText = await res.text();
+      data = payloadText ? JSON.parse(payloadText) : null;
+    } catch {
+      data = null;
+    }
+
+    let assistantMessage: ChatMsg; // Declarar antes del if
+
+    if (!res.ok || data?.status === "error") {
+      const msg =
+        data?.error || (res.ok ? "Error desconocido" : `Error HTTP ${res.status}`);
+      assistantMessage = { 
+        role: "assistant", 
+        content: `⚠️ ${msg}` 
+      };
+    } else {
+      assistantMessage = { 
+        role: "assistant", 
+        content: data?.reply || "(sin respuesta)" 
+      };
+    }
+
+    // Guardar respuesta del asistente en Mongo
+    setMessages(prev => [...prev, assistantMessage]);
+    try {
+      await fetch(`http://localhost:4005/api/chats/matiasbernoulli@ejemplo.com`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text }),
+        body: JSON.stringify({
+          session_id: "matiasbernoulli@ejemplo.com",
+          role: "assistant",
+          content: assistantMessage.content,
+        }),
       });
-
-      const payloadText = await res.text();
-      let data: any = null;
-      try {
-        data = payloadText ? JSON.parse(payloadText) : null;
-      } catch {
-        data = null;
-      }
-
-      if (!res.ok) {
-        const msg = data?.error || `Error HTTP ${res.status}`;
-        setMessages((prev) => [...prev, { role: "assistant", content: `⚠️ ${msg}` }]);
-        return;
-      }
-
-      if (data?.status === "error") {
-        const code = data?.code ? ` (${data.code})` : "";
-        const msg = data?.error || "Error desconocido";
-        setMessages((prev) => [...prev, { role: "assistant", content: `⚠️ ${msg}${code}` }]);
-        return;
-      }
-
-      setMessages((prev) => [
-        ...prev,
-        { role: "assistant", content: data?.reply || "(sin respuesta)" },
-      ]);
-    } catch (e: any) {
-      setMessages((prev) => [
-        ...prev,
-        { role: "assistant", content: "⚠️ No se pudo conectar con el servidor." },
-      ]);
-    } finally {
-      setIsSending(false);
+    } catch (err) {
+      console.error("Error guardando mensaje del asistente:", err);
     }
-  };
+  } catch (e: any) {
+    const errorMsg: ChatMsg = { 
+      role: "assistant", 
+      content: "⚠️ No se pudo conectar con el servidor." 
+    };
+    setMessages(prev => [...prev, errorMsg]);
+    try {
+      await fetch(`http://localhost:4005/api/chats/matiasbernoulli@ejemplo.com`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          session_id: "matiasbernoulli@ejemplo.com",
+          role: "assistant",
+          content: errorMsg.content,
+        }),
+      });
+    } catch (err) {
+      console.error("Error guardando mensaje de error del asistente:", err);
+    }
+  } finally {
+    setIsSending(false);
+  }
+};
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && !e.shiftKey) {
@@ -84,8 +132,34 @@ const Chat: React.FC = () => {
   };
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+    // Llamada a la API para obtener el historial
+    const fetchChats = async () => {
+      try {
+        const res = await fetch(
+          "http://localhost:4005/api/chats/matiasbernoulli@ejemplo.com"
+        );
+        const data = await res.json();
+
+        // Extraer todos los mensajes de todas las conversaciones
+        const chatMessages: ChatMsg[] = data.conversations.flatMap(
+          (conv: any) => conv.messages
+        );
+
+        setMessages(chatMessages);
+      } catch (err) {
+        console.error("Error al cargar chats:", err);
+        // fallback con mensaje inicial
+        setMessages([
+          {
+            role: "assistant",
+            content: "¡Hola! 👋 Ha ocurrido un error.",
+          },
+        ]);
+      }
+    };
+
+    fetchChats();
+  }, []);
 
   return (
     <Flex direction="row" h="100vh">
