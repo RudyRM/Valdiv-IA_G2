@@ -8,7 +8,7 @@ services:
       - NODE_ENV=production
     restart: always
     networks:
-      - valdivia_net
+      - red_taller_software
 
   frontend:
     build: ./frontend/client
@@ -19,8 +19,8 @@ services:
       - NODE_ENV=production
     restart: always
     networks:
-      - valdivia_net
+      - red_taller_software
 
 networks:
-  valdivia_net:
+  red_taller_software:
     external: true
