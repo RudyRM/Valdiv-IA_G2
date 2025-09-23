@@ -14,7 +14,7 @@ services:
     build: ./frontend/client
     container_name: valdiv-ia-frontend
     ports:
-      - "3005:80"          # Servido por nginx
+      - "3005:80"
     environment:
       - NODE_ENV=production
     restart: always
