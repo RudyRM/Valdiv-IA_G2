@@ -7,6 +7,7 @@ import {
   Text,
   Flex,
   Textarea,
+  Spinner,
 } from "@chakra-ui/react";
 import { Toaster } from "../../components/ui/toaster";
 import { Link } from "react-router-dom";
@@ -23,6 +24,7 @@ const Chat: React.FC = () => {
   const [input, setInput] = useState("");
   const [isSending, setIsSending] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
 const handleSend = async () => {
@@ -31,6 +33,7 @@ const handleSend = async () => {
 
   setInput("");
   setIsSending(true);
+  setIsLoading(true);
 
   const userMessage: ChatMsg = { 
     role: "user", 
@@ -39,6 +42,8 @@ const handleSend = async () => {
 
   // Guardar mensaje del usuario en Mongo
   setMessages(prev => [...prev, userMessage]);
+
+
   try {
     await fetch(`http://localhost:4005/api/chats/matiasbernoulli@ejemplo.com`, {
       method: "POST",
@@ -121,6 +126,7 @@ const handleSend = async () => {
     }
   } finally {
     setIsSending(false);
+    setIsLoading(false);
   }
 };
 
@@ -258,6 +264,28 @@ const handleSend = async () => {
                   </Box>
                 </Flex>
               ))}
+
+              {isLoading && (
+                <Flex justify="flex-start">
+                  <Box
+                    bg="green.50"
+                    p={2}
+                    borderRadius="md"
+                    maxW="80%"
+                    display="flex"
+                    alignItems="center"
+                    gap={2}
+                  >
+                    <Spinner size="sm" color="green.500" />
+                    <Text fontSize="sm" color="gray.500">
+                      El bot está escribiendo...
+                    </Text>
+                  </Box>
+                </Flex>
+              )}
+
+
+
               <div ref={messagesEndRef} />
             </VStack>
 
