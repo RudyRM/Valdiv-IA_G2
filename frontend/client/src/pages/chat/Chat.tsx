@@ -7,8 +7,9 @@ import {
   Text,
   Flex,
   Textarea,
+  Spinner,
 } from "@chakra-ui/react";
-import { Toaster, toaster } from "../../components/ui/toaster";
+import { Toaster } from "../../components/ui/toaster";
 import { Link } from "react-router-dom";
 
 type ChatMsg = { role: "user" | "assistant"; content: string };
@@ -23,6 +24,7 @@ const Chat: React.FC = () => {
   const [input, setInput] = useState("");
   const [isSending, setIsSending] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
 const handleSend = async () => {
@@ -31,6 +33,7 @@ const handleSend = async () => {
 
   setInput("");
   setIsSending(true);
+  setIsLoading(true);
 
   const userMessage: ChatMsg = { 
     role: "user", 
@@ -39,6 +42,8 @@ const handleSend = async () => {
 
   // Guardar mensaje del usuario en Mongo
   setMessages(prev => [...prev, userMessage]);
+
+
   try {
     await fetch(`http://localhost:4005/api/chats/matiasbernoulli@ejemplo.com`, {
       method: "POST",
@@ -121,6 +126,7 @@ const handleSend = async () => {
     }
   } finally {
     setIsSending(false);
+    setIsLoading(false);
   }
 };
 
@@ -219,7 +225,7 @@ const handleSend = async () => {
 
         {/* HEADER */}
         <Box
-          h="50px"
+          h="70px"
           borderBottom="1px solid"
           borderColor="gray.200"
           px={6}
@@ -228,7 +234,7 @@ const handleSend = async () => {
           justifyContent="space-between"
           bg="gray.50"
         >
-          <Text fontSize="2xl" fontWeight="bold" color="green">
+          <Text fontSize="4xl" fontWeight="bold" color="green">
             ValdivIA
           </Text>
         </Box>
@@ -236,15 +242,13 @@ const handleSend = async () => {
         {/* CONTENEDOR CENTRAL DEL CHAT */}
         <Box flex="1" overflowY="auto" display="flex" justifyContent="center">
           <Box
-            w="100%"
-            maxW="1500px"
-            flex="1"
+            w="70%"
             display="flex"
             flexDirection="column"
             p={4}
           >
             {/* Mensajes */}
-            <VStack align="stretch" spacing={3} flex="1">
+            <VStack align="stretch" spacing={20} flex="1">
               {messages.map((msg, idx) => (
                 <Flex
                   key={idx}
@@ -260,11 +264,40 @@ const handleSend = async () => {
                   </Box>
                 </Flex>
               ))}
+
+              {isLoading && (
+                <Flex justify="flex-start">
+                  <Box
+                    bg="green.50"
+                    p={2}
+                    borderRadius="md"
+                    maxW="80%"
+                    display="flex"
+                    alignItems="center"
+                    gap={2}
+                  >
+                    <Spinner size="sm" color="green.500" />
+                    <Text fontSize="sm" color="gray.500">
+                      El bot está escribiendo...
+                    </Text>
+                  </Box>
+                </Flex>
+              )}
+
+
+
               <div ref={messagesEndRef} />
             </VStack>
 
             {/* Input */}
-            <Box mt={4} align="center" position="relative">
+            <Box   position="sticky"
+            bottom="0"
+            bg="white"
+            px={4}
+            py={3}
+            borderTop="1px solid"
+            borderColor="gray.200"
+          >
               <Textarea
                 placeholder="Escribe un mensaje..."
                 value={input}

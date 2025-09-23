@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom';
 import Home from './pages/Home';
 import Chat from './pages/chat/Chat';
 import User from './pages/user/User';
+import Register from './pages/register/Register';
 
 const App: React.FC = () => {
   return (
@@ -10,6 +11,7 @@ const App: React.FC = () => {
       <Route path="/" element={<Home />} />
       <Route path="/chat" element={<Chat />} />
       <Route path="/user" element={<User />} />
+      <Route path="/register" element={<Register />} />
     </Routes>
   );
 };
