@@ -75,3 +75,208 @@
 - **delete_all_events()**: Borra todos los eventos de la base de datos
 - **delete_event(name)**: Borra todas las instancias de un evento de la base de datos
   - name: nombre del evento
+
+## API de la base de datos de locales y eventos
+
+**Requerimientos**
+- FastAPI
+
+- **get("/")**: Mensaje de saludo:
+```python3
+{ "mensaje": <'''mensage de saludo'''>}
+```
+
+#### Para mostrar los elementos dentro de la base datos
+- **get("/mostrar")**: Devuelve todos los elementos dentro de la bdd:
+```python3
+{
+"locales" : <'''Lista de los locales dentro de la base de datos'''>
+"eventos" : <'''Lista de los eventos dentro de la base de datos'''>
+}
+```
+- **get("/mostrar/locales")**: Devuelve todos los locales dentro de la base de datos:
+```python3
+{"locales" : <'''Lista de los locales dentro de la base de datos'''>}
+```
+- **get("/mostrar/locales/{nombre_local}")**: Devuelve todos las instancias del local que tengan el mismo nombre:
+```python3
+{"locales" : <'''Lista de los locales dentro de la base de datos'''>}
+```
+- **get("/mostrar/eventos")**: Devuelve todos los enventos en la base de datos:
+```python3
+{"eventos" : <'''Lista de los eventos dentro de la base de datos'''>}
+```
+- **get("/mostrar/eventos/{nombre_evento}")**: Devuelve todos las instancias del evento que tengan el mismo nombre:
+```python3
+{"eventos" : <'''Lista de los eventos dentro de la base de datos'''>}
+```
+
+#### Para agregar elementos a la base de datos
+- **post("/subir/locales")**: Recibe un diccionario de python con todos los datos del local
+Recibe:
+```python3
+{
+"tipo"          : "local",          # Tipo de elemento
+"nombre_local"  : # Nombre del local
+"calle"         : # Direccion del local
+"tipo_local"    : # Tipo de local
+"dias"          : # Dias en los que atiende
+"apertura"      : # Hora de apertura, formato 24Hrs
+"cierre"        : # Hora de cierre, formato 24Hrs
+"links"         : # Links del local
+"descripcion"   : # Descripcion breve del local
+"update"        : # Marca de tiempo en la que se subio o modifico el local
+}
+```
+
+Devuelve:
+```python3
+{"estado" : check}
+```
+Siendo check:
+
+True: Se envio correctamente
+str: Mensaje de error
+
+- **post("/subir/eventos")**: Recibe un diccionario de python con todos los datos del evento
+Recibe:
+```python3
+{
+"tipo"          : "evento",        # Tipo de elemento
+"nombre_evento" : # Nombre del evento
+"lugar"         : # Direccion del evento
+"Fechas"        : # Dias del evento
+"apertura"      : # Hora de apertura, formato 24Hrs, si es aplicable
+"cierre"        : # Hora de cierre, formato 24Hrs, se es aplicable
+"links"         : # Links del evento
+"descripcion"   : # Descripcion breve del evento
+"update"        : # Marca de tiempo en la que se subio o modifico el local
+}
+```
+Devuelve:
+```python3
+{"estado" : check}
+```
+Siendo check:
+    - True: Se envio correctamente
+    - str: Mensaje de error
+
+#### Para eliminar los elementos de la base de datos
+- **post("/eliminar")**: Elimina todos los elementos dentro de la base de datos
+Devuelve:
+```python3
+{"estado" : check}
+```
+Siendo check:
+    True: Se elimino correctamente
+    str: Mensaje de error
+
+- **post("/eliminar/locales")** Elimina todos los locales en la base de datos
+Devuelve:
+```python3
+{"estado" : check}
+```
+Siendo check:
+    True: Se elimino correctamente
+    False: No se encontro ningun local en la base de datos
+    str: Mensaje de error
+
+- **post("/eliminar/locales/{nombre_local}")**: Elimina todas las instancias del local de la base de datos
+Devuelve:
+```python3
+{"estado" : check}
+```
+Siendo check:
+    True: Se elimino correctamente
+    False: No se encontro ningun local en la base de datos
+    str: Mensaje de error
+
+- **post("/elimniar/eventos")**: Elimina todos los eventos de la base de datos
+Devuelve:
+```python3
+{"estado" : check}
+```
+Siendo check:
+    True: Se elimino correctamente
+    False: No se encontro ningun local en la base de datos
+    str: Mensaje de error
+
+- **post("/eliminar/eventos/{nombre_evento}")**: Elimina todas las instancias de eventos de la base de datos
+Devuelve:
+```python3
+{"estado" : check}
+```
+Siendo check:
+    True: Se elimino correctamente
+    False: No se encontro ningun local en la base de datos
+    str: Mensaje de error
+
+#### Modificar los elementos de la base de datos
+- **post("/modificar/locales/{nombre_evento}")**: Para subir cambio de un evento a la base de datos
+Recibe:
+```python3
+{
+"tipo"          : "evento",        # Tipo de elemento
+"nombre_evento" : # Nombre del evento
+"lugar"         : # Direccion del evento
+"Fechas"        : # Dias del evento
+"apertura"      : # Hora de apertura, formato 24Hrs, si es aplicable
+"cierre"        : # Hora de cierre, formato 24Hrs, se es aplicable
+"links"         : # Links del evento
+"descripcion"   : # Descripcion breve del evento
+"update"        : # Marca de tiempo en la que se subio o modifico el local
+}
+```
+Devuelve:
+```python3
+{"estado" : check}
+```
+Siendo check:
+    - True: Se envio correctamente
+    - str: Mensaje de error
+
+- **post("/modificar/locales/{nombre_evento}")**: Para subir cambio de un local a la base de datos
+Recibe:
+```python3
+{
+"tipo"          : "evento",        # Tipo de elemento
+"nombre_evento" : # Nombre del evento
+"lugar"         : # Direccion del evento
+"Fechas"        : # Dias del evento
+"apertura"      : # Hora de apertura, formato 24Hrs, si es aplicable
+"cierre"        : # Hora de cierre, formato 24Hrs, se es aplicable
+"links"         : # Links del evento
+"descripcion"   : # Descripcion breve del evento
+"update"        : # Marca de tiempo en la que se subio o modifico el local
+}
+```
+Devuelve:
+```python3
+{"estado" : check}
+```
+Siendo check:
+    - True: Se envio correctamente
+    - str: Mensaje de error
+
+- **post("/modificar/eventos/{nombre_evento}")**: Para subir cambio de un evento a la base de datos
+Recibe:
+```python3
+{
+"tipo"          : "evento",        # Tipo de elemento
+"nombre_evento" : # Nombre del evento
+"lugar"         : # Direccion del evento
+"Fechas"        : # Dias del evento
+"apertura"      : # Hora de apertura, formato 24Hrs, si es aplicable
+"cierre"        : # Hora de cierre, formato 24Hrs, se es aplicable
+"links"         : # Links del evento
+"descripcion"   : # Descripcion breve del evento
+"update"        : # Marca de tiempo en la que se subio o modifico el local
+}
+```
+Devuelve:
+```python3
+{"estado" : check}
+```
+Siendo check:
+    - True: Se envio correctamente
+    - str: Mensaje de error
