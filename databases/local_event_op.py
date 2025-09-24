@@ -216,6 +216,8 @@ def mod_event(name):
 def print_all():
     spacing()
 
+    aux_array= []
+
     all_elements = {
         "locales"   : "",
         "eventos"   : ""
@@ -234,9 +236,13 @@ def print_all():
         for i in local_list:
             print(f"{count} : {i}")
             count += 1
-        all_elements["locales"] = local_list
+            del i["_id"]
+            aux_array.append(i)
+        all_elements["locales"] = aux_array
     else:
         print("\nNo se encontraron locales")
+
+    aux_array = []
     
     collection = db['Eventos']
 
@@ -252,7 +258,9 @@ def print_all():
         for i in evento_list:
             print(f"{count} : {i}")
             count += 1
-        all_elements["eventos"] = evento_list
+            del i["_id"]
+            aux_array.append(i)
+        all_elements["eventos"] = aux_array
     else:
         print("\nNo se encontraron eventos")
 
@@ -265,6 +273,8 @@ def print_all_places():
 
     collection = db['Locales']
 
+    aux_array = []
+
     local_count= collection.count_documents({})
     if local_count > 0:
         local_list= collection.find()
@@ -274,8 +284,10 @@ def print_all_places():
         for i in local_list:
             print(f"{count} : {i}")
             count += 1
+            del i["_id"]
+            aux_array.append(i)
         
-        return {"locales" : local_list}
+        return {"locales" : aux_array}
     else:
         print("\nNo se encontraron locales")
         return {"locales" : ""}
@@ -286,6 +298,8 @@ def print_place(name):
     db = connect_mongo()
 
     collection = db['Locales']
+
+    aux_array = []
 
     filter_place = {"nombre_local" : name}
 
@@ -298,7 +312,9 @@ def print_place(name):
         for i in local_list:
             print(f"{count} : {i}")
             count += 1
-        return {"locales" : local_list}
+            del i["_id"]
+            aux_array.append(i)
+        return {"locales" : aux_array}
     else:
         print("\nNo se encontraron instancias del local")
         return {"locales" : ""}
@@ -308,6 +324,8 @@ def print_all_events():
     spacing()
 
     db = connect_mongo()
+
+    aux_array = []
 
     collection = db['Eventos']
 
@@ -323,7 +341,9 @@ def print_all_events():
         for i in evento_list:
             print(f"{count} : {i}")
             count += 1
-        return  {"eventos" : evento_list}
+            del i["_id"]
+            aux_array.append(i)
+        return  {"eventos" : aux_array}
     else:
         print("\nNo se encontraron eventos")
         return {"eventos" : ""}
@@ -333,6 +353,8 @@ def print_event(name):
     spacing()
 
     db = connect_mongo()
+
+    aux_array = []
 
     collection = db['Eventos']
 
@@ -349,7 +371,9 @@ def print_event(name):
         for i in evento_list:
             print(f"{count} : {i}")
             count += 1
-        return {"evento" : evento_list}
+            del i["_id"]
+            aux_array.append(i)
+        return {"eventos" : aux_array}
     else:
         print("\nNo se encontraron instancias de evento")
         return {"evento" : ""}
