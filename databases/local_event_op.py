@@ -218,7 +218,8 @@ def print_all():
 
     all_elements = {
         "locales"   : "",
-        "eventos"   : ""}
+        "eventos"   : ""
+    }
 
     db = connect_mongo()
 
