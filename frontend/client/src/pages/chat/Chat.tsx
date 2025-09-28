@@ -14,8 +14,8 @@ import { Link } from "react-router-dom";
 
 type ChatMsg = { role: "user" | "assistant"; content: string };
 
-const API_URL = import.meta.env.VITE_API_URL;
-const MAX_CHARS = parseInt(import.meta.env.VITE_MAX_CHARS);
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4005";
+const MAX_CHARS = parseInt(import.meta.env.VITE_MAX_CHARS || "500");
 
 const Chat: React.FC = () => {
   const [messages, setMessages] = useState<ChatMsg[]>([
@@ -27,108 +27,63 @@ const Chat: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
-const handleSend = async () => {
-  const text = input.trim();
-  if (!text || isSending) return;
-
-  setInput("");
-  setIsSending(true);
-  setIsLoading(true);
-
-  const userMessage: ChatMsg = { 
-    role: "user", 
-    content: `${text}` 
+  const saveMessage = async (role: "user" | "assistant", content: string) => {
+    try {
+      await fetch(`${API_URL}/api/chats/matiasbernoulli@ejemplo.com`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          session_id: "matiasbernoulli@ejemplo.com",
+          role,
+          content,
+        }),
+      });
+    } catch (err) {
+      console.error(`Error guardando mensaje (${role}):`, err);
+    }
   };
 
-  // Guardar mensaje del usuario en Mongo
-  setMessages(prev => [...prev, userMessage]);
+  const handleSend = async () => {
+    const text = input.trim();
+    if (!text || isSending) return;
 
+    setInput("");
+    setIsSending(true);
+    setIsLoading(true);
 
-  try {
-    await fetch(`http://localhost:4005/api/chats/matiasbernoulli@ejemplo.com`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        session_id: "matiasbernoulli@ejemplo.com",
-        role: "user",
-        content: text,
-      }),
-    });
-  } catch (err) {
-    console.error("Error guardando mensaje de usuario:", err);
-  }
+    const userMessage: ChatMsg = { role: "user", content: text };
+    setMessages(prev => [...prev, userMessage]);
+    saveMessage("user", text);
 
-  // Enviar mensaje al backend para obtener respuesta
-  try {
-    const res = await fetch(`http://localhost:4005/api/chat`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: text }),
-    });
-
-    let data: any = null;
     try {
+      const res = await fetch(`${API_URL}/api/chat`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text }),
+      });
+
       const payloadText = await res.text();
-      data = payloadText ? JSON.parse(payloadText) : null;
+      const data = payloadText ? JSON.parse(payloadText) : null;
+
+      const assistantMessage: ChatMsg =
+        !res.ok || data?.status === "error"
+          ? { role: "assistant", content: `⚠️ ${data?.error || "Error desconocido"}` }
+          : { role: "assistant", content: data?.reply || "(sin respuesta)" };
+
+      setMessages(prev => [...prev, assistantMessage]);
+      saveMessage("assistant", assistantMessage.content);
     } catch {
-      data = null;
-    }
-
-    let assistantMessage: ChatMsg; // Declarar antes del if
-
-    if (!res.ok || data?.status === "error") {
-      const msg =
-        data?.error || (res.ok ? "Error desconocido" : `Error HTTP ${res.status}`);
-      assistantMessage = { 
-        role: "assistant", 
-        content: `⚠️ ${msg}` 
+      const errorMsg: ChatMsg = {
+        role: "assistant",
+        content: "⚠️ No se pudo conectar con el servidor.",
       };
-    } else {
-      assistantMessage = { 
-        role: "assistant", 
-        content: data?.reply || "(sin respuesta)" 
-      };
+      setMessages(prev => [...prev, errorMsg]);
+      saveMessage("assistant", errorMsg.content);
+    } finally {
+      setIsSending(false);
+      setIsLoading(false);
     }
-
-    // Guardar respuesta del asistente en Mongo
-    setMessages(prev => [...prev, assistantMessage]);
-    try {
-      await fetch(`http://localhost:4005/api/chats/matiasbernoulli@ejemplo.com`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          session_id: "matiasbernoulli@ejemplo.com",
-          role: "assistant",
-          content: assistantMessage.content,
-        }),
-      });
-    } catch (err) {
-      console.error("Error guardando mensaje del asistente:", err);
-    }
-  } catch (e: any) {
-    const errorMsg: ChatMsg = { 
-      role: "assistant", 
-      content: "⚠️ No se pudo conectar con el servidor." 
-    };
-    setMessages(prev => [...prev, errorMsg]);
-    try {
-      await fetch(`http://localhost:4005/api/chats/matiasbernoulli@ejemplo.com`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          session_id: "matiasbernoulli@ejemplo.com",
-          role: "assistant",
-          content: errorMsg.content,
-        }),
-      });
-    } catch (err) {
-      console.error("Error guardando mensaje de error del asistente:", err);
-    }
-  } finally {
-    setIsSending(false);
-    setIsLoading(false);
-  }
-};
+  };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && !e.shiftKey) {
@@ -138,15 +93,11 @@ const handleSend = async () => {
   };
 
   useEffect(() => {
-    // Llamada a la API para obtener el historial
     const fetchChats = async () => {
       try {
-        const res = await fetch(
-          "http://localhost:4005/api/chats/matiasbernoulli@ejemplo.com"
-        );
+        const res = await fetch(`${API_URL}/api/chats/matiasbernoulli@ejemplo.com`);
         const data = await res.json();
 
-        // Extraer todos los mensajes de todas las conversaciones
         const chatMessages: ChatMsg[] = data.conversations.flatMap(
           (conv: any) => conv.messages
         );
@@ -154,18 +105,16 @@ const handleSend = async () => {
         setMessages(chatMessages);
       } catch (err) {
         console.error("Error al cargar chats:", err);
-        // fallback con mensaje inicial
-        setMessages([
-          {
-            role: "assistant",
-            content: "¡Hola! 👋 Ha ocurrido un error.",
-          },
-        ]);
+        setMessages([{ role: "assistant", content: "¡Hola! 👋 Ha ocurrido un error." }]);
       }
     };
 
     fetchChats();
   }, []);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
 
   return (
     <Flex direction="row" h="100vh">
@@ -179,42 +128,19 @@ const handleSend = async () => {
         spacing={3}
         align="center"
       >
-        <Button
-          as={Link}
-          to="/"
-          colorScheme="purple"
-          bg="green"
-          size={isSidebarOpen ? "md" : "sm"}
-          w={isSidebarOpen ? "100%" : "60px"}
-        >
+        <Button as={Link} to="/" colorScheme="purple" bg="green">
           ⬅
         </Button>
 
-        <Button
-          size="sm"
-          bg="green"
-          w={isSidebarOpen ? "100%" : "60px"}
-          onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-        >
+        <Button bg="green" w="100%" size="sm" onClick={() => setIsSidebarOpen(!isSidebarOpen)}>
           {isSidebarOpen ? "Cerrar" : "Abrir"}
         </Button>
 
-        <Button
-          colorScheme="blue"
-          bg="green"
-          size={isSidebarOpen ? "md" : "sm"}
-          w={isSidebarOpen ? "100%" : "60px"}
-          onClick={() => setMessages([])}
-        >
+        <Button bg="green" colorScheme="blue" w="100%" size="sm" onClick={() => setMessages([])}>
           Nuevo Chat
         </Button>
 
-        <Button
-          bg="green"
-          colorScheme="green"
-          size={isSidebarOpen ? "md" : "sm"}
-          w={isSidebarOpen ? "100%" : "60px"}
-        >
+        <Button bg="green" w="100%" size="sm">
           Opción 3
         </Button>
       </VStack>
@@ -223,37 +149,19 @@ const handleSend = async () => {
       <Flex direction="column" flex="1" bg="white">
         <Toaster />
 
-        {/* HEADER */}
-        <Box
-          h="70px"
-          borderBottom="1px solid"
-          borderColor="gray.200"
-          px={6}
-          display="flex"
-          alignItems="center"
-          justifyContent="space-between"
-          bg="gray.50"
-        >
+        {/* Header */}
+        <Box h="70px" borderBottom="1px solid" borderColor="gray.200" px={6} display="flex" alignItems="center" bg="gray.50">
           <Text fontSize="4xl" fontWeight="bold" color="green">
             ValdivIA
           </Text>
         </Box>
 
-        {/* CONTENEDOR CENTRAL DEL CHAT */}
+        {/* Chat */}
         <Box flex="1" overflowY="auto" display="flex" justifyContent="center">
-          <Box
-            w="70%"
-            display="flex"
-            flexDirection="column"
-            p={4}
-          >
-            {/* Mensajes */}
-            <VStack align="stretch" spacing={20} flex="1">
+          <Box w="70%" display="flex" flexDirection="column" p={4}>
+            <VStack align="stretch" spacing={4} flex="1">
               {messages.map((msg, idx) => (
-                <Flex
-                  key={idx}
-                  justify={msg.role === "user" ? "flex-end" : "flex-start"}
-                >
+                <Flex key={idx} justify={msg.role === "user" ? "flex-end" : "flex-start"}>
                   <Box
                     bg={msg.role === "user" ? "blue.100" : "green.100"}
                     p={2}
@@ -284,20 +192,11 @@ const handleSend = async () => {
                 </Flex>
               )}
 
-
-
               <div ref={messagesEndRef} />
             </VStack>
 
             {/* Input */}
-            <Box   position="sticky"
-            bottom="0"
-            bg="white"
-            px={4}
-            py={3}
-            borderTop="1px solid"
-            borderColor="gray.200"
-          >
+            <Box position="relative" bg="white" px={4} py={3} borderTop="1px solid" borderColor="gray.200">
               <Textarea
                 placeholder="Escribe un mensaje..."
                 value={input}
@@ -308,7 +207,6 @@ const handleSend = async () => {
                 height="60px"
                 borderRadius="full"
                 px={4}
-                py={4}
                 pr={16}
                 border="2px solid"
                 borderColor="green"
@@ -317,29 +215,18 @@ const handleSend = async () => {
                   boxShadow: "0 0 0 1px #074d0cff",
                 }}
                 disabled={isSending}
-                aria-busy={isSending}
               />
-              <Box
-                position="absolute"
-                right={5}
-                top="50%"
-                transform="translateY(-85%)"
-              >
+              <Box position="absolute" right={5} top="50%" transform="translateY(-50%)">
                 <Button
                   colorScheme="blue"
                   onClick={handleSend}
-                  isDisabled={
-                    isSending || !input.trim() || input.length > MAX_CHARS
-                  }
+                  isDisabled={isSending || !input.trim() || input.length > MAX_CHARS}
                   borderRadius="full"
                   size="sm"
                   bg="green"
                   color="white"
                   _hover={{ bg: "green.600" }}
-                  _disabled={{
-                    bg: "gray.300",
-                    cursor: "not-allowed",
-                  }}
+                  _disabled={{ bg: "gray.300", cursor: "not-allowed" }}
                   minW="40px"
                   h="40px"
                   fontSize="20px"
@@ -348,11 +235,7 @@ const handleSend = async () => {
                   ⬆
                 </Button>
               </Box>
-              <Text
-                fontSize="sm"
-                color={input.length > MAX_CHARS ? "red.500" : "gray.500"}
-                mt={1}
-              >
+              <Text fontSize="sm" color={input.length > MAX_CHARS ? "red.500" : "gray.500"} mt={1}>
                 {input.length} / {MAX_CHARS}
               </Text>
             </Box>
