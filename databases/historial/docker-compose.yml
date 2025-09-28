@@ -3,31 +3,31 @@ services:
     image: postgres:15
     container_name: postgres_users
     environment:
-      POSTGRES_USER: admin
-      POSTGRES_PASSWORD: adminpass
+      POSTGRES_USER: postgresadminusers
+      POSTGRES_PASSWORD: p0stgr3s4dm1nus3rs.POBLADO
       POSTGRES_DB: usersdb
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./postgres-init:/docker-entrypoint-initdb.d
     networks:
-      - valdivia_net
+      - red_taller_software
 
   mongo:
     image: mongo:6
     container_name: mongo_chats
     environment:
-      MONGO_INITDB_ROOT_USERNAME: admin
-      MONGO_INITDB_ROOT_PASSWORD: adminpass
+      MONGO_INITDB_ROOT_USERNAME: mongoadminchat
+      MONGO_INITDB_ROOT_PASSWORD: m0ng04dm1nch4t.PABLO
     volumes:
       - mongo_data:/data/db
       - ./mongo-init:/docker-entrypoint-initdb.d
     networks:
-      - valdivia_net
+      - red_taller_software
 
 volumes:
   postgres_data:
   mongo_data:
 
 networks:
-  valdivia_net:
+  red_taller_software:
     external: true

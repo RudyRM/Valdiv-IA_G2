@@ -14,7 +14,7 @@ services:
     build: ./frontend/client
     container_name: valdiv-ia-frontend
     ports:
-      - "3005:80"
+      - "3005:3005"
     environment:
       - NODE_ENV=production
     restart: always
@@ -23,4 +23,4 @@ services:
 
 networks:
   red_taller_software:
-    external: true
+    - external: true
