@@ -25,6 +25,9 @@ const MessageList: React.FC<MessageListProps> = ({ messages, isLoading, messages
             borderRadius={msg.role === "user" ? "18px" : "0"}
             maxW="75%"
             boxShadow={msg.role === "user" ? "0 1px 4px rgba(0, 0, 0, 0.05)" : "none"}
+            wordBreak="break-word"
+            overflowWrap="break-word"
+
           >
             <Text 
               whiteSpace="pre-wrap" 
