@@ -16,6 +16,7 @@ const API_URL = import.meta.env.VITE_API_URL;
 const MAX_CHARS = parseInt(import.meta.env.VITE_MAX_CHARS);
 
 const Chat: React.FC = () => {
+  
   const [messages, setMessages] = useState<ChatMsg[]>([
     { role: "assistant", content: "¡Hola! 👋 Soy tu asistente, ¿en qué puedo ayudarte hoy?" },
   ]);
@@ -24,6 +25,26 @@ const Chat: React.FC = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
+
+  
+
+// Scroll automático (hacia abajo) cuando se envian mensajes
+  useEffect(() => {
+    setTimeout(() => {
+      if (messagesEndRef.current) {
+        messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
+        
+        // Hacer scroll extra para asegurar que llega al fondo
+        setTimeout(() => {
+          const parent = messagesEndRef.current?.parentElement;
+          if (parent) {
+            parent.scrollTop = parent.scrollHeight;
+          }
+        }, 50);
+      }
+    }, 100);
+  }, [messages]);
+
 
 const handleSend = async () => {
   const text = input.trim();
@@ -178,7 +199,7 @@ const handleSend = async () => {
         <Header />
 
         <Flex flex="1" overflowY="auto" justifyContent="center">
-          <VStack w="70%" spacing={4} p={4} align="stretch">
+          <VStack w="70%" p={2} align="stretch">
             <MessageList messages={messages} isLoading={isLoading} messagesEndRef={messagesEndRef} />
             <MessageInput
               input={input}
