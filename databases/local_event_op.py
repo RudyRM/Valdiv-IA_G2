@@ -423,7 +423,7 @@ def delete_all_places():
     print("\nBorrando locales")
 
     try:
-        result = collection.delete_many({""})
+        result = collection.delete_many({})
         if result.deleted_count == 0:
             print("No hay locales para eliminar")
             return False
@@ -490,7 +490,7 @@ def delete_event(name):
             print("No se encontro el local")
             return False
         else:
-            print(f"\nSe han borrado {result.deleted_count} instancias del event")
+            print(f"\nSe han borrado {result.deleted_count} instancias del evento")
             return True
     except Exception as e:
         print(f"ERROR! {e}")
@@ -539,7 +539,7 @@ if __name__ == "__main__":
         match(opt):
             case 1: #Agrega un nuevo local
                 #Agrega nombre
-                name        = input("\nNombre                         : ")
+                name        = input("\nNombre local                   : ")
 
                 #Agrega Calle
                 street      = input("\nCalle                          : ")
@@ -560,7 +560,7 @@ if __name__ == "__main__":
                         print("ERROR! opcion incorrecta")
 
                 #Agrega dias en los que esta abierto el local
-                days        = input("\nDias abierto                   : ")
+                days        = input("\nFechas                   : ")
 
                 #Agrega la hora a la que abre
                 opening     = input("\nHora de apertura               : ")

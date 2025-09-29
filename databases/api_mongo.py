@@ -71,7 +71,7 @@ def eliminar_local(nombre_local:str):
     return {"estado" : check}
 
 ## Elimina todos los eventos
-@app.post("/elimniar/eventos")
+@app.post("/eliminar/eventos")
 def eliminar_todos_locales():
     check = delete_all_events()
     return {"estado" : check}
