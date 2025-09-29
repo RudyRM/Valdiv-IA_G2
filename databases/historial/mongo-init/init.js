@@ -1,16 +1,17 @@
 // mongo-init/init.js
 
-db = db.getSiblingDB('chatdb');
+// Cambiar a la base de datos de chat
+db = db.getSiblingDB("chatdb");
 
 // Colección de sesiones
-db.createCollection('sessions');
+db.createCollection("sessions");
 db.sessions.createIndex({ user_id: 1, updated_at: -1 });
 
 // Ejemplo de documento en sessions
 db.sessions.insertOne({
-  session_id: "session_12345",      // ID único de sesión (puede ser UUID)
-  user_id: "matiasbernoulli@ejemplo.com", // Usuario autenticado (referencia)
-  status: "active",                 // "active" o "closed"
+  session_id: "session_12345",
+  user_id: "matiasbernoulli@ejemplo.com",
+  status: "active",
   metadata: {
     device: "web",
     ip: "192.168.1.1"
@@ -20,16 +21,16 @@ db.sessions.insertOne({
 });
 
 // Colección de mensajes
-db.createCollection('messages');
+db.createCollection("messages");
 db.messages.createIndex({ session_id: 1, timestamp: 1 });
 
-// Ejemplo de documento en messages
+// Ejemplo de documentos en messages
 db.messages.insertMany([
   {
-    session_id: "session_12345",   // referencia a la sesión
-    role: "user",                  // "user" o "assistant"
+    session_id: "session_12345",
+    role: "user",
     content: "Hola",
-    message_id: 1,                 // opcional, orden interno
+    message_id: 1,
     timestamp: new Date()
   },
   {
