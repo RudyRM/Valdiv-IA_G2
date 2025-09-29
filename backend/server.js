@@ -25,7 +25,7 @@ app.use((req, res, _next) => {
 // Manejador de errores CENTRAL (SIEMPRE al final y único)
 app.use(errorHandler);
 
-const PORT = process.env.PORT ?? 4005;
+const PORT = process.env.PORT_BACKEND;
 app.listen(PORT, () => {
   console.log(`Servidor escuchando en http://localhost:${PORT}`);
 });
