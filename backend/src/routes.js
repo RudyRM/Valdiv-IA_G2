@@ -2,8 +2,9 @@
 import { Router } from 'express';
 import { askChatGPT } from './openIA_api.js';
 import bcrypt from 'bcrypt';
-import pool from './db.js';
-import db from './mongo.js';
+import user_db from './db_user.js';
+import chats_db from './db_chats.js';
+import { authenticateToken } from './middleware/auth.js';
 
 const router = Router();
 
@@ -42,7 +43,7 @@ router.post('/create_user', async (req, res, next) => {
       RETURNING id, name, email, created_at;
     `;
     const values = [name, email, passwordHash];
-    const { rows } = await pool.query(insertQuery, values);
+    const { rows } = await user_db.query(insertQuery, values);
 
     return res.status(201).json({
       message: 'Usuario creado correctamente',
@@ -55,59 +56,100 @@ router.post('/create_user', async (req, res, next) => {
   }
 });
 
-// GET /api/chats/:user_id
-router.get('/chats/:user_id', async (req, res, next) => {
+// -------------------
+// POST: agregar mensaje
+// -------------------
+router.post('/chats', authenticateToken, async (req, res, next) => {
   try {
-    const { user_id } = req.params;
-
-    // Buscar en la colección "conversations" los chats de ese user_id
-    const conversations = await db
-      .collection('conversations')
-      .find({ user_id })
-      .toArray();
-
-    res.json({ conversations });
-  } catch (err) {
-    console.error(err);
-    next(err);
-  }
-});
-
-router.post('/chats/:user_id', async (req, res, next) => {
-  try {
-    const { user_id } = req.params;
-    const { session_id, role, content } = req.body;
+    const user_id = req.user.user_id; // tomado del token
+    const { session_id, role, content, metadata } = req.body;
 
     if (!session_id || !role || !content) {
-      return res.status(400).json({ error: 'Faltan campos obligatorios' });
+      return res.status(400).json({ error: 'Faltan campos obligatorios: session_id, role o content' });
     }
 
-    const message = {
-      role,
-      content,
-      timestamp: new Date().toISOString(),
-    };
+    const timestamp = new Date();
+    const messageDoc = { session_id, role, content, timestamp };
 
-    // Actualizar la conversación si existe, o crear nueva
-    const result = await db.collection('conversations').updateOne(
-      { user_id, session_id },
-      {
-        $push: { messages: message },
-        $setOnInsert: { created_at: new Date() },
-        $set: { updated_at: new Date() },
+    // Guardar mensaje
+    await chats_db.collection('messages').insertOne(messageDoc);
+
+    // Crear o actualizar sesión
+    const sessionUpdate = {
+      $setOnInsert: {
+        user_id,
+        session_id,
+        status: 'active',
+        metadata: metadata || {},
+        created_at: timestamp,
       },
-      { upsert: true } // crea si no existe
+      $set: { updated_at: timestamp },
+    };
+    await chats_db.collection('sessions').updateOne(
+      { session_id, user_id },
+      sessionUpdate,
+      { upsert: true }
     );
 
     res.status(201).json({
       message: 'Mensaje guardado correctamente',
-      data: message,
-      upserted: result.upsertedId || null,
+      data: messageDoc,
     });
   } catch (err) {
     console.error(err);
     next(err);
   }
 });
+
+// -------------------
+// GET: obtener chats
+// -------------------
+router.get('/chats', authenticateToken, async (req, res, next) => {
+  try {
+    const user_id = req.user.user_id; // tomado del token
+    const { session_id, limit = 50, skip = 0 } = req.query;
+
+    if (session_id) {
+      // Traer solo una sesión específica
+      const session = await chats_db.collection('sessions').findOne({ user_id, session_id });
+      if (!session) return res.status(404).json({ status: 'error', error: 'Sesión no encontrada' });
+
+      const messages = await chats_db.collection('messages')
+        .find({ session_id })
+        .sort({ timestamp: 1 })
+        .skip(parseInt(skip))
+        .limit(parseInt(limit))
+        .toArray();
+
+      return res.json({ session: { ...session, messages } });
+    }
+
+    // Traer últimas N sesiones del usuario
+    const sessions = await chats_db.collection('sessions')
+      .find({ user_id })
+      .sort({ updated_at: -1 })
+      .skip(parseInt(skip))
+      .limit(parseInt(limit))
+      .toArray();
+
+    const conversations = await Promise.all(
+      sessions.map(async session => {
+        const messages = await chats_db.collection('messages')
+          .find({ session_id: session.session_id })
+          .sort({ timestamp: 1 })
+          .limit(50)
+          .toArray();
+        return { ...session, messages };
+      })
+    );
+
+    res.json({ conversations });
+
+  } catch (err) {
+    console.error(err);
+    next(err);
+  }
+});
+
 
 export default router;

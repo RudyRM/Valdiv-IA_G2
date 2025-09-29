@@ -1,22 +1,22 @@
-# Etapa única: build + servir
-FROM node:20-alpine
+# Etapa 1: Build
+FROM node:20-alpine AS build
 
 WORKDIR /app
 
-# Instalar dependencias
 COPY package*.json ./
+
 RUN npm ci
 
-# Copiar código y construir
 COPY . .
+
 RUN npm run build
 
-# Instalar 'serve' para servir archivos estáticos
-RUN npm install -g serve
+# Etapa 2: Nginx para servir los estáticos
+FROM nginx:alpine
 
-# Puerto en el que queremos servir
+# Copiar build de vite (dist/) a nginx html
+COPY --from=build /app/dist /usr/share/nginx/html
+
 EXPOSE 3005
 
-# Comando de producción
-CMD ["serve", "-s", "dist", "-l", "3005", "-n"]
-
+CMD ["nginx", "-g", "daemon off;"]
