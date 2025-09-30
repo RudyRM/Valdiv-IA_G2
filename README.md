@@ -1,4 +1,4 @@
-# Proyecto Full Stack 🚀
+# Valdiv_IA 🚀
 
 Este proyecto consta de **tres componentes principales**:  
 1. **Frontend** (`frontend/client`) - Construido con Vite + React.  
