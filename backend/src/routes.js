@@ -8,6 +8,54 @@ import { authenticateToken } from './middleware/auth.js';
 
 const router = Router();
 
+
+router.post('/login', async (req, res, next) => {
+  try {
+    const { email, password } = req.body;
+    if (!email || !password)
+      return res.status(400).json({ error: 'Email y password son obligatorios' });
+
+    // 1. Buscar usuario
+    const result = await user_db.query(
+      'SELECT id, email, password_hash, role, is_active FROM users WHERE email=$1',
+      [email]
+    );
+    if (result.rowCount === 0)
+      return res.status(401).json({ error: 'Credenciales inválidas' });
+
+    const user = result.rows[0];
+    if (!user.is_active)
+      return res.status(403).json({ error: 'Usuario desactivado' });
+
+    // 2. Verificar password
+    const match = await bcrypt.compare(password, user.password_hash);
+    if (!match)
+      return res.status(401).json({ error: 'Credenciales inválidas' });
+
+    // 3. Generar JWT
+    const token = jwt.sign(
+      { user_id: user.id, email: user.email, role: user.role },
+      process.env.JWT_SECRET,
+      { expiresIn: '1h' } // ajusta la expiración
+    );
+
+    // 4. Opcional: actualizar last_login
+    await user_db.query('UPDATE users SET last_login=NOW() WHERE id=$1', [user.id]);
+
+    res.json({
+      token,
+      user: {
+        id: user.id,
+        email: user.email,
+        role: user.role,
+      },
+    });
+  } catch (err) {
+    console.error(err);
+    next(err);
+  }
+});
+
 router.post('/chat', async (req, res, next) => {
   try {
     const userMsg = req.body?.message ?? '';
