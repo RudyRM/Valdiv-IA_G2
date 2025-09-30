@@ -62,7 +62,7 @@ const handleSend = async () => {
   // Guardar mensaje del usuario en Mongo
   setMessages(prev => [...prev, userMessage]);
 
-
+  /*
   try {
     await fetch(`http://localhost:4005/api/chats/matiasbernoulli@ejemplo.com`, {
       method: "POST",
@@ -75,7 +75,7 @@ const handleSend = async () => {
     });
   } catch (err) {
     console.error("Error guardando mensaje de usuario:", err);
-  }
+  }*/
 
   // Enviar mensaje al backend para obtener respuesta
   try {
@@ -111,6 +111,7 @@ const handleSend = async () => {
 
     // Guardar respuesta del asistente en Mongo
     setMessages(prev => [...prev, assistantMessage]);
+    /*
     try {
       await fetch(`http://localhost:4005/api/chats/matiasbernoulli@ejemplo.com`, {
         method: "POST",
@@ -124,12 +125,14 @@ const handleSend = async () => {
     } catch (err) {
       console.error("Error guardando mensaje del asistente:", err);
     }
+*/
   } catch (e: any) {
     const errorMsg: ChatMsg = { 
       role: "assistant", 
       content: "⚠️ No se pudo conectar con el servidor." 
     };
     setMessages(prev => [...prev, errorMsg]);
+    /*
     try {
       await fetch(`http://localhost:4005/api/chats/matiasbernoulli@ejemplo.com`, {
         method: "POST",
@@ -142,13 +145,12 @@ const handleSend = async () => {
       });
     } catch (err) {
       console.error("Error guardando mensaje de error del asistente:", err);
-    }
+    }*/
   } finally {
     setIsSending(false);
     setIsLoading(false);
   }
 };
-
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
@@ -156,6 +158,7 @@ const handleSend = async () => {
     }
   };
 
+    /*
   useEffect(() => {
     // Llamada a la API para obtener el historial
     const fetchChats = async () => {
@@ -184,7 +187,7 @@ const handleSend = async () => {
     };
 
     fetchChats();
-  }, []);
+  }, []);*/
 
   return (
     <Flex direction="row" h="100vh">
