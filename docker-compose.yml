@@ -7,12 +7,20 @@ services:
     environment:
       - NODE_ENV=production
     restart: always
+    networks:
+      - red_taller_software
 
   frontend:
     build: ./frontend/client
     container_name: valdiv-ia-frontend
     ports:
-      - "3005:80"          # Servido por nginx
+      - "3005:80"
     environment:
       - NODE_ENV=production
     restart: always
+    networks:
+      - red_taller_software
+
+networks:
+  red_taller_software:
+    external: true
