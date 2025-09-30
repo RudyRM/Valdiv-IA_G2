@@ -1,4 +1,4 @@
-# Proyecto Full Stack 🚀
+# Valdiv_IA 🚀
 
 Este proyecto consta de **tres componentes principales**:  
 1. **Frontend** (`frontend/client`) - Construido con Vite + React.  
@@ -52,9 +52,10 @@ Esto levantará los contenedores de las bases de datos necesarios para el proyec
 - Ejecutar el frontend.
 
 📂 Estructura del Proyecto
-bash
+```bash
 .
 ├── frontend/
 │   └── client/        # Vite + React (interfaz de usuario)
 ├── backend/           # Node.js (API REST/servicios)
 └── databases/         # Docker Compose (bases de datos)
+```
