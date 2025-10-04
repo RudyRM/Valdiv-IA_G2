@@ -12,7 +12,6 @@ import MessageInput from "../../components/MessageInput";
 
 type ChatMsg = { role: "user" | "assistant"; content: string };
 
-const API_URL = import.meta.env.VITE_API_URL;
 const MAX_CHARS = parseInt(import.meta.env.VITE_MAX_CHARS);
 
 const Chat: React.FC = () => {
