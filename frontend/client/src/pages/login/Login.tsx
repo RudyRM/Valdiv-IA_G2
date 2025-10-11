@@ -13,6 +13,7 @@ import {
 import { motion } from 'framer-motion'
 import Navbar from '../../components/Navbar'
 import loboMarino from '../../assets/lobo-marino.png'
+import { Link } from 'react-router-dom'
 
 const MotionBox = motion.create(Box)
 
@@ -82,7 +83,7 @@ export default function Login() {
 
             <Text mt={6} fontSize="sm" color="gray.500">
               ¿No tienes una cuenta?{' '}
-              <Button variant="link" colorScheme="green" size="sm">
+              <Button as={Link} variant="link" colorScheme="green" size="sm" to="/register">
                 Regístrate
               </Button>
             </Text>
