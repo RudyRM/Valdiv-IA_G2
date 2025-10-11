@@ -1,6 +1,6 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
-import Home from './pages/Home';
+import Home from './pages/home/Home';
 import Chat from './pages/chat/Chat';
 import User from './pages/user/User';
 import Register from './pages/register/Register';
