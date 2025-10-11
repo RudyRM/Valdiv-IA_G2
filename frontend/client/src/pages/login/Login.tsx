@@ -1,135 +1,128 @@
-import React, { useState } from "react";
+import React from 'react'
 import {
   Box,
-  Button,
-  Input,
+  Flex,
   Heading,
-  VStack,
+  Input,
+  Button,
+  Stack,
   Text,
-} from "@chakra-ui/react";
-import { Toaster, toaster } from "../../components/ui/toaster";
-import { FormControl, FormLabel } from "@chakra-ui/form-control";
+  Container,
+  Center,
+} from '@chakra-ui/react'
+import { motion } from 'framer-motion'
+import Navbar from '../../components/Navbar'
+import loboMarino from '../../assets/lobo-marino.png'
 
-const Login: React.FC = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    password: "",
-    confirmPassword: "",
-  });
+const MotionBox = motion.create(Box)
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (!formData.name || !formData.email || !formData.password || !formData.confirmPassword) {
-      toaster({
-        title: "Campos incompletos",
-        description: "Por favor complete todos los campos",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    if (formData.password !== formData.confirmPassword) {
-      toaster({
-        title: "Contraseñas no coinciden",
-        description: "Revisa tus contraseñas",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    setIsSubmitting(true);
-    try {
-      // Aquí tu lógica para registrar al usuario
-      toaster({
-        title: "Registro exitoso",
-        description: "Su cuenta ha sido creada",
-      });
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        password: "",
-        confirmPassword: "",
-      });
-    } catch (err) {
-      toaster({
-        title: "Error en registro",
-        description: "Intente nuevamente",
-        variant: "destructive",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+export default function Login() {
+  const bg = 'gray.50';
+  const formBg = 'white'
 
   return (
-    <Box
-      minH="100vh"
-      display="flex"
-      alignItems="center"
-      justifyContent="center"
-      bg="gray.50"
-      p={4}
-    >
-      <Box
-        bg="white"
-        p={8}
-        borderRadius="lg"
-        boxShadow="lg"
-        maxW="md"
-        w="100%"
-      >
-        <Heading as="h1" mb={6} size="lg" textAlign="center">
-          Iniciar sesión
-        </Heading>
-        <form onSubmit={handleSubmit}>
-          <VStack spacing={4}>
-            <FormControl id="email">
-              <FormLabel>Email</FormLabel>
-              <Input
-                name="email"
-                type="email"
-                placeholder="tu@email.com"
-                value={formData.email}
-                onChange={handleChange}
-              />
-            </FormControl>
-            <FormControl id="password" paddingBottom={20}>
-              <FormLabel>Contraseña</FormLabel>
-              <Input
-                name="password"
-                type="password"
-                placeholder="••••••••"
-                value={formData.password}
-                onChange={handleChange}
-              />
-            </FormControl>
-            <Button
-              bgColor="green"
-              type="submit"
-              width="full"
-              isLoading={isSubmitting}
+    <>
+      <Navbar />
+      <Container maxW={'6xl'} py={{ base: 12, md: 24 }}>
+        <Stack
+          spacing={{ base: 10, md: 16 }}
+          direction={{ base: 'column', md: 'row' }}
+          align={'center'}
+          justify={'space-between'}
+        >
+          {/* LEFT SIDE: LOGIN FORM */}
+          <Flex
+            flex={1}
+            bg={formBg}
+            borderRadius={'2xl'}
+            boxShadow={'2xl'}
+            p={{ base: 8, md: 12 }}
+            direction={'column'}
+            justify={'center'}
+            align={'center'}
+          >
+            <Heading
+              mb={6}
+              fontWeight={700}
+              fontSize={{ base: '3xl', md: '4xl' }}
+              color={'green.500'}
             >
-              Iniciar sesión
-            </Button>
-          </VStack>
-        </form>
-        <Text mt={4} textAlign="center" fontSize="sm">
-          ¿No tienes cuenta? <a href="/register" style={{ color: "#3182ce" }}>Regístrate</a>
-        </Text>
-      </Box>
-      <Toaster /> {/* Esto pinta los toasts */}
-    </Box>
-  );
-};
+              Inicia sesión
+            </Heading>
 
-export default Login;
+            <Text color={'gray.500'} mb={8} textAlign="center">
+              Accede a tu cuenta para explorar Valdivia al instante.
+            </Text>
+
+            <Stack spacing={4} w={'100%'} maxW={'md'}>
+              <Input
+                placeholder="correo@ejemplo.com"
+                type="email"
+                variant="filled"
+                bg={'gray.100'}
+                _focus={{ bg: 'gray.200' }}
+              />
+              <Input
+                placeholder="**********"
+                type="password"
+                variant="filled"
+                bg={'gray.100'}
+                _focus={{ bg: 'gray.200' }}
+              />
+              <Button
+                colorScheme="green"
+                bg="green.400"
+                size="lg"
+                rounded="full"
+                _hover={{ bg: 'green.500' }}
+              >
+                Entrar
+              </Button>
+            </Stack>
+
+            <Text mt={6} fontSize="sm" color="gray.500">
+              ¿No tienes una cuenta?{' '}
+              <Button variant="link" colorScheme="green" size="sm">
+                Regístrate
+              </Button>
+            </Text>
+          </Flex>
+
+          {/* RIGHT SIDE: ANIMATED LOBO MARINO */}
+          <Center flex={1}>
+            <MotionBox
+              w={{ base: '250px', md: '350px' }}
+              h={{ base: '250px', md: '350px' }}
+              borderRadius={'full'}
+              overflow="hidden"
+              bgGradient="radial(circle at center, #38A169, #2F855A)"
+              display="flex"
+              alignItems="center"
+              justifyContent="center"
+              boxShadow="2xl"
+              animate={{
+                y: [0, -15, 0],
+                rotate: [0, 2, -2, 0],
+              }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                repeatType: 'loop',
+                ease: 'easeInOut',
+              }}
+            >
+              <Box
+                as="img"
+                src={loboMarino}
+                alt="Mascota lobo marino"
+                w="100%"
+                h="100%"
+                objectFit="contain"
+              />
+            </MotionBox>
+          </Center>
+        </Stack>
+      </Container>
+    </>
+  )
+}

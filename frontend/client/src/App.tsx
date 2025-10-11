@@ -4,6 +4,7 @@ import Home from './pages/home/Home';
 import Chat from './pages/chat/Chat';
 import User from './pages/user/User';
 import Register from './pages/register/Register';
+import Login from './pages/login/Login';
 
 const App: React.FC = () => {
   return (
@@ -11,6 +12,7 @@ const App: React.FC = () => {
       <Route path="/" element={<Home />} />
       <Route path="/chat" element={<Chat />} />
       <Route path="/user" element={<User />} />
+      <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
     </Routes>
   );
