@@ -94,7 +94,7 @@ export default function Navbar() {
           transform="translateX(-50%)"
         >
           <NavLink href="/">Home</NavLink>
-          <NavLink href="/nosotros">Nosotros</NavLink>
+          <NavLink href="/us">Nosotros</NavLink>
         </HStack>
 
         {/* Botones de acción y menú móvil */}
@@ -153,7 +153,7 @@ export default function Navbar() {
         >
           <Stack as="nav" spacing={4} px={4}>
             <NavLink href="/">Home</NavLink>
-            <NavLink href="/nosotros">Nosotros</NavLink>
+            <NavLink href="/us">Nosotros</NavLink>
             <Button
               as={RouterLink}
               to="/login"

@@ -1,7 +1,8 @@
 import { Box, Heading, Container, Text, Button, Stack, Center } from '@chakra-ui/react'
 import { motion } from 'framer-motion'
 import Navbar from '../../components/Navbar'
-import loboMarino from '../../assets/lobo-marino.png'
+import loboMarino from '../../assets/lobo-home.png'
+import { Link } from 'react-router-dom'
 
 const MotionBox = motion.create(Box)
 
@@ -39,10 +40,12 @@ export default function HeroChatbot() {
               justify={{ base: 'center', md: 'flex-start' }}
             >
               <Button
+                as={Link}
                 colorScheme={'green'}
                 bg={'green.400'}
                 rounded={'full'}
                 px={8}
+                to='/chat'
                 _hover={{ bg: 'green.500' }}
               >
                 Comenzar

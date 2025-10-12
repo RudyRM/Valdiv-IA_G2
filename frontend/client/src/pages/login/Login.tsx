@@ -12,7 +12,7 @@ import {
 } from '@chakra-ui/react'
 import { motion } from 'framer-motion'
 import Navbar from '../../components/Navbar'
-import loboMarino from '../../assets/lobo-marino.png'
+import loboMarino from '../../assets/lobo-saludando.png'
 import { Link } from 'react-router-dom'
 
 const MotionBox = motion.create(Box)

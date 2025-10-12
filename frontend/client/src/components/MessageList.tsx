@@ -1,5 +1,7 @@
-import { VStack, Flex, Box, Text, Spinner } from "@chakra-ui/react";
+import { VStack, Flex, Box, Text, Spinner, Image } from "@chakra-ui/react";
+import { motion } from "framer-motion";
 import { MutableRefObject } from "react";
+import loboMarino from "../assets/lobo-marino-cara.png";
 
 type ChatMsg = { role: "user" | "assistant"; content: string };
 
@@ -9,48 +11,136 @@ interface MessageListProps {
   messagesEndRef: MutableRefObject<HTMLDivElement | null>;
 }
 
-const MessageList: React.FC<MessageListProps> = ({ messages, isLoading, messagesEndRef }) => {
+const MotionBox = motion.create(Box);
+const MotionImage = motion.create(Image);
+
+const MessageList: React.FC<MessageListProps> = ({
+  messages,
+  isLoading,
+  messagesEndRef,
+}) => {
   return (
-    <VStack align="stretch" gap={10} flex="1" px={4} py={6}>
+    <VStack
+      align="stretch"
+      spacing={6}
+      flex="1"
+      px={{ base: 4, md: 6 }}
+      py={{ base: 4, md: 8 }}
+      overflowY="auto"
+      maxH="calc(100vh - 180px)"
+      sx={{
+        scrollbarWidth: "thin",
+        scrollbarColor: "rgba(0,0,0,0.15) transparent",
+      }}
+    >
       {messages.map((msg, idx) => (
         <Flex
           key={idx}
           justify={msg.role === "user" ? "flex-end" : "flex-start"}
+          align="flex-end"
+          gap={3}
         >
-          <Box
-            bg={msg.role === "user" ? "rgba(34, 197, 94, 0.15)" : "transparent"}
-            border={msg.role === "user" ? "1px solid" : "none"}
-            borderColor="rgba(34, 197, 94, 0.2)"
-            p={msg.role === "user" ? 4 : 0}
-            borderRadius={msg.role === "user" ? "18px" : "0"}
-            maxW="75%"
-            boxShadow={msg.role === "user" ? "0 1px 4px rgba(0, 0, 0, 0.05)" : "none"}
-            wordBreak="break-word"
-            overflowWrap="break-word"
+          {/* Assistant avatar con zoom */}
+          {msg.role === "assistant" && (
+            <MotionBox
+              w="40px"
+              h="40px"
+              minW="40px"
+              borderRadius="full"
+              overflow="hidden"
+              boxShadow="0 2px 6px rgba(0,0,0,0.15)"
+              display="flex"
+              alignItems="center"
+              justifyContent="center"
+              bgGradient="radial(circle at center, #38A169, #2F855A)"
+              whileHover={{ scale: 1.15 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              cursor="pointer"
+            >
+              <MotionImage
+                src={loboMarino}
+                alt="Asistente lobo marino"
+                w="100%"
+                h="100%"
+                objectFit="contain"
+                whileHover={{ scale: 1.1 }}
+                transition={{ type: "spring", stiffness: 250, damping: 18 }}
+              />
+            </MotionBox>
+          )}
 
+          {/* Message bubble */}
+          <MotionBox
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            bg={msg.role === "user" ? "green.400" : "gray.50"}
+            color={msg.role === "user" ? "white" : "gray.800"}
+            borderRadius={
+              msg.role === "user"
+                ? "18px 18px 4px 18px"
+                : "18px 18px 18px 4px"
+            }
+            px={4}
+            py={3}
+            maxW={{ base: "85%", md: "70%" }}
+            boxShadow={
+              msg.role === "user"
+                ? "0 3px 8px rgba(72,187,120,0.25)"
+                : "0 1px 3px rgba(0,0,0,0.08)"
+            }
+            border={
+              msg.role === "assistant" ? "1px solid rgba(0,0,0,0.05)" : "none"
+            }
+            _hover={{
+              transform: "translateY(-2px)",
+              transition: "all 0.15s ease",
+            }}
           >
-            <Text 
-              whiteSpace="pre-wrap" 
-              color={msg.role === "user" ? "gray.800" : "gray.700"}
+            <Text
+              whiteSpace="pre-wrap"
               fontSize="15px"
-              lineHeight="1.5"
+              lineHeight="1.6"
+              wordBreak="break-word"
             >
               {msg.content}
             </Text>
-          </Box>
+          </MotionBox>
         </Flex>
       ))}
 
+      {/* Loader “Pensando…” */}
       {isLoading && (
-        <Flex justify="flex-start">
-          <Box
+        <Flex justify="flex-start" align="center" gap={2} ml={1}>
+          <MotionBox
+            w="40px"
+            h="40px"
+            minW="40px"
+            borderRadius="full"
+            overflow="hidden"
+            boxShadow="0 2px 6px rgba(0,0,0,0.15)"
             display="flex"
             alignItems="center"
-            gap={2}
-            py={2}
+            justifyContent="center"
+            bgGradient="radial(circle at center, #38A169, #2F855A)"
+            animate={{ scale: [1, 1.1, 1] }}
+            transition={{
+              duration: 1.5,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
           >
-            <Spinner size="sm" color="gray.400" thickness="2px" />
-            <Text fontSize="14px" color="gray.500">
+            <Image
+              src={loboMarino}
+              alt="Asistente lobo marino"
+              w="100%"
+              h="100%"
+              objectFit="contain"
+            />
+          </MotionBox>
+          <Box display="flex" alignItems="center" gap={2} py={2}>
+            <Spinner size="sm" color="green.400" thickness="2px" />
+            <Text fontSize="14px" color="gray.500" fontStyle="italic">
               Pensando...
             </Text>
           </Box>
