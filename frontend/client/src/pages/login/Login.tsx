@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import {
   Box,
   Flex,
@@ -13,13 +13,77 @@ import {
 import { motion } from 'framer-motion'
 import Navbar from '../../components/Navbar'
 import loboMarino from '../../assets/lobo-saludando.png'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 const MotionBox = motion.create(Box)
 
 export default function Login() {
-  const bg = 'gray.50';
-  const formBg = 'white'
+  const [formData, setFormData] = useState({ email: '', password: '' })
+  const [isLoading, setIsLoading] = useState(false)
+  const [alert, setAlert] = useState({ message: '', status: '' })
+
+  const navigate = useNavigate()
+
+  const handleChange = (e) => {
+    const { name, value } = e.target
+    setFormData((prev) => ({ ...prev, [name]: value }))
+  }
+
+  const validateEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+
+  const handleLogin = async () => {
+    const { email, password } = formData
+
+    // Validaciones básicas
+    if (!email || !password) {
+      setAlert({ message: 'Por favor, completa todos los campos.', status: 'warning' })
+      return
+    }
+    if (!validateEmail(email)) {
+      setAlert({ message: 'Introduce un correo electrónico válido.', status: 'error' })
+      return
+    }
+
+    try {
+      setIsLoading(true)
+      setAlert({ message: '', status: '' })
+
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Credenciales inválidas.')
+      }
+
+      // Guardar token y usuario
+      localStorage.setItem('token', data.token)
+      localStorage.setItem('user', JSON.stringify(data.user))
+
+      setAlert({
+        message: `Inicio de sesión exitoso. Bienvenido, ${data.user.email}.`,
+        status: 'success',
+      })
+
+      // Redirigir tras breve delay
+      setTimeout(() => navigate('/chat'), 1500)
+    } catch (error) {
+      console.error('Error en el login:', error)
+      setAlert({
+        message:
+          error.message === 'Failed to fetch'
+            ? 'Error al conectar con el servidor. Inténtalo más tarde.'
+            : 'Credenciales incorrectas o usuario desactivado.',
+        status: 'error',
+      })
+    } finally {
+      setIsLoading(false)
+    }
+  }
 
   return (
     <>
@@ -34,7 +98,7 @@ export default function Login() {
           {/* LEFT SIDE: LOGIN FORM */}
           <Flex
             flex={1}
-            bg={formBg}
+            bg={'white'}
             borderRadius={'2xl'}
             boxShadow={'2xl'}
             p={{ base: 8, md: 12 }}
@@ -58,16 +122,22 @@ export default function Login() {
             <Stack spacing={4} w={'100%'} maxW={'md'}>
               <Input
                 placeholder="correo@ejemplo.com"
+                name="email"
                 type="email"
+                value={formData.email}
+                onChange={handleChange}
                 variant="filled"
-                bg={'gray.100'}
+                bg="gray.100"
                 _focus={{ bg: 'gray.200' }}
               />
               <Input
                 placeholder="**********"
+                name="password"
                 type="password"
+                value={formData.password}
+                onChange={handleChange}
                 variant="filled"
-                bg={'gray.100'}
+                bg="gray.100"
                 _focus={{ bg: 'gray.200' }}
               />
               <Button
@@ -76,9 +146,29 @@ export default function Login() {
                 size="lg"
                 rounded="full"
                 _hover={{ bg: 'green.500' }}
+                onClick={handleLogin}
+                isLoading={isLoading}
+                loadingText="Entrando..."
               >
                 Entrar
               </Button>
+
+              {alert.message && (
+                <Text
+                  mt={4}
+                  color={
+                    alert.status === 'error'
+                      ? 'red.500'
+                      : alert.status === 'success'
+                      ? 'green.500'
+                      : 'yellow.500'
+                  }
+                  fontWeight="semibold"
+                  textAlign="center"
+                >
+                  {alert.message}
+                </Text>
+              )}
             </Stack>
 
             <Text mt={6} fontSize="sm" color="gray.500">

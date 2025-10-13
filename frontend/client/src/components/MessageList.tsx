@@ -2,6 +2,8 @@ import { VStack, Flex, Box, Text, Spinner, Image } from "@chakra-ui/react";
 import { motion } from "framer-motion";
 import { MutableRefObject } from "react";
 import loboMarino from "../assets/lobo-marino-cara.png";
+import sealSound from "../assets/seal-sound.mp3";
+
 
 type ChatMsg = { role: "user" | "assistant"; content: string };
 
@@ -13,6 +15,15 @@ interface MessageListProps {
 
 const MotionBox = motion.create(Box);
 const MotionImage = motion.create(Image);
+
+const audio = new Audio(sealSound);
+
+const playSound = () => {
+  audio.currentTime = 0; // Reinicia el sonido si se hace click varias veces
+  audio.play().catch(() => {
+    console.warn("No se pudo reproducir el sonido (interacción bloqueada por el navegador)");
+  });
+};
 
 const MessageList: React.FC<MessageListProps> = ({
   messages,
@@ -43,30 +54,31 @@ const MessageList: React.FC<MessageListProps> = ({
           {/* Assistant avatar con zoom */}
           {msg.role === "assistant" && (
             <MotionBox
-              w="40px"
-              h="40px"
-              minW="40px"
-              borderRadius="full"
-              overflow="hidden"
-              boxShadow="0 2px 6px rgba(0,0,0,0.15)"
-              display="flex"
-              alignItems="center"
-              justifyContent="center"
-              bgGradient="radial(circle at center, #38A169, #2F855A)"
-              whileHover={{ scale: 1.15 }}
-              transition={{ type: "spring", stiffness: 300, damping: 20 }}
-              cursor="pointer"
-            >
-              <MotionImage
-                src={loboMarino}
-                alt="Asistente lobo marino"
-                w="100%"
-                h="100%"
-                objectFit="contain"
-                whileHover={{ scale: 1.1 }}
-                transition={{ type: "spring", stiffness: 250, damping: 18 }}
-              />
-            </MotionBox>
+            w="40px"
+            h="40px"
+            minW="40px"
+            borderRadius="full"
+            overflow="hidden"
+            boxShadow="0 2px 6px rgba(0,0,0,0.15)"
+            display="flex"
+            alignItems="center"
+            justifyContent="center"
+            bgGradient="radial(circle at center, #38A169, #2F855A)"
+            whileHover={{ scale: 1.15 }}
+            transition={{ type: "spring", stiffness: 300, damping: 20 }}
+            cursor="pointer"
+            onClick={playSound} // 🔊 Aquí se ejecuta el sonido
+          >
+            <MotionImage
+              src={loboMarino}
+              alt="Asistente lobo marino"
+              w="100%"
+              h="100%"
+              objectFit="contain"
+              whileHover={{ scale: 1.1 }}
+              transition={{ type: "spring", stiffness: 250, damping: 18 }}
+            />
+          </MotionBox>
           )}
 
           {/* Message bubble */}

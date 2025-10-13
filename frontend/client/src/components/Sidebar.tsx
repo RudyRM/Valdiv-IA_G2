@@ -2,11 +2,13 @@ import {
   Box,
   VStack,
   Button,
-  IconButton,
   Text,
+  HStack,
 } from "@chakra-ui/react";
-import { Link, useLocation } from "react-router-dom";
-import { FiMenu, FiX, FiMessageSquare, FiSearch } from "react-icons/fi";
+
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { FiMenu, FiX, FiMessageSquare, FiSearch, FiSettings, FiLogOut } from "react-icons/fi";
+import { useState } from "react";
 
 interface SidebarProps {
   isOpen: boolean;
@@ -20,6 +22,8 @@ const Sidebar: React.FC<SidebarProps> = ({
   newChat,
 }) => {
   const location = useLocation();
+  const navigate = useNavigate();
+  const [showUserMenu, setShowUserMenu] = useState(false);
 
   const bg = "white";
   const textColor = "gray.800";
@@ -28,6 +32,18 @@ const Sidebar: React.FC<SidebarProps> = ({
   const borderColor = "gray.200";
 
   const isActive = (path: string) => location.pathname === path;
+
+  // Obtener email del localStorage
+  const userData = localStorage.getItem("user");
+  const user = userData ? JSON.parse(userData) : null;
+  const userEmail = user?.email || "user@example.com";
+  const userInitial = userEmail.charAt(0).toUpperCase();
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    navigate("/login");
+  };
 
   return (
     <Box
@@ -48,21 +64,21 @@ const Sidebar: React.FC<SidebarProps> = ({
           justifyContent={isOpen ? "space-between" : "center"}
           alignItems="center"
         >
-          {/* Logo */}
-          {isOpen && <Button
-            as={Link}
-            to="/"
-            variant="ghost"
-            p={1}
-            display="flex"
-            alignItems="center"
-            justifyContent="center"
-            _hover={{ bg: hoverBg }}
-          >
-            <Box as={FiMessageSquare} w={6} h={6} color="green" />
-          </Button>}
+          {isOpen && (
+            <Button
+              as={Link}
+              to="/"
+              variant="ghost"
+              p={1}
+              display="flex"
+              alignItems="center"
+              justifyContent="center"
+              _hover={{ bg: hoverBg }}
+            >
+              <Box as={FiMessageSquare} w={6} h={6} color="green" />
+            </Button>
+          )}
 
-          {/* Toggle Sidebar */}
           <Button
             onClick={toggleSidebar}
             variant="ghost"
@@ -76,8 +92,6 @@ const Sidebar: React.FC<SidebarProps> = ({
           </Button>
         </Box>
 
-
-        {/* Botón Nuevo Chat */}
         <Button
           as={Link}
           to="/chat"
@@ -90,11 +104,10 @@ const Sidebar: React.FC<SidebarProps> = ({
           alignItems="center"
           justifyContent={isOpen ? "flex-start" : "center"}
         >
-          <Box as={FiMessageSquare} w={4} h={4} mr={isOpen ? 2 : 0} /> {/* Icono */}
+          <Box as={FiMessageSquare} w={4} h={4} mr={isOpen ? 2 : 0} />
           {isOpen && "Nueva conversación"}
         </Button>
 
-        {/* Botón Buscar Chat */}
         <Button
           size="sm"
           variant="ghost"
@@ -103,11 +116,10 @@ const Sidebar: React.FC<SidebarProps> = ({
           alignItems="center"
           justifyContent={isOpen ? "flex-start" : "center"}
         >
-          <Box as={FiSearch} w={4} h={4} mr={isOpen ? 2 : 0} /> {/* Icono */}
+          <Box as={FiSearch} w={4} h={4} mr={isOpen ? 2 : 0} />
           {isOpen ? "Buscar conversación" : null}
         </Button>
 
-        {/* Más opciones */}
         {isOpen && (
           <Button
             variant="ghost"
@@ -123,13 +135,70 @@ const Sidebar: React.FC<SidebarProps> = ({
 
         {/* Footer */}
         <Box mt="auto" pt={3} borderTop="1px solid" borderColor={borderColor}>
-          <Text
-            fontSize="xs"
-            color="gray.500"
-            textAlign={isOpen ? "left" : "center"}
-          >
-            {isOpen ? "© 2025 Valdiv_IA" : "©"}
-          </Text>
+          <Box>
+            <Button
+              variant="ghost"
+              w="100%"
+              onClick={() => setShowUserMenu(!showUserMenu)}
+              display="flex"
+              alignItems="center"
+              justifyContent={isOpen ? "flex-start" : "center"}
+              _hover={{ bg: hoverBg }}
+              px={2}
+            >
+              <HStack spacing={isOpen ? 3 : 0}>
+                <Box
+                  w="32px"
+                  h="32px"
+                  borderRadius="full"
+                  bg="green.400"
+                  display="flex"
+                  alignItems="center"
+                  justifyContent="center"
+                  color="white"
+                  fontWeight="bold"
+                  fontSize="sm"
+                >
+                  {userInitial}
+                </Box>
+                {isOpen && <Text fontSize="sm" noOfLines={1}>{userEmail}</Text>}
+              </HStack>
+            </Button>
+
+            {showUserMenu && (
+              <VStack
+                align="stretch"
+                bg="white"
+                mt={1}
+                border="1px solid"
+                borderColor="gray.200"
+                borderRadius="md"
+                shadow="md"
+                spacing={0}
+                overflow="hidden"
+              >
+                <Button
+                  variant="ghost"
+                  justifyContent="flex-start"
+                  size="sm"
+                  leftIcon={<FiSettings />}
+                  _hover={{ bg: hoverBg }}
+                >
+                  Configuración
+                </Button>
+                <Button
+                  variant="ghost"
+                  justifyContent="flex-start"
+                  size="sm"
+                  leftIcon={<FiLogOut />}
+                  _hover={{ bg: hoverBg }}
+                  onClick={handleLogout}
+                >
+                  Cerrar sesión
+                </Button>
+              </VStack>
+            )}
+          </Box>
         </Box>
       </VStack>
     </Box>

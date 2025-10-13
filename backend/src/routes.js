@@ -5,6 +5,7 @@ import bcrypt from 'bcrypt';
 import user_db from './db_user.js';
 import chats_db from './db_chats.js';
 import { authenticateToken } from './middleware/auth.js';
+import jwt from 'jsonwebtoken';
 
 const router = Router();
 

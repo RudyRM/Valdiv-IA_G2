@@ -11,15 +11,20 @@ const Header: React.FC = () => {
       alignItems="center"
       bg="white"
     >
-      <Text 
-        fontSize="xl" 
-        fontWeight="700" 
-        color="green.800"
-        letterSpacing="-0.025em"
-        fontFamily="system-ui, -apple-system, 'Segoe UI', sans-serif"
-      >
-        ValdivIA
-      </Text>
+      
+<Text fontSize="xl" fontWeight="700" letterSpacing="-0.025em">
+  Valdiv
+  <Text
+    as="span"
+    color="green.400"
+    fontWeight="extrabold"
+    display="inline-block"
+    _hover={{ transform: "scale(1.1)", transition: "0.2s ease" }}
+  >
+    IA
+  </Text>
+</Text>
+
     </Box>
   );
 };

@@ -7,9 +7,10 @@ import {
   Button,
   useDisclosure,
   Stack,
+  Text,
   Heading,
 } from "@chakra-ui/react";
-import { Link as RouterLink } from "react-router-dom";
+import { Link as RouterLink, useLocation } from "react-router-dom";
 import React from "react";
 
 // Íconos SVG personalizados
@@ -51,17 +52,25 @@ const CloseIcon = (props: React.SVGProps<SVGSVGElement>) => (
 interface NavLinkProps {
   href: string;
   children: React.ReactNode;
+  active?: boolean;
 }
 
-const NavLink: React.FC<NavLinkProps> = ({ href, children }) => (
+const NavLink: React.FC<NavLinkProps> = ({ href, children, active }) => (
   <Link
     as={RouterLink}
     to={href}
     px={3}
     py={2}
-    rounded="md"
-    fontWeight="medium"
-    _hover={{ textDecoration: "none", bg: "gray.100" }}
+    fontWeight={active ? "semibold" : "medium"}
+    borderBottom={active ? "3px solid" : "3px solid transparent"}
+    borderColor={active ? "green.400" : "transparent"}
+    color={active ? "green.600" : "gray.700"}
+    _hover={{
+      textDecoration: "none",
+      color: "green.600",
+      borderColor: "green.400",
+      transition: "all 0.2s ease",
+    }}
   >
     {children}
   </Link>
@@ -69,6 +78,7 @@ const NavLink: React.FC<NavLinkProps> = ({ href, children }) => (
 
 export default function Navbar() {
   const { isOpen, onOpen, onClose } = useDisclosure();
+  const location = useLocation();
 
   return (
     <Box bg="white" px={4} shadow="md" position="sticky" top={0} zIndex={50}>
@@ -80,8 +90,29 @@ export default function Navbar() {
         mx="auto"
       >
         {/* Logo */}
-        <Heading size="md" color="green.400" fontWeight="bold">
-          Valdiv_IA
+        <Heading
+          size="md"
+          fontWeight="bold"
+          letterSpacing="-0.025em"
+          fontFamily="system-ui, -apple-system, 'Segoe UI', sans-serif"
+          display="flex"
+          alignItems="center"
+          color="green.800"
+        >
+          Valdiv
+          <Text
+            as="span"
+            color="green.400"
+            fontWeight="extrabold"
+            display="inline-block"
+            ml={1}
+            _hover={{
+              transform: "scale(1.15)",
+              transition: "all 0.2s ease",
+            }}
+          >
+            IA
+          </Text>
         </Heading>
 
         {/* Menú centrado en desktop */}
@@ -93,13 +124,16 @@ export default function Navbar() {
           left="50%"
           transform="translateX(-50%)"
         >
-          <NavLink href="/">Home</NavLink>
-          <NavLink href="/us">Nosotros</NavLink>
+          <NavLink href="/" active={location.pathname === "/"}>
+            Home
+          </NavLink>
+          <NavLink href="/us" active={location.pathname === "/us"}>
+            Nosotros
+          </NavLink>
         </HStack>
 
         {/* Botones de acción y menú móvil */}
         <Flex alignItems="center" gap={3}>
-          {/* Botones visibles en desktop */}
           <Button
             as={RouterLink}
             to="/login"
@@ -144,7 +178,7 @@ export default function Navbar() {
           pb={4}
           display={{ md: "none" }}
           position="absolute"
-          top="64px" // altura del navbar
+          top="64px"
           right={0}
           left={0}
           bg="white"
@@ -152,8 +186,12 @@ export default function Navbar() {
           zIndex={40}
         >
           <Stack as="nav" spacing={4} px={4}>
-            <NavLink href="/">Home</NavLink>
-            <NavLink href="/us">Nosotros</NavLink>
+            <NavLink href="/" active={location.pathname === "/"}>
+              Home
+            </NavLink>
+            <NavLink href="/us" active={location.pathname === "/us"}>
+              Nosotros
+            </NavLink>
             <Button
               as={RouterLink}
               to="/login"
