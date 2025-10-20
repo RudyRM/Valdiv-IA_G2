@@ -14,13 +14,13 @@ def mostrar_todo():
     data = print_all()
     return data
 
-## Envia todos los local
+## Envia todos los locales
 @app.get("/mostrar/locales")
 def mostrar_todos_locales():
     data = print_all_places()
     return data
 
-## Envia todos las instancias de local con el mismo nombre ingresado
+## Envia todas las instancias de local con el mismo nombre ingresado
 @app.get("/mostrar/locales/{nombre_local}")
 def mostrar_local(nombre_local : str):
     data = print_place(nombre_local)

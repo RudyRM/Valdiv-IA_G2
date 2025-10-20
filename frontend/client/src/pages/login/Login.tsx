@@ -1,135 +1,219 @@
-import React, { useState } from "react";
+import React, { useState } from 'react'
 import {
   Box,
-  Button,
-  Input,
+  Flex,
   Heading,
-  VStack,
+  Input,
+  Button,
+  Stack,
   Text,
-} from "@chakra-ui/react";
-import { Toaster, toaster } from "../../components/ui/toaster";
-import { FormControl, FormLabel } from "@chakra-ui/form-control";
+  Container,
+  Center,
+} from '@chakra-ui/react'
+import { motion } from 'framer-motion'
+import Navbar from '../../components/Navbar'
+import loboMarino from '../../assets/lobo-saludando.png'
+import { Link, useNavigate } from 'react-router-dom'
 
-const Login: React.FC = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    password: "",
-    confirmPassword: "",
-  });
+const MotionBox = motion.create(Box)
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
+export default function Login() {
+  const [formData, setFormData] = useState({ email: '', password: '' })
+  const [isLoading, setIsLoading] = useState(false)
+  const [alert, setAlert] = useState({ message: '', status: '' })
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+  const navigate = useNavigate()
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleChange = (e) => {
+    const { name, value } = e.target
+    setFormData((prev) => ({ ...prev, [name]: value }))
+  }
 
-    if (!formData.name || !formData.email || !formData.password || !formData.confirmPassword) {
-      toaster({
-        title: "Campos incompletos",
-        description: "Por favor complete todos los campos",
-        variant: "destructive",
-      });
-      return;
+  const validateEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+
+  const handleLogin = async () => {
+    const { email, password } = formData
+
+    // Validaciones básicas
+    if (!email || !password) {
+      setAlert({ message: 'Por favor, completa todos los campos.', status: 'warning' })
+      return
+    }
+    if (!validateEmail(email)) {
+      setAlert({ message: 'Introduce un correo electrónico válido.', status: 'error' })
+      return
     }
 
-    if (formData.password !== formData.confirmPassword) {
-      toaster({
-        title: "Contraseñas no coinciden",
-        description: "Revisa tus contraseñas",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    setIsSubmitting(true);
     try {
-      // Aquí tu lógica para registrar al usuario
-      toaster({
-        title: "Registro exitoso",
-        description: "Su cuenta ha sido creada",
-      });
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        password: "",
-        confirmPassword: "",
-      });
-    } catch (err) {
-      toaster({
-        title: "Error en registro",
-        description: "Intente nuevamente",
-        variant: "destructive",
-      });
+      setIsLoading(true)
+      setAlert({ message: '', status: '' })
+
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Credenciales inválidas.')
+      }
+
+      // Guardar token y usuario
+      localStorage.setItem('token', data.token)
+      localStorage.setItem('user', JSON.stringify(data.user))
+
+      setAlert({
+        message: `Inicio de sesión exitoso. Bienvenido, ${data.user.email}.`,
+        status: 'success',
+      })
+
+      // Redirigir tras breve delay
+      setTimeout(() => navigate('/chat'), 1500)
+    } catch (error) {
+      console.error('Error en el login:', error)
+      setAlert({
+        message:
+          error.message === 'Failed to fetch'
+            ? 'Error al conectar con el servidor. Inténtalo más tarde.'
+            : 'Credenciales incorrectas o usuario desactivado.',
+        status: 'error',
+      })
     } finally {
-      setIsSubmitting(false);
+      setIsLoading(false)
     }
-  };
+  }
 
   return (
-    <Box
-      minH="100vh"
-      display="flex"
-      alignItems="center"
-      justifyContent="center"
-      bg="gray.50"
-      p={4}
-    >
-      <Box
-        bg="white"
-        p={8}
-        borderRadius="lg"
-        boxShadow="lg"
-        maxW="md"
-        w="100%"
-      >
-        <Heading as="h1" mb={6} size="lg" textAlign="center">
-          Iniciar sesión
-        </Heading>
-        <form onSubmit={handleSubmit}>
-          <VStack spacing={4}>
-            <FormControl id="email">
-              <FormLabel>Email</FormLabel>
+    <>
+      <Navbar />
+      <Container maxW={'6xl'} py={{ base: 12, md: 24 }}>
+        <Stack
+          spacing={{ base: 10, md: 16 }}
+          direction={{ base: 'column', md: 'row' }}
+          align={'center'}
+          justify={'space-between'}
+        >
+          {/* LEFT SIDE: LOGIN FORM */}
+          <Flex
+            flex={1}
+            bg={'white'}
+            borderRadius={'2xl'}
+            boxShadow={'2xl'}
+            p={{ base: 8, md: 12 }}
+            direction={'column'}
+            justify={'center'}
+            align={'center'}
+          >
+            <Heading
+              mb={6}
+              fontWeight={700}
+              fontSize={{ base: '3xl', md: '4xl' }}
+              color={'green.500'}
+            >
+              Inicia sesión
+            </Heading>
+
+            <Text color={'gray.500'} mb={8} textAlign="center">
+              Accede a tu cuenta para explorar Valdivia al instante.
+            </Text>
+
+            <Stack spacing={4} w={'100%'} maxW={'md'}>
               <Input
+                placeholder="correo@ejemplo.com"
                 name="email"
                 type="email"
-                placeholder="tu@email.com"
                 value={formData.email}
                 onChange={handleChange}
+                variant="filled"
+                bg="gray.100"
+                _focus={{ bg: 'gray.200' }}
               />
-            </FormControl>
-            <FormControl id="password" paddingBottom={20}>
-              <FormLabel>Contraseña</FormLabel>
               <Input
+                placeholder="**********"
                 name="password"
                 type="password"
-                placeholder="••••••••"
                 value={formData.password}
                 onChange={handleChange}
+                variant="filled"
+                bg="gray.100"
+                _focus={{ bg: 'gray.200' }}
               />
-            </FormControl>
-            <Button
-              bgColor="green"
-              type="submit"
-              width="full"
-              isLoading={isSubmitting}
-            >
-              Iniciar sesión
-            </Button>
-          </VStack>
-        </form>
-        <Text mt={4} textAlign="center" fontSize="sm">
-          ¿No tienes cuenta? <a href="/register" style={{ color: "#3182ce" }}>Regístrate</a>
-        </Text>
-      </Box>
-      <Toaster /> {/* Esto pinta los toasts */}
-    </Box>
-  );
-};
+              <Button
+                colorScheme="green"
+                bg="green.400"
+                size="lg"
+                rounded="full"
+                _hover={{ bg: 'green.500' }}
+                onClick={handleLogin}
+                isLoading={isLoading}
+                loadingText="Entrando..."
+              >
+                Entrar
+              </Button>
 
-export default Login;
+              {alert.message && (
+                <Text
+                  mt={4}
+                  color={
+                    alert.status === 'error'
+                      ? 'red.500'
+                      : alert.status === 'success'
+                      ? 'green.500'
+                      : 'yellow.500'
+                  }
+                  fontWeight="semibold"
+                  textAlign="center"
+                >
+                  {alert.message}
+                </Text>
+              )}
+            </Stack>
+
+            <Text mt={6} fontSize="sm" color="gray.500">
+              ¿No tienes una cuenta?{' '}
+              <Button as={Link} variant="link" colorScheme="green" size="sm" to="/register">
+                Regístrate
+              </Button>
+            </Text>
+          </Flex>
+
+          {/* RIGHT SIDE: ANIMATED LOBO MARINO */}
+          <Center flex={1}>
+            <MotionBox
+              w={{ base: '250px', md: '350px' }}
+              h={{ base: '250px', md: '350px' }}
+              borderRadius={'full'}
+              overflow="hidden"
+              bgGradient="radial(circle at center, #38A169, #2F855A)"
+              display="flex"
+              alignItems="center"
+              justifyContent="center"
+              boxShadow="2xl"
+              animate={{
+                y: [0, -15, 0],
+                rotate: [0, 2, -2, 0],
+              }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                repeatType: 'loop',
+                ease: 'easeInOut',
+              }}
+            >
+              <Box
+                as="img"
+                src={loboMarino}
+                alt="Mascota lobo marino"
+                w="100%"
+                h="100%"
+                objectFit="contain"
+              />
+            </MotionBox>
+          </Center>
+        </Stack>
+      </Container>
+    </>
+  )
+}

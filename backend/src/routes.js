@@ -1,29 +1,97 @@
-// src/routes.js
 import { Router } from 'express';
 import { askChatGPT } from './openIA_api.js';
+import { fetchContext } from './services/contextService.js';
 import bcrypt from 'bcrypt';
-//import user_db from './db_user.js';
-//import chats_db from './db_chats.js';
+import user_db from './db_user.js';
+import chats_db from './db_chats.js';
 import { authenticateToken } from './middleware/auth.js';
+import jwt from 'jsonwebtoken';
 
 const router = Router();
+
+
+router.post('/login', async (req, res, next) => {
+  try {
+    const { email, password } = req.body;
+    if (!email || !password)
+      return res.status(400).json({ error: 'Email y password son obligatorios' });
+
+    // 1. Buscar usuario
+    const result = await user_db.query(
+      'SELECT id, email, password_hash, role, is_active FROM users WHERE email=$1',
+      [email]
+    );
+    if (result.rowCount === 0)
+      return res.status(401).json({ error: 'Credenciales inválidas' });
+
+    const user = result.rows[0];
+    if (!user.is_active)
+      return res.status(403).json({ error: 'Usuario desactivado' });
+
+    // 2. Verificar password
+    const match = await bcrypt.compare(password, user.password_hash);
+    if (!match)
+      return res.status(401).json({ error: 'Credenciales inválidas' });
+
+    // 3. Generar JWT
+    const token = jwt.sign(
+      { user_id: user.id, email: user.email, role: user.role },
+      process.env.JWT_SECRET,
+      { expiresIn: '1h' } // ajusta la expiración
+    );
+
+    // 4. Opcional: actualizar last_login
+    await user_db.query('UPDATE users SET last_login=NOW() WHERE id=$1', [user.id]);
+
+    res.json({
+      token,
+      user: {
+        id: user.id,
+        email: user.email,
+        role: user.role,
+      },
+    });
+  } catch (err) {
+    console.error(err);
+    next(err);
+  }
+});
 
 router.post('/chat', async (req, res, next) => {
   try {
     const userMsg = req.body?.message ?? '';
-    const system = { role: 'system', content: `Asistente RAG para Valdivia (CL). Responde solo sobre Valdivia/entorno. 
-                                              No generes código ni temas ajenos. Siempre en el idioma del usuario.
-                                              Si fuentes otra lengua, traduce fiel. No inventes; si falta info, dilo.
-                                              Mantén nombres propios, códigos y unidades.`};
-    const user = { role: 'user', content: userMsg };
 
+    //const ctx = await fetchContext(userMsg);
+
+    const ctx = "Cerveza"
+
+    if (!ctx?.context?.trim()) {
+      return res.json({
+        reply: "No encontré información suficiente en la base para responder con confianza. ¿Puedes ser más específico o cargar nuevas fuentes?",
+        sources: ctx?.indexes_used || []
+      });
+    }
+
+    const system = {
+      role: 'system',
+      content:
+    `Asistente RAG para Valdivia (CL).
+    Responde solo sobre Valdivia/entorno. No inventes; si falta info, dilo.
+    Usa SOLO el contexto provisto. Mantén nombres propios, códigos y unidades.
+
+    Contexto:
+    ${ctx.context}`
+    };
+
+    const user = { role: 'user', content: userMsg };
     const reply = await askChatGPT([system, user]);
-    res.json({ reply });
+
+    res.json({ reply, sources: ctx.chunks });
   } catch (err) {
     next(err);
   }
 });
-/*
+
 router.post('/create_user', async (req, res, next) => {
   try {
     const { name, email, password } = req.body;
@@ -55,54 +123,45 @@ router.post('/create_user', async (req, res, next) => {
     return res.status(500).json({ error: 'Error al crear usuario' });
   }
 });
-// GET /api/chats/:user_id
-router.get('/chats/:user_id', async (req, res, next) => {
+
+// -------------------
+// POST: agregar mensaje
+// -------------------
+router.post('/chats', authenticateToken, async (req, res, next) => {
   try {
-    const { user_id } = req.params;
-
-    // Buscar en la colección "conversations" los chats de ese user_id
-    const conversations = await chats_db
-      .collection('conversations')
-      .find({ user_id })
-      .toArray();
-
-    res.json({ conversations });
-  } catch (err) {
-    console.error(err);
-    next(err);
-  }
-});
-
-router.post('/chats/:user_id', async (req, res, next) => {
-  try {
-    const { user_id } = req.params;
-    const { session_id, role, content } = req.body;
+    const user_id = req.user.user_id; // tomado del token
+    const { session_id, role, content, metadata } = req.body;
 
     if (!session_id || !role || !content) {
-      return res.status(400).json({ error: 'Faltan campos obligatorios' });
+      return res.status(400).json({ error: 'Faltan campos obligatorios: session_id, role o content' });
     }
 
-    const message = {
-      role,
-      content,
-      timestamp: new Date().toISOString(),
-    };
+    const timestamp = new Date();
+    const messageDoc = { session_id, role, content, timestamp };
 
-    // Actualizar la conversación si existe, o crear nueva
-    const result = await chats_db.collection('conversations').updateOne(
-      { user_id, session_id },
-      {
-        $push: { messages: message },
-        $setOnInsert: { created_at: new Date() },
-        $set: { updated_at: new Date() },
+    // Guardar mensaje
+    await chats_db.collection('messages').insertOne(messageDoc);
+
+    // Crear o actualizar sesión
+    const sessionUpdate = {
+      $setOnInsert: {
+        user_id,
+        session_id,
+        status: 'active',
+        metadata: metadata || {},
+        created_at: timestamp,
       },
-      { upsert: true } // crea si no existe
+      $set: { updated_at: timestamp },
+    };
+    await chats_db.collection('sessions').updateOne(
+      { session_id, user_id },
+      sessionUpdate,
+      { upsert: true }
     );
 
     res.status(201).json({
       message: 'Mensaje guardado correctamente',
-      data: message,
-      upserted: result.upsertedId || null,
+      data: messageDoc,
     });
   } catch (err) {
     console.error(err);
@@ -110,6 +169,55 @@ router.post('/chats/:user_id', async (req, res, next) => {
   }
 });
 
+// -------------------
+// GET: obtener chats
+// -------------------
+router.get('/chats', authenticateToken, async (req, res, next) => {
+  try {
+    const user_id = req.user.user_id; // tomado del token
+    const { session_id, limit = 50, skip = 0 } = req.query;
 
-*/
+    if (session_id) {
+      // Traer solo una sesión específica
+      const session = await chats_db.collection('sessions').findOne({ user_id, session_id });
+      if (!session) return res.status(404).json({ status: 'error', error: 'Sesión no encontrada' });
+
+      const messages = await chats_db.collection('messages')
+        .find({ session_id })
+        .sort({ timestamp: 1 })
+        .skip(parseInt(skip))
+        .limit(parseInt(limit))
+        .toArray();
+
+      return res.json({ session: { ...session, messages } });
+    }
+
+    // Traer últimas N sesiones del usuario
+    const sessions = await chats_db.collection('sessions')
+      .find({ user_id })
+      .sort({ updated_at: -1 })
+      .skip(parseInt(skip))
+      .limit(parseInt(limit))
+      .toArray();
+
+    const conversations = await Promise.all(
+      sessions.map(async session => {
+        const messages = await chats_db.collection('messages')
+          .find({ session_id: session.session_id })
+          .sort({ timestamp: 1 })
+          .limit(50)
+          .toArray();
+        return { ...session, messages };
+      })
+    );
+
+    res.json({ conversations });
+
+  } catch (err) {
+    console.error(err);
+    next(err);
+  }
+});
+
+
 export default router;

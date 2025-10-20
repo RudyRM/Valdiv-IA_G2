@@ -2,6 +2,7 @@
 import requests
 import time
 import datetime
+import os
 from pymongo.mongo_client import MongoClient
 from pymongo.server_api import ServerApi
 
@@ -15,7 +16,7 @@ def spacing():
 
 ##Conectarse a la base de datos en mongoDB (Sacado de la pagina oficial)
 def connect_mongo():
-    uri = "mongodb+srv://Admin:admin123098@valdiv-ia.cgyloye.mongodb.net/?retryWrites=true&w=majority&appName=Valdiv-IA"
+    uri = os.environ.get("MONGO_LE_URI")
     # Create a new client and connect to the server
     client = MongoClient(uri, server_api=ServerApi('1'))
     # Send a ping to confirm a successful connection
