@@ -1,154 +1,241 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Flex, VStack } from "@chakra-ui/react";
-
+import {
+  Flex,
+  VStack,
+  Button,
+  useBreakpointValue,
+  Box,
+} from "@chakra-ui/react";
 import { Toaster } from "../../components/ui/toaster";
-import { Link } from "react-router-dom";
-
 import Sidebar from "../../components/Sidebar";
 import Header from "../../components/Header";
 import MessageList from "../../components/MessageList";
 import MessageInput from "../../components/MessageInput";
-
+import { FiMenu } from "react-icons/fi"; // Icono para el botón
 
 type ChatMsg = { role: "user" | "assistant"; content: string };
+// Definimos un tipo simple para la sesión
+type ChatSession = {
+  session_id: string;
+  updated_at: string;
+  messages: ChatMsg[];
+  [key: string]: any; // Para otras propiedades como user_id, etc.
+};
 
-const API_URL = import.meta.env.VITE_API_URL;
-const MAX_CHARS = parseInt(import.meta.env.VITE_MAX_CHARS);
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4005";
+const MAX_CHARS = parseInt(import.meta.env.VITE_MAX_CHARS || "5000");
+const WELCOME_MESSAGE: ChatMsg = {
+  role: "assistant",
+  content: "¡Hola! 👋 Soy tu asistente, ¿en qué puedo ayudarte hoy?",
+};
 
 const Chat: React.FC = () => {
-  
-  const [messages, setMessages] = useState<ChatMsg[]>([
-    { role: "assistant", content: "¡Hola! 👋 Soy tu asistente, ¿en qué puedo ayudarte hoy?" },
-  ]);
+  // Estado de los mensajes de la sesión ACTIVA
+  const [messages, setMessages] = useState<ChatMsg[]>([WELCOME_MESSAGE]);
+  // Estado de TODAS las sesiones del usuario
+  const [sessions, setSessions] = useState<ChatSession[]>([]);
+  // ID de la sesión activa. 'null' significa "Nuevo Chat"
+  const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
+
   const [input, setInput] = useState("");
   const [isSending, setIsSending] = useState(false);
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
+  const [userEmail, setUserEmail] = useState<string | null>(null);
+
+  // Estado del Sidebar (inicia abierto en desktop)
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+
+  // Hook para detectar móvil
+  const isMobile = useBreakpointValue({ base: true, md: false });
+
+  // Efecto para cerrar el sidebar por defecto en la carga inicial de móvil
+  const [initialLoad, setInitialLoad] = useState(true);
+  useEffect(() => {
+    if (initialLoad && isMobile) {
+      setIsSidebarOpen(false);
+      setInitialLoad(false);
+    }
+  }, [isMobile, initialLoad]);
+
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const token = localStorage.getItem("token");
 
-  
+  // --- 🔹 Obtener email del usuario
+  useEffect(() => {
+    const userData = localStorage.getItem("user");
+    if (userData) {
+      try {
+        const user = JSON.parse(userData);
+        setUserEmail(user?.email || null);
+      } catch (error) {
+        console.error("Error parseando 'user' de localStorage:", error);
+      }
+    }
+  }, []);
 
-// Scroll automático (hacia abajo) cuando se envian mensajes
+  // --- 🔹 Scroll automático
   useEffect(() => {
     setTimeout(() => {
       if (messagesEndRef.current) {
-        messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
-        
-        // Hacer scroll extra para asegurar que llega al fondo
+        messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
         setTimeout(() => {
           const parent = messagesEndRef.current?.parentElement;
-          if (parent) {
-            parent.scrollTop = parent.scrollHeight;
-          }
+          if (parent) parent.scrollTop = parent.scrollHeight;
         }, 50);
       }
     }, 100);
   }, [messages]);
 
+  // --- 🔹 Cargar historial de SESIONES
+  useEffect(() => {
+    if (!userEmail) return;
 
-const handleSend = async () => {
-  const text = input.trim();
-  if (!text || isSending) return;
+    const fetchSessions = async () => {
+      try {
+        const res = await fetch(`${API_URL}/api/chats`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+        if (!res.ok) throw new Error("Error al cargar sesiones");
 
-  setInput("");
-  setIsSending(true);
-  setIsLoading(true);
+        const data = await res.json();
 
-  const userMessage: ChatMsg = { 
-    role: "user", 
-    content: `${text}` 
-  };
+        const chatSessions: ChatSession[] = data.conversations || [];
+        setSessions(chatSessions);
 
-  // Guardar mensaje del usuario en Mongo
-  setMessages(prev => [...prev, userMessage]);
+        setCurrentSessionId(null);
+        setMessages([WELCOME_MESSAGE]);
+      } catch (err) {
+        console.error("Error al cargar chats:", err);
+        setMessages([
+          {
+            role: "assistant",
+            content: "⚠️ Error al cargar el historial de chats.",
+          },
+        ]);
+      }
+    };
 
+    fetchSessions();
+  }, [userEmail, token]); // Depende de userEmail y token
 
-  try {
-    await fetch(`http://localhost:4005/api/chats/matiasbernoulli@ejemplo.com`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        session_id: "matiasbernoulli@ejemplo.com",
-        role: "user",
-        content: text,
-      }),
-    });
-  } catch (err) {
-    console.error("Error guardando mensaje de usuario:", err);
-  }
-
-  // Enviar mensaje al backend para obtener respuesta
-  try {
-    const res = await fetch(`http://localhost:4005/api/chat`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: text }),
-    });
-
-    let data: any = null;
-    try {
-      const payloadText = await res.text();
-      data = payloadText ? JSON.parse(payloadText) : null;
-    } catch {
-      data = null;
+  // --- 🔹 Enviar mensaje
+  const handleSend = async () => {
+    if (!userEmail) {
+      alert("Error: no se ha identificado el usuario.");
+      return;
     }
 
-    let assistantMessage: ChatMsg; // Declarar antes del if
+    const text = input.trim();
+    if (!text || isSending) return;
 
-    if (!res.ok || data?.status === "error") {
-      const msg =
-        data?.error || (res.ok ? "Error desconocido" : `Error HTTP ${res.status}`);
-      assistantMessage = { 
-        role: "assistant", 
-        content: `⚠️ ${msg}` 
-      };
-    } else {
-      assistantMessage = { 
-        role: "assistant", 
-        content: data?.reply || "(sin respuesta)" 
-      };
-    }
+    setInput("");
+    setIsSending(true);
+    setIsLoading(true);
 
-    // Guardar respuesta del asistente en Mongo
-    setMessages(prev => [...prev, assistantMessage]);
+    const isNewSession = currentSessionId === null;
+    const sessionIdToUse = currentSessionId || `${userEmail}-${Date.now()}`;
+
+    const userMessage: ChatMsg = { role: "user", content: text };
+    setMessages((prev) => [...prev, userMessage]);
+
     try {
-      await fetch(`http://localhost:4005/api/chats/matiasbernoulli@ejemplo.com`, {
+      // 1. Guardar mensaje del usuario
+      await fetch(`${API_URL}/api/chats`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
         body: JSON.stringify({
-          session_id: "matiasbernoulli@ejemplo.com",
+          session_id: sessionIdToUse,
+          role: "user",
+          content: text,
+        }),
+      });
+    } catch (err) {
+      console.error("Error guardando mensaje de usuario:", err);
+    }
+
+    try {
+      // 2. Enviar al backend para obtener respuesta
+      const res = await fetch(`${API_URL}/api/chat`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ message: text }),
+      });
+
+      const payloadText = await res.text();
+      const data = payloadText ? JSON.parse(payloadText) : null;
+
+      const assistantMessage: ChatMsg =
+        !res.ok || data?.status === "error"
+          ? {
+              role: "assistant",
+              content: `⚠️ ${data?.error || "Error desconocido"}`,
+            }
+          : { role: "assistant", content: data?.reply || "(sin respuesta)" };
+
+      setMessages((prev) => [...prev, assistantMessage]);
+
+      // 3. Guardar respuesta del asistente
+      await fetch(`${API_URL}/api/chats`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          session_id: sessionIdToUse,
           role: "assistant",
           content: assistantMessage.content,
         }),
       });
-    } catch (err) {
-      console.error("Error guardando mensaje del asistente:", err);
-    }
-  } catch (e: any) {
-    const errorMsg: ChatMsg = { 
-      role: "assistant", 
-      content: "⚠️ No se pudo conectar con el servidor." 
-    };
-    setMessages(prev => [...prev, errorMsg]);
-    try {
-      await fetch(`http://localhost:4005/api/chats/matiasbernoulli@ejemplo.com`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          session_id: "matiasbernoulli@ejemplo.com",
-          role: "assistant",
-          content: errorMsg.content,
-        }),
-      });
-    } catch (err) {
-      console.error("Error guardando mensaje de error del asistente:", err);
-    }
-  } finally {
-    setIsSending(false);
-    setIsLoading(false);
-  }
-};
 
+      // 4. Actualizar estado local de sesiones
+      if (isNewSession) {
+        const newSession: ChatSession = {
+          session_id: sessionIdToUse,
+          updated_at: new Date().toISOString(),
+          messages: [userMessage, assistantMessage],
+          user_id: userEmail,
+        };
+        setSessions((prev) => [newSession, ...prev]);
+        setCurrentSessionId(sessionIdToUse);
+      } else {
+        setSessions((prev) => {
+          const updatedSession = prev.find(
+            (s) => s.session_id === sessionIdToUse
+          );
+          if (updatedSession) {
+            updatedSession.messages.push(userMessage, assistantMessage);
+            updatedSession.updated_at = new Date().toISOString();
+          }
+          const otherSessions = prev.filter(
+            (s) => s.session_id !== sessionIdToUse
+          );
+          return [updatedSession, ...otherSessions].filter(
+            Boolean
+          ) as ChatSession[];
+        });
+      }
+    } catch (e) {
+      const errorMsg: ChatMsg = {
+        role: "assistant",
+        content: "⚠️ No se pudo conectar con el servidor.",
+      };
+      setMessages((prev) => [...prev, errorMsg]);
+    } finally {
+      setIsSending(false);
+      setIsLoading(false);
+    }
+  };
+
+  // --- 🔹 Enviar con Enter
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
@@ -156,61 +243,105 @@ const handleSend = async () => {
     }
   };
 
-  useEffect(() => {
-    // Llamada a la API para obtener el historial
-    const fetchChats = async () => {
-      try {
-        const res = await fetch(
-          "http://localhost:4005/api/chats/matiasbernoulli@ejemplo.com"
-        );
-        const data = await res.json();
+  // --- 🔹 Handlers para el Sidebar
+  const handleNewChat = () => {
+    setCurrentSessionId(null);
+    setMessages([WELCOME_MESSAGE]);
+    // AÑADIDO: Cierra el sidebar en móvil
+    if (isMobile) {
+      setIsSidebarOpen(false);
+    }
+  };
 
-        // Extraer todos los mensajes de todas las conversaciones
-        const chatMessages: ChatMsg[] = data.conversations.flatMap(
-          (conv: any) => conv.messages
-        );
-
-        setMessages(chatMessages);
-      } catch (err) {
-        console.error("Error al cargar chats:", err);
-        // fallback con mensaje inicial
-        setMessages([
-          {
-            role: "assistant",
-            content: "¡Hola! 👋 Ha ocurrido un error.",
-          },
-        ]);
+  const handleSelectSession = (sessionId: string) => {
+    const session = sessions.find((s) => s.session_id === sessionId);
+    if (session) {
+      setCurrentSessionId(sessionId);
+      setMessages(session.messages || []);
+      // AÑADIDO: Cierra el sidebar en móvil
+      if (isMobile) {
+        setIsSidebarOpen(false);
       }
-    };
-
-    fetchChats();
-  }, []);
+    }
+  };
 
   return (
-    <Flex direction="row" h="100vh">
+    <Flex direction="row" h="100vh" position="relative" bg="white">
+      {/* Botón flotante para ABRIR (solo en móvil y si está cerrado) */}
+      {isMobile && !isSidebarOpen && (
+        <Button
+          onClick={() => setIsSidebarOpen(true)}
+          position="absolute"
+          top={4}
+          left={4}
+          zIndex={1050} // Encima del contenido, debajo del sidebar (1000)
+          variant="outline"
+          bg="white"
+          boxShadow="md"
+          borderRadius="full"
+          p={0}
+          w="44px"
+          h="44px"
+        >
+          <FiMenu size={22} />
+        </Button>
+      )}
+
+      {/* Overlay (fondo oscuro) para CERRAR (solo en móvil y si está abierto) */}
+      {isMobile && isSidebarOpen && (
+        <Box
+          position="absolute"
+          top={0}
+          left={0}
+          right={0}
+          bottom={0}
+          bg="blackAlpha.500" // Fondo oscuro semitransparente
+          zIndex={900} // Debajo del sidebar (1000), encima del contenido
+          onClick={() => setIsSidebarOpen(false)} // Cierra al hacer clic
+        />
+      )}
+
       <Sidebar
         isOpen={isSidebarOpen}
         toggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)}
-        newChat={() => setMessages([])}
+        sessions={sessions}
+        currentSessionId={currentSessionId}
+        onNewChat={handleNewChat}
+        onSelectSession={handleSelectSession}
+        isMobile={isMobile} // Pasamos la prop 'isMobile'
       />
 
-      <Flex direction="column" flex="1" bg="white">
+      <Flex direction="column" flex="1" bg="white" w="100%" h="100%">
         <Toaster />
         <Header />
 
-        <Flex flex="1" overflowY="auto" justifyContent="center">
-          <VStack w="70%" p={2} align="stretch">
-            <MessageList messages={messages} isLoading={isLoading} messagesEndRef={messagesEndRef} />
-            <MessageInput
-              input={input}
-              setInput={setInput}
-              handleSend={handleSend}
-              handleKeyDown={handleKeyDown}
-              isSending={isSending}
-              maxChars={MAX_CHARS}
-            />
-          </VStack>
-        </Flex>
+        {/* Contenedor principal de chat ajustado */}
+        <VStack
+          w={{ base: "100%", md: "70%" }} // Ancho responsivo
+          mx="auto" // Centrado en desktop
+          h="100%"
+          flex="1" // Asegura que llene el espacio
+          align="stretch"
+          spacing={0} // Sin espacio entre MessageList y MessageInput
+          overflow="hidden" // El overflow se maneja dentro de MessageList
+        >
+          {/* MessageList ahora es flexible y maneja su propio scroll */}
+          <MessageList
+            messages={messages}
+            isLoading={isLoading}
+            messagesEndRef={messagesEndRef}
+          />
+
+          {/* MessageInput se renderiza abajo. Ya tiene position:sticky */}
+          <MessageInput
+            input={input}
+            setInput={setInput}
+            handleSend={handleSend}
+            handleKeyDown={handleKeyDown}
+            isSending={isSending}
+            maxChars={MAX_CHARS}
+          />
+        </VStack>
       </Flex>
     </Flex>
   );

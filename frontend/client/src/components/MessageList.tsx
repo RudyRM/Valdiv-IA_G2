@@ -4,7 +4,6 @@ import { MutableRefObject } from "react";
 import loboMarino from "../assets/lobo-marino-cara.png";
 import sealSound from "../assets/seal-sound.mp3";
 
-
 type ChatMsg = { role: "user" | "assistant"; content: string };
 
 interface MessageListProps {
@@ -21,7 +20,9 @@ const audio = new Audio(sealSound);
 const playSound = () => {
   audio.currentTime = 0; // Reinicia el sonido si se hace click varias veces
   audio.play().catch(() => {
-    console.warn("No se pudo reproducir el sonido (interacción bloqueada por el navegador)");
+    console.warn(
+      "No se pudo reproducir el sonido (interacción bloqueada por el navegador)"
+    );
   });
 };
 
@@ -34,11 +35,11 @@ const MessageList: React.FC<MessageListProps> = ({
     <VStack
       align="stretch"
       spacing={6}
-      flex="1"
+      flex="1" // <-- Ocupa el espacio flexible restante
       px={{ base: 4, md: 6 }}
       py={{ base: 4, md: 8 }}
-      overflowY="auto"
-      maxH="calc(100vh - 180px)"
+      overflowY="auto" // <-- Este componente maneja su propio scroll
+      pb="100px" // <-- Padding inferior para el MessageInput (que es sticky)
       sx={{
         scrollbarWidth: "thin",
         scrollbarColor: "rgba(0,0,0,0.15) transparent",
@@ -54,31 +55,31 @@ const MessageList: React.FC<MessageListProps> = ({
           {/* Assistant avatar con zoom */}
           {msg.role === "assistant" && (
             <MotionBox
-            w="40px"
-            h="40px"
-            minW="40px"
-            borderRadius="full"
-            overflow="hidden"
-            boxShadow="0 2px 6px rgba(0,0,0,0.15)"
-            display="flex"
-            alignItems="center"
-            justifyContent="center"
-            bgGradient="radial(circle at center, #38A169, #2F855A)"
-            whileHover={{ scale: 1.15 }}
-            transition={{ type: "spring", stiffness: 300, damping: 20 }}
-            cursor="pointer"
-            onClick={playSound} // 🔊 Aquí se ejecuta el sonido
-          >
-            <MotionImage
-              src={loboMarino}
-              alt="Asistente lobo marino"
-              w="100%"
-              h="100%"
-              objectFit="contain"
-              whileHover={{ scale: 1.1 }}
-              transition={{ type: "spring", stiffness: 250, damping: 18 }}
-            />
-          </MotionBox>
+              w="40px"
+              h="40px"
+              minW="40px"
+              borderRadius="full"
+              overflow="hidden"
+              boxShadow="0 2px 6px rgba(0,0,0,0.15)"
+              display="flex"
+              alignItems="center"
+              justifyContent="center"
+              bgGradient="radial(circle at center, #38A169, #2F855A)"
+              whileHover={{ scale: 1.15 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              cursor="pointer"
+              onClick={playSound} // 🔊 Aquí se ejecuta el sonido
+            >
+              <MotionImage
+                src={loboMarino}
+                alt="Asistente lobo marino"
+                w="100%"
+                h="100%"
+                objectFit="contain"
+                whileHover={{ scale: 1.1 }}
+                transition={{ type: "spring", stiffness: 250, damping: 18 }}
+              />
+            </MotionBox>
           )}
 
           {/* Message bubble */}
@@ -145,8 +146,8 @@ const MessageList: React.FC<MessageListProps> = ({
             <Image
               src={loboMarino}
               alt="Asistente lobo marino"
-              w="100%"
-              h="100%"
+              w="110%" // Ligero zoom para que no se vean bordes
+              h="110%"
               objectFit="contain"
             />
           </MotionBox>
