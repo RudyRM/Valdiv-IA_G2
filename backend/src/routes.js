@@ -61,7 +61,9 @@ router.post('/chat', async (req, res, next) => {
   try {
     const userMsg = req.body?.message ?? '';
 
-    const ctx = await fetchContext(userMsg);
+    //const ctx = await fetchContext(userMsg);
+
+    const ctx = "Cerveza"
 
     if (!ctx?.context?.trim()) {
       return res.json({
