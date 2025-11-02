@@ -1,0 +1,7 @@
+Nombre: Radio Taxis Escorpión
+Dirección: 5690000 Valdivia, 5690000 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest
+Rating: 2.6
+Teléfono: (63) 221 0700
+Horario: lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Abierto 24 horas | domingo: Abierto 24 horas
+Web: 

@@ -1,0 +1,7 @@
+Nombre: Empresa de Correos de Chile, Sucursal Planta
+Dirección: Coronel Santiago Bueras 1931, Valdivia, Los Ríos, Chile
+Tipo: establishment, finance, point_of_interest, post_office
+Rating: 2.3
+Teléfono: 
+Horario: lunes: 9:00–13:30, 14:30–18:00 | martes: 9:00–13:30, 14:30–18:00 | miércoles: 9:00–13:30, 14:30–18:00 | jueves: 9:00–13:30, 14:30–18:00 | viernes: 9:00–13:30, 14:30–18:00 | sábado: 9:00–13:30, 14:30–18:00 | domingo: 9:00–13:30, 14:30–18:00
+Web: 

@@ -1,0 +1,7 @@
+Nombre: Europcar
+Dirección: Aeropuerto Pichoy, Valdivia, Los Ríos, Chile
+Tipo: car_rental, establishment, point_of_interest
+Rating: 3.7
+Teléfono: (63) 255 8670
+Horario: lunes: 10:00–18:00 | martes: 10:00–18:00 | miércoles: 10:00–18:00 | jueves: 10:00–18:00 | viernes: 10:00–18:00 | sábado: 10:00–16:00 | domingo: 10:00–16:00
+Web: https://rentalcarscl.blogspot.com/

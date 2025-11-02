@@ -1,0 +1,7 @@
+Nombre: Restaurant Entre Mar y Tierra
+Dirección: Carlos Anwandter, 5110335 Valdivia, Los Ríos, Chile
+Tipo: establishment, food, point_of_interest, restaurant
+Rating: 4.2
+Teléfono: 44 367 3951
+Horario: lunes: 12:30–23:00 | martes: 12:30–23:00 | miércoles: 12:30–23:00 | jueves: 12:30–23:00 | viernes: 12:30–23:00 | sábado: 12:30–23:00 | domingo: 12:30–17:30
+Web: https://www.instagram.com/entre.myt/

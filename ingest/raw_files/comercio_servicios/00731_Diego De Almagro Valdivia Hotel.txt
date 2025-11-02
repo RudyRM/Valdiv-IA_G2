@@ -1,0 +1,7 @@
+Nombre: Diego De Almagro Valdivia Hotel
+Dirección: Av. Arturo Prat 433, Valdivia, Los Ríos, Chile
+Tipo: establishment, lodging, point_of_interest
+Rating: 4.2
+Teléfono: (63) 226 7500
+Horario: 
+Web: http://almagrohotelvaldivia.online/

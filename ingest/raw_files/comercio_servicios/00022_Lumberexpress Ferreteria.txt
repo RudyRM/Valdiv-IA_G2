@@ -1,0 +1,7 @@
+Nombre: Lumberexpress Ferreteria
+Dirección: Av. Alemania 250, 5110359 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, store
+Rating: 
+Teléfono: (63) 224 3664
+Horario: lunes: 9:00–18:30 | martes: 9:00–18:30 | miércoles: 9:00–18:30 | jueves: 9:00–18:30 | viernes: 9:00–18:30 | sábado: 9:30–13:30 | domingo: Cerrado
+Web: 

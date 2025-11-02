@@ -1,0 +1,7 @@
+Nombre: Rogusta
+Dirección: Saelzer 71, 5110208 Valdivia, Los Ríos, Chile
+Tipo: establishment, food, point_of_interest, restaurant
+Rating: 4
+Teléfono: 9 9088 8598
+Horario: lunes: Cerrado | martes: 12:30–23:30 | miércoles: 12:30–23:30 | jueves: 12:30–23:30 | viernes: 12:30–24:00 | sábado: 12:30–24:00 | domingo: 13:00–18:00
+Web: 

@@ -1,0 +1,7 @@
+Nombre: Bivaldi RestoBar
+Dirección: Camilo Henríquez 436, segundo piso, 5090000 Valdivia, Los Ríos, Chile
+Tipo: bar, establishment, food, point_of_interest, restaurant
+Rating: 2.6
+Teléfono: 9 8999 7174
+Horario: lunes: Cerrado | martes: Cerrado | miércoles: 20:00–3:00 | jueves: 20:00–3:00 | viernes: 20:00–5:00 | sábado: 20:00–5:00 | domingo: Cerrado
+Web: 

@@ -1,0 +1,7 @@
+Nombre: El Barril
+Dirección: Esmeralda 667, 5110600 Valdivia, Los Ríos, Chile
+Tipo: bar, establishment, point_of_interest
+Rating: 2.7
+Teléfono: 
+Horario: 
+Web: 

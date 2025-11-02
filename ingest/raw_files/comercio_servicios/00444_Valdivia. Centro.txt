@@ -1,0 +1,7 @@
+Nombre: Valdivia. Centro
+Dirección: Av. Arturo Prat 400, 498, 5110361 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, shopping_mall
+Rating: 4.7
+Teléfono: 
+Horario: 
+Web: 

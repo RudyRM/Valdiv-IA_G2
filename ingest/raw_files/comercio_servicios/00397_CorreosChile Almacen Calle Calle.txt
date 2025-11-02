@@ -1,0 +1,7 @@
+Nombre: CorreosChile Almacen Calle Calle
+Dirección: Av. Ramón Picarte 2664, 5100898 Valdivia, Los Ríos, Chile
+Tipo: establishment, finance, point_of_interest, post_office
+Rating: 5
+Teléfono: 
+Horario: lunes: 9:00–18:00 | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 9:00–18:00 | sábado: 9:00–18:00 | domingo: Cerrado
+Web: http://www.correos.cl/

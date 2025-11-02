@@ -1,0 +1,7 @@
+Nombre: Valdivia Chile
+Dirección: Camilo Henríquez 780, Local 7, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest
+Rating: 4.8
+Teléfono: 
+Horario: 
+Web: 

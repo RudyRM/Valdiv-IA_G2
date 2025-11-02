@@ -1,0 +1,7 @@
+Nombre: Terminal Línea 11
+Dirección: Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest
+Rating: 3
+Teléfono: 
+Horario: lunes: 7:00–21:00 | martes: 7:00–21:00 | miércoles: 7:00–21:00 | jueves: 7:00–21:00 | viernes: 7:00–21:00 | sábado: 7:00–21:00 | domingo: 7:00–21:00
+Web: 

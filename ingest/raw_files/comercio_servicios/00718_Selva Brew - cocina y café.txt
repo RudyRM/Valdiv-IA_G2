@@ -1,0 +1,7 @@
+Nombre: Selva Brew - cocina y café
+Dirección: Independencia 640, Valdivia, Los Ríos, Chile
+Tipo: cafe, establishment, food, point_of_interest, store
+Rating: 5
+Teléfono: 
+Horario: lunes: 7:30–18:30 | martes: 7:30–18:30 | miércoles: 7:30–18:30 | jueves: 7:30–18:30 | viernes: 7:30–18:30 | sábado: 9:00–16:00 | domingo: Cerrado
+Web: https://www.instagram.com/selvabrew?igsh=MTJ3MmdjYmMxZ2JmZQ==

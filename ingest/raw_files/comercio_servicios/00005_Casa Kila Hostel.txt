@@ -1,0 +1,7 @@
+Nombre: Casa Kila Hostel
+Dirección: Phillipi 808, 5110705 Valdivia, Los Ríos, Chile
+Tipo: establishment, lodging, point_of_interest
+Rating: 4.2
+Teléfono: 9 9984 5663
+Horario: 
+Web: 

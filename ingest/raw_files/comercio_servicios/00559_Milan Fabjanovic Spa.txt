@@ -1,0 +1,7 @@
+Nombre: Milan Fabjanovic Spa
+Dirección: Av. Francia 399, 5100939 Valdivia, Los Ríos, Chile
+Tipo: establishment, hardware_store, point_of_interest, store
+Rating: 4.5
+Teléfono: (63) 233 5446
+Horario: lunes: 9:00–17:45 | martes: 9:00–17:45 | miércoles: 9:00–17:45 | jueves: 9:00–17:45 | viernes: 9:00–17:45 | sábado: 9:00–12:45 | domingo: Cerrado
+Web: http://www.milanfabjanovic.cl/

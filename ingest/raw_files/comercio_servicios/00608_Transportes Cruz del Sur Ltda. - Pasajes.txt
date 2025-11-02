@@ -1,0 +1,7 @@
+Nombre: Transportes Cruz del Sur Ltda. - Pasajes
+Dirección: Terminal de Buses - Anfión Muñoz 360, Of.146, 5110509 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest
+Rating: 3.9
+Teléfono: (63) 221 3840
+Horario: lunes: 7:30–20:00 | martes: 7:30–20:00 | miércoles: 7:30–20:00 | jueves: 7:30–20:00 | viernes: 7:30–20:00 | sábado: 7:30–20:00 | domingo: 7:30–20:00
+Web: http://www.webcds.cl/es/

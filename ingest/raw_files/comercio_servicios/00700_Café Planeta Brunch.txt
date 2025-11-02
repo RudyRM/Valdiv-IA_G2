@@ -1,0 +1,7 @@
+Nombre: Café Planeta Brunch
+Dirección: Lautaro 175, 5090000 Valdivia, Los Ríos, Chile
+Tipo: cafe, establishment, food, point_of_interest, store
+Rating: 4.7
+Teléfono: 9 4208 2013
+Horario: lunes: 8:30–20:30 | martes: 8:30–20:30 | miércoles: 8:30–20:30 | jueves: 8:30–20:30 | viernes: 8:30–20:30 | sábado: 9:30–20:30 | domingo: Cerrado
+Web: 

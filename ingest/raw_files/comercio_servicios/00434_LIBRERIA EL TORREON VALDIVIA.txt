@@ -1,0 +1,7 @@
+Nombre: LIBRERIA EL TORREON VALDIVIA
+Dirección: Camilo Henríquez 643, Valdivia, Los Ríos, Chile
+Tipo: book_store, establishment, point_of_interest, store
+Rating: 4.7
+Teléfono: 9 6140 9991
+Horario: lunes: 8:30–18:30 | martes: 8:30–18:30 | miércoles: 8:30–18:30 | jueves: 8:30–18:30 | viernes: 8:30–18:30 | sábado: 9:30–14:00 | domingo: Cerrado
+Web: http://www.libreriaeltorreon.cl/

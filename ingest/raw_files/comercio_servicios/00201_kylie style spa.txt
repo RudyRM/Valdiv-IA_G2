@@ -1,0 +1,7 @@
+Nombre: kylie style spa
+Dirección: Arauco 729, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, shopping_mall
+Rating: 4.2
+Teléfono: 9 4973 8166
+Horario: lunes: 10:00–19:00 | martes: 10:00–19:00 | miércoles: 10:00–19:00 | jueves: 10:00–19:00 | viernes: 10:00–19:00 | sábado: 10:00–19:00 | domingo: Cerrado
+Web: 

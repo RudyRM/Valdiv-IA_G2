@@ -1,0 +1,7 @@
+Nombre: Ferreteria El Carpintero Valdivia
+Dirección: Baquedano 240, 5110534 Valdivia, Los Ríos, Chile
+Tipo: establishment, general_contractor, point_of_interest
+Rating: 4.5
+Teléfono: (63) 225 8903
+Horario: lunes: 8:30–13:00, 14:30–18:30 | martes: 8:30–13:00, 14:30–18:30 | miércoles: 8:30–13:00, 14:30–18:30 | jueves: 8:30–13:00, 14:30–18:30 | viernes: 8:30–13:00, 14:30–18:30 | sábado: Cerrado | domingo: Cerrado
+Web: 

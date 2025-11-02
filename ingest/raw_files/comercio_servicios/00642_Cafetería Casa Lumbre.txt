@@ -1,0 +1,7 @@
+Nombre: Cafetería Casa Lumbre
+Dirección: Caupolicán 201, 5090000 Valdivia, Los Ríos, Chile
+Tipo: cafe, establishment, food, point_of_interest, store
+Rating: 4.6
+Teléfono: 9 7380 4759
+Horario: lunes: 8:00–19:00 | martes: 8:00–19:00 | miércoles: 8:00–19:00 | jueves: 8:00–19:00 | viernes: 8:00–19:00 | sábado: 12:00–19:00 | domingo: 12:00–19:00
+Web: 

@@ -1,0 +1,7 @@
+Nombre: MYSTIKA CERVECERIA & PIZZERIA
+Dirección: Martínez de Rozas 3297, 5090000 Valdivia, Los Ríos, Chile
+Tipo: bar, establishment, food, point_of_interest, restaurant
+Rating: 5
+Teléfono: 9 8826 4592
+Horario: lunes: 17:00–22:30 | martes: 17:00–22:30 | miércoles: 17:00–22:30 | jueves: 17:00–23:00 | viernes: 17:00–23:30 | sábado: 13:00–23:30 | domingo: 13:00–22:30
+Web: 

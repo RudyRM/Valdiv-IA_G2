@@ -1,0 +1,7 @@
+Nombre: Gimnasio San Pedro
+Dirección: San Luis, Valdivia, Los Ríos, Chile
+Tipo: establishment, gym, health, point_of_interest
+Rating: 4.2
+Teléfono: 
+Horario: lunes: 19:30–20:30 | martes: Cerrado | miércoles: 19:30–20:30 | jueves: Cerrado | viernes: 19:30–20:30 | sábado: Cerrado | domingo: Cerrado
+Web: 

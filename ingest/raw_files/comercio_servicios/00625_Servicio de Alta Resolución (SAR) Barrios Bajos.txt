@@ -1,0 +1,7 @@
+Nombre: Servicio de Alta Resolución (SAR) Barrios Bajos
+Dirección: Domeyko 500, Valdivia, Los Ríos, Chile
+Tipo: establishment, health, hospital, point_of_interest
+Rating: 3.1
+Teléfono: 9 9406 9203
+Horario: lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Abierto 24 horas | domingo: Abierto 24 horas
+Web: https://www.noticiaslosrios.cl/2018/03/09/valdivia-sar-barrios-bajos-fue-inaugurado-recibido-vecinos/

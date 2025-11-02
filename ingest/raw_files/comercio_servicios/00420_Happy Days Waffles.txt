@@ -1,0 +1,7 @@
+Nombre: Happy Days Waffles
+Dirección: Isla Teja - Av. Los Robles 061, 5090000 Valdivia, Los Ríos, Chile
+Tipo: bakery, cafe, establishment, food, meal_delivery, meal_takeaway, point_of_interest, restaurant, store
+Rating: 4.6
+Teléfono: 9 5611 3633
+Horario: lunes: 9:00–22:00 | martes: 9:00–22:00 | miércoles: 9:00–22:00 | jueves: 9:00–22:00 | viernes: 9:00–22:00 | sábado: 9:00–22:00 | domingo: 9:00–22:00
+Web: https://happydayswaffles.cl/

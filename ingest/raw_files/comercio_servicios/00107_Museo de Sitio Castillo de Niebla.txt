@@ -1,0 +1,7 @@
+Nombre: Museo de Sitio Castillo de Niebla
+Dirección: Calle - Del Castillo, 5110000 Valdivia, Los Ríos, Chile
+Tipo: establishment, museum, point_of_interest
+Rating: 4.7
+Teléfono: (63) 233 6182
+Horario: lunes: Cerrado | martes: 10:00–18:00 | miércoles: 10:00–18:00 | jueves: 10:00–18:00 | viernes: 10:00–18:00 | sábado: 10:00–18:00 | domingo: Cerrado
+Web: https://www.castillodeniebla.gob.cl/

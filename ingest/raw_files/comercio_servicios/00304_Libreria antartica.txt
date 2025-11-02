@@ -1,0 +1,7 @@
+Nombre: Libreria antartica
+Dirección: Errázuriz 1040, Valdivia, Los Ríos, Chile
+Tipo: book_store, establishment, point_of_interest, store
+Rating: 4.7
+Teléfono: (2) 3328 8716
+Horario: lunes: 10:00–20:30 | martes: 10:00–20:30 | miércoles: 10:00–20:30 | jueves: 10:00–20:30 | viernes: 10:00–20:30 | sábado: 10:00–20:30 | domingo: 10:00–20:30
+Web: http://antartica.cl/

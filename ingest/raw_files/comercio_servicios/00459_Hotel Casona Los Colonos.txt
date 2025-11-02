@@ -1,0 +1,7 @@
+Nombre: Hotel Casona Los Colonos
+Dirección: HETTICH 235, 5100291 Valdivia, Los Ríos, Chile
+Tipo: establishment, lodging, point_of_interest
+Rating: 4.9
+Teléfono: 9 7140 0607
+Horario: 
+Web: 

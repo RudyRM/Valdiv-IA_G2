@@ -1,0 +1,7 @@
+Nombre: Parque Punta Cóndor
+Dirección: Pilolcura, Valdivia, Los Ríos, Chile
+Tipo: establishment, park, point_of_interest
+Rating: 4.9
+Teléfono: 9 8583 1862
+Horario: lunes: Cerrado | martes: Cerrado | miércoles: Cerrado | jueves: Cerrado | viernes: Cerrado | sábado: 10:00–16:00 | domingo: 10:00–16:00
+Web: 

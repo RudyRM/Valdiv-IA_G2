@@ -1,0 +1,7 @@
+Nombre: Centro Medico Casanova
+Dirección: Casanova 933, 5311165 Osorno, Los Lagos, Chile
+Tipo: establishment, health, hospital, point_of_interest
+Rating: 4.2
+Teléfono: (64) 223 0377
+Horario: lunes: 8:15–13:00, 14:00–20:00 | martes: 8:15–20:00 | miércoles: 8:15–20:00 | jueves: 8:15–20:00 | viernes: 8:15–20:00 | sábado: 0:00–12:00 | domingo: Cerrado
+Web: 

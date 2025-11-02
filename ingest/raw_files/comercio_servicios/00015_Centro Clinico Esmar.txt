@@ -1,0 +1,7 @@
+Nombre: Centro Clinico Esmar
+Dirección: Beauchef 770, 5110660 Valdivia, Los Ríos, Chile
+Tipo: establishment, health, hospital, point_of_interest
+Rating: 4.7
+Teléfono: 
+Horario: 
+Web: 

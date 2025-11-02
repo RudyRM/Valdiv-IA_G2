@@ -1,0 +1,7 @@
+Nombre: Ferretería El Padrino II
+Dirección: Rio Cayumapu 3240, 5100972 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, store
+Rating: 
+Teléfono: 
+Horario: 
+Web: 

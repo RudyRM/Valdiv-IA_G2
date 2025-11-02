@@ -1,0 +1,7 @@
+Nombre: INFINITE FORCE
+Dirección: Janequeo 495, 5110279 Valdivia, Los Ríos, Chile
+Tipo: establishment, gym, health, point_of_interest
+Rating: 3.7
+Teléfono: 
+Horario: lunes: 7:00–23:00 | martes: 7:00–23:00 | miércoles: 7:00–23:00 | jueves: 7:00–23:00 | viernes: 7:00–23:00 | sábado: 10:00–18:00 | domingo: Cerrado
+Web: 

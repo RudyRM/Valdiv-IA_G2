@@ -34,5 +34,4 @@ volumes:
 
 networks:
   red_taller_software:
-    external:
-      name: red_taller_software
+    external: true

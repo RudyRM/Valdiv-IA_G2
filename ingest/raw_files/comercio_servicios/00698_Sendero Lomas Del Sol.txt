@@ -1,0 +1,7 @@
+Nombre: Sendero Lomas Del Sol
+Dirección: T-503, Valdivia, Los Ríos, Chile
+Tipo: establishment, park, point_of_interest, zoo
+Rating: 4.4
+Teléfono: 
+Horario: 
+Web: 

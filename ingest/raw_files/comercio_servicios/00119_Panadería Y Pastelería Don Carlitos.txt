@@ -1,0 +1,7 @@
+Nombre: Panadería Y Pastelería Don Carlitos
+Dirección: Volcán Antuco 3432, 5101824 Valdivia, Los Ríos, Chile
+Tipo: bakery, establishment, food, point_of_interest, store
+Rating: 4.6
+Teléfono: 
+Horario: lunes: 8:30–22:00 | martes: 8:30–22:00 | miércoles: 8:30–22:00 | jueves: 8:30–22:00 | viernes: 8:30–23:00 | sábado: 8:30–23:00 | domingo: 8:30–21:00
+Web: 

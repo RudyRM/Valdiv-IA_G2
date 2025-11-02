@@ -1,0 +1,7 @@
+Nombre: Delisur S.A
+Dirección: Av. España 860, 5090000 Valdivia, Los Ríos, Chile
+Tipo: bakery, establishment, food, point_of_interest, store
+Rating: 4.2
+Teléfono: (63) 222 0538
+Horario: lunes: 9:45–13:00, 13:45–17:15 | martes: 9:45–13:00, 13:45–17:15 | miércoles: 9:45–13:00, 13:45–17:15 | jueves: 9:45–13:00, 13:45–17:15 | viernes: 9:45–13:00, 13:45–17:15 | sábado: Cerrado | domingo: Cerrado
+Web: http://www.delisur.cl/

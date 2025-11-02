@@ -1,0 +1,7 @@
+Nombre: Costanera Valdivia
+Dirección: Av. Arturo Prat 2, 16, Valdivia, Los Ríos, Chile
+Tipo: establishment, park, point_of_interest
+Rating: 4.7
+Teléfono: 
+Horario: lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Abierto 24 horas | domingo: Abierto 24 horas
+Web: 

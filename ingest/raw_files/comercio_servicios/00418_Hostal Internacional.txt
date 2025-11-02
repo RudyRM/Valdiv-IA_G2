@@ -1,0 +1,7 @@
+Nombre: Hostal Internacional
+Dirección: García Reyes 660, 5110659 Valdivia, Los Ríos, Chile
+Tipo: establishment, lodging, point_of_interest
+Rating: 4.3
+Teléfono: (63) 221 2015
+Horario: 
+Web: 

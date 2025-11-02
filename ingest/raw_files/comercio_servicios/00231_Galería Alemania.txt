@@ -1,0 +1,7 @@
+Nombre: Galería Alemania
+Dirección: Caupolicán 360, 5110395 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, shopping_mall
+Rating: 4.8
+Teléfono: 
+Horario: lunes: 10:00–20:00 | martes: 10:00–20:00 | miércoles: 10:00–20:00 | jueves: 10:00–20:00 | viernes: 10:00–20:00 | sábado: 10:30–17:00 | domingo: Cerrado
+Web: 

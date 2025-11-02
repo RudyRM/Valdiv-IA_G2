@@ -1,0 +1,7 @@
+Nombre: Ferretería El Gaucho Núñez
+Dirección: Patricio Lynch 869, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, hardware_store, point_of_interest, store
+Rating: 4.8
+Teléfono: 9 9805 1445
+Horario: lunes: 9:00–20:00 | martes: 9:00–20:00 | miércoles: 9:00–20:00 | jueves: 9:00–20:00 | viernes: 9:00–20:00 | sábado: 9:00–20:00 | domingo: 10:00–14:00
+Web: 

@@ -1,0 +1,7 @@
+Nombre: Covepa Valdivia
+Dirección: Esquina con Baquedano - Av. Ramón Picarte 1571, 5110808 Valdivia, Los Ríos, Chile
+Tipo: establishment, food, home_goods_store, point_of_interest, store
+Rating: 4.4
+Teléfono: 
+Horario: lunes: 8:45–18:00 | martes: 8:45–18:00 | miércoles: 8:45–18:00 | jueves: 8:45–18:00 | viernes: 8:45–18:00 | sábado: 9:00–13:00 | domingo: Cerrado
+Web: http://www.covepa.cl/

@@ -1,0 +1,7 @@
+Nombre: Santa Isabel
+Dirección: Av. Ramón Picarte 3057, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, food, grocery_or_supermarket, point_of_interest, store, supermarket
+Rating: 4
+Teléfono: 600 400 2000
+Horario: lunes: 8:30–21:00 | martes: 8:30–21:00 | miércoles: 8:30–21:00 | jueves: 8:30–21:00 | viernes: 8:30–21:00 | sábado: 8:30–21:00 | domingo: 9:00–21:00
+Web: https://www.santaisabel.cl/

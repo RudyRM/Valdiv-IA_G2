@@ -1,0 +1,7 @@
+Nombre: Pedro de Valdivia
+Dirección: Providencia, Región Metropolitana, Chile
+Tipo: establishment, point_of_interest, subway_station, transit_station
+Rating: 3.8
+Teléfono: 
+Horario: 
+Web: 

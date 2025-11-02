@@ -1,0 +1,7 @@
+Nombre: Cava Del Buho
+Dirección: Av. Alemania 660, 5110311 Valdivia, Los Ríos, Chile
+Tipo: establishment, food, point_of_interest, restaurant
+Rating: 4.6
+Teléfono: (63) 225 5343
+Horario: lunes: 19:00–23:00 | martes: 19:00–23:00 | miércoles: 19:00–23:00 | jueves: 19:00–23:00 | viernes: 19:00–23:00 | sábado: 19:00–24:00 | domingo: Cerrado
+Web: 

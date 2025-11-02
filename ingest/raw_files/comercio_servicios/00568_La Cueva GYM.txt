@@ -1,0 +1,7 @@
+Nombre: La Cueva GYM
+Dirección: Matta 140, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, gym, health, point_of_interest
+Rating: 5
+Teléfono: 9 6690 7360
+Horario: lunes: 7:00–23:00 | martes: 7:00–23:00 | miércoles: 7:00–23:00 | jueves: 7:00–23:00 | viernes: 7:00–23:00 | sábado: Cerrado | domingo: Cerrado
+Web: https://boxmagic.cl/sport_page/LacuevagymValdivia

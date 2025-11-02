@@ -1,0 +1,7 @@
+Nombre: Papelapiz
+Dirección: Libertad 127, 5110468 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, store
+Rating: 4.7
+Teléfono: 
+Horario: lunes: 10:00–18:50 | martes: 10:00–18:50 | miércoles: 10:00–18:50 | jueves: 10:00–18:50 | viernes: 10:00–18:50 | sábado: 11:00–18:50 | domingo: Cerrado
+Web: https://www.papelapiz.cl/

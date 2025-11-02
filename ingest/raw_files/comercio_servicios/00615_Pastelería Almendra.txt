@@ -1,0 +1,7 @@
+Nombre: Pastelería Almendra
+Dirección: Cochrane 188, 5110690 Valdivia, Los Ríos, Chile
+Tipo: bakery, establishment, food, point_of_interest, store
+Rating: 4.5
+Teléfono: (63) 252 4665
+Horario: lunes: 8:30–20:00 | martes: 8:30–20:00 | miércoles: 8:30–20:00 | jueves: 8:30–20:00 | viernes: 8:30–20:00 | sábado: 10:30–19:00 | domingo: Cerrado
+Web: https://www.facebook.com/panaderiaalmendra/

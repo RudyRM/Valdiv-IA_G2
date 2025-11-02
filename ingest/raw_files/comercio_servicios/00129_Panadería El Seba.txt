@@ -1,0 +1,7 @@
+Nombre: Panadería El Seba
+Dirección: Rubén Darío 305, 5101366 Valdivia, Los Ríos, Chile
+Tipo: bakery, establishment, food, point_of_interest, store
+Rating: 4.6
+Teléfono: 
+Horario: lunes: 8:00–21:00 | martes: 8:00–20:00 | miércoles: 8:00–21:00 | jueves: 8:00–21:00 | viernes: 8:00–21:00 | sábado: 8:00–21:00 | domingo: Cerrado
+Web: 

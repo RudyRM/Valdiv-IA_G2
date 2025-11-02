@@ -1,0 +1,7 @@
+Nombre: Farmacia Las Encinas
+Dirección: Las Encinas - Isla Teja 61, 5110237 Valdivia, Los Ríos, Chile
+Tipo: establishment, health, pharmacy, point_of_interest, store
+Rating: 4.9
+Teléfono: (58) 232 5454
+Horario: lunes: 10:00–21:00 | martes: 10:00–21:00 | miércoles: 10:00–21:00 | jueves: 10:00–21:00 | viernes: 10:00–21:00 | sábado: 10:00–21:00 | domingo: 11:30–17:30
+Web: http://www.farmacialasencinas.cl/

@@ -1,0 +1,7 @@
+Nombre: Veterinaria Caupolican
+Dirección: Caupolicán 294, 5110280 Valdivia, Los Ríos, Chile
+Tipo: establishment, health, pharmacy, point_of_interest, store, veterinary_care
+Rating: 4.4
+Teléfono: (63) 221 3403
+Horario: lunes: 10:00–19:00 | martes: 10:00–19:00 | miércoles: 10:00–19:00 | jueves: 10:00–19:00 | viernes: 10:00–19:00 | sábado: 10:00–14:00 | domingo: Cerrado
+Web: 

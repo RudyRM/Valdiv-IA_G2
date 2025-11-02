@@ -1,0 +1,7 @@
+Nombre: NotFit Garage
+Dirección: Vicente Pérez Rosales, 1620 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest
+Rating: 5
+Teléfono: 9 3242 0985
+Horario: lunes: 9:00–11:00, 17:00–21:00 | martes: 17:00–21:00 | miércoles: 9:00–11:00, 17:00–21:00 | jueves: 21:00–23:00 | viernes: 9:00–11:00, 17:00–21:00 | sábado: 10:30–12:00 | domingo: Cerrado
+Web: https://notfit.wodbuster.com/

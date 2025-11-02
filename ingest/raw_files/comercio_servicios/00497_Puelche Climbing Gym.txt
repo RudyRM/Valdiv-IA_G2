@@ -1,0 +1,7 @@
+Nombre: Puelche Climbing Gym
+Dirección: Cochrane 351, 5110749 Valdivia, Los Ríos, Chile
+Tipo: establishment, gym, health, point_of_interest
+Rating: 4.9
+Teléfono: 9 9839 9886
+Horario: lunes: 9:00–13:00, 15:30–21:30 | martes: 9:00–13:00, 15:30–21:30 | miércoles: 9:00–13:00, 15:30–21:30 | jueves: 9:00–13:00, 15:30–21:30 | viernes: 9:00–13:00, 15:30–21:30 | sábado: 10:00–14:00 | domingo: 10:00–14:00
+Web: https://www.puelchevaldivia.cl/

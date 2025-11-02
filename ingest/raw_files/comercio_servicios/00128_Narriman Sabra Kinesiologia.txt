@@ -1,0 +1,7 @@
+Nombre: Narriman Sabra Kinesiologia
+Dirección: Mall Plaza de Los Ríos Piso 5 - Arauco 561, Of. 508 - 509, 5110640 Valdivia, Los Ríos, Chile
+Tipo: establishment, health, point_of_interest
+Rating: 5
+Teléfono: 9 6251 9792
+Horario: lunes: 9:00–20:00 | martes: 9:00–20:00 | miércoles: 9:00–20:00 | jueves: 9:00–20:00 | viernes: 9:00–20:00 | sábado: Cerrado | domingo: Cerrado
+Web: http://www.kinesiologiasabra.cl/

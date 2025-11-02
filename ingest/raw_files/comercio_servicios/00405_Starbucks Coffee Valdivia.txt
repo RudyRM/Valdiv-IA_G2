@@ -1,0 +1,7 @@
+Nombre: Starbucks Coffee Valdivia
+Dirección: Av. Ramón Picarte 412, 5110501 Valdivia, Los Ríos, Chile
+Tipo: cafe, establishment, food, point_of_interest
+Rating: 4.2
+Teléfono: (2) 3262 1891
+Horario: lunes: 9:00–20:00 | martes: 9:00–20:00 | miércoles: 9:00–20:00 | jueves: 9:00–20:00 | viernes: 9:00–20:00 | sábado: 9:00–20:00 | domingo: Cerrado
+Web: https://www.starbucks.cl/

@@ -1,0 +1,7 @@
+Nombre: Ferretería Ferpromaq
+Dirección: Av. Pedro Aguirre Cerda 1621, 5110008 Valdivia, Los Ríos, Chile
+Tipo: establishment, hardware_store, point_of_interest, store
+Rating: 3
+Teléfono: 
+Horario: lunes: 9:00–13:30, 14:30–19:00 | martes: 9:00–13:30, 14:30–19:00 | miércoles: 9:00–13:30, 14:30–19:00 | jueves: 9:00–13:30, 14:30–19:00 | viernes: 9:00–13:30, 14:30–19:00 | sábado: 9:00–17:00 | domingo: Cerrado
+Web: 

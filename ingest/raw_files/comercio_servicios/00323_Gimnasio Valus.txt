@@ -1,0 +1,7 @@
+Nombre: Gimnasio Valus
+Dirección: Av. Arturo Prat 476, 5110391 Valdivia, Los Ríos, Chile
+Tipo: establishment, gym, health, point_of_interest
+Rating: 
+Teléfono: 9 3560 0707
+Horario: 
+Web: https://www.instagram.com/gimnasiovirtus?igshid=MmVlMjlkMTBhMg==

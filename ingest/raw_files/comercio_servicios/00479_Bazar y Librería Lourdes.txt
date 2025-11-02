@@ -1,0 +1,7 @@
+Nombre: Bazar y Librería Lourdes
+Dirección: Bombero Córdova 5110349, 5110264 Valdivia, Los Ríos, Chile
+Tipo: book_store, establishment, point_of_interest, store
+Rating: 4.8
+Teléfono: 9 4705 5619
+Horario: lunes: 10:00–19:30 | martes: 10:00–19:30 | miércoles: 10:00–19:30 | jueves: 10:00–19:30 | viernes: 10:00–19:30 | sábado: 11:00–15:00 | domingo: Cerrado
+Web: https://www.facebook.com/profile.php?id=100011124282901

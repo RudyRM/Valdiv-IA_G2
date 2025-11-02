@@ -1,0 +1,7 @@
+Nombre: Cajero Automatico BancoChile
+Dirección: Av. Clemente Holzapfel 590, 5090336 Valdivia, Los Ríos, Chile
+Tipo: atm, establishment, finance, point_of_interest
+Rating: 1
+Teléfono: 
+Horario: lunes: 8:30–23:00 | martes: 8:30–23:00 | miércoles: 8:30–23:00 | jueves: 8:30–23:00 | viernes: 8:30–23:00 | sábado: 8:30–23:00 | domingo: 8:30–23:00
+Web: 

@@ -1,0 +1,7 @@
+Nombre: Teja Market
+Dirección: Los Helechos 500, Valdivia, Los Ríos, Chile
+Tipo: establishment, food, grocery_or_supermarket, point_of_interest, store, supermarket
+Rating: 4.6
+Teléfono: 9 6849 1745
+Horario: lunes: 8:30–21:30 | martes: 8:30–21:30 | miércoles: 8:30–21:30 | jueves: 8:30–21:30 | viernes: 8:30–21:30 | sábado: 8:30–21:30 | domingo: 9:00–21:00
+Web: https://tejamarket.cl/

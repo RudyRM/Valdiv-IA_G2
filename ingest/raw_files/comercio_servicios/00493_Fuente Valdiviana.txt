@@ -1,0 +1,7 @@
+Nombre: Fuente Valdiviana
+Dirección: Esmeralda 684, 5110619 Valdivia, Los Ríos, Chile
+Tipo: establishment, food, point_of_interest, restaurant
+Rating: 4.4
+Teléfono: (63) 220 0603
+Horario: lunes: 12:30–16:00 | martes: 12:30–19:30 | miércoles: 12:30–20:30 | jueves: 12:30–20:30 | viernes: 12:30–21:30 | sábado: 12:30–16:30 | domingo: Cerrado
+Web: 

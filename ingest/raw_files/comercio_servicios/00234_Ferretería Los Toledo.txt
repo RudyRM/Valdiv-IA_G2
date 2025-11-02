@@ -1,0 +1,7 @@
+Nombre: Ferretería Los Toledo
+Dirección: Pje. Dieciocho 3910, 5100711 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, store
+Rating: 4.5
+Teléfono: 9 6616 7218
+Horario: lunes: 8:00–18:00 | martes: 8:00–18:00 | miércoles: 8:00–18:00 | jueves: 8:00–18:00 | viernes: 8:00–18:00 | sábado: 8:00–14:00 | domingo: Cerrado
+Web: https://www.ferreteriatoledo.cl/

@@ -1,0 +1,7 @@
+Nombre: Ferreteria los Rios
+Dirección: Camilo Henríquez 716, local 2, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, hardware_store, point_of_interest, store
+Rating: 4.8
+Teléfono: 9 7398 0068
+Horario: lunes: 10:00–19:00 | martes: 10:00–19:00 | miércoles: 10:00–19:00 | jueves: 10:00–19:00 | viernes: 10:00–19:00 | sábado: 11:00–14:30 | domingo: Cerrado
+Web: 

@@ -1,0 +1,7 @@
+Nombre: Gimnasio Punto Libre
+Dirección: Caupolicán 566, 5110503 Valdivia, Los Ríos, Chile
+Tipo: establishment, gym, health, point_of_interest
+Rating: 5
+Teléfono: 9 8657 9999
+Horario: lunes: 6:00–22:00 | martes: 6:00–22:00 | miércoles: 6:00–22:00 | jueves: 6:00–22:00 | viernes: 6:00–22:00 | sábado: Cerrado | domingo: Cerrado
+Web: https://centro-de-entrenamiento-punto-libre.crosshero.site/

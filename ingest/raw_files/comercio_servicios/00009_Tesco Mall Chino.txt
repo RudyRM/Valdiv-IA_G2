@@ -1,0 +1,7 @@
+Nombre: Tesco Mall Chino
+Dirección: Av. Ramón Picarte, Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, shopping_mall
+Rating: 
+Teléfono: 
+Horario: 
+Web: 

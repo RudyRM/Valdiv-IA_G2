@@ -1,0 +1,7 @@
+Nombre: Parque Nacional Alerce Costero
+Dirección: T-47, Corral, Los Ríos, Chile
+Tipo: establishment, park, point_of_interest, tourist_attraction
+Rating: 4.7
+Teléfono: 
+Horario: 
+Web: 

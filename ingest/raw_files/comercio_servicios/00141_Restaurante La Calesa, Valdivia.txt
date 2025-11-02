@@ -1,0 +1,7 @@
+Nombre: Restaurante La Calesa, Valdivia
+Dirección: esquina con Mónaco - Av. Pedro Montt 2501, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, food, point_of_interest, restaurant
+Rating: 4.4
+Teléfono: 9 9099 9232
+Horario: lunes: 13:00–16:00, 19:00–22:00 | martes: 13:00–16:00, 19:00–22:00 | miércoles: 13:00–16:00, 19:00–22:00 | jueves: 13:00–16:00, 19:00–23:00 | viernes: 13:00–23:00 | sábado: 13:00–23:00 | domingo: 13:00–16:00
+Web: 

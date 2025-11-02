@@ -1,0 +1,7 @@
+Nombre: Ferretería Eléctrica Comsesur Valdivia
+Dirección: Errázuriz 1780, 5110882 Valdivia, Los Ríos, Chile
+Tipo: establishment, hardware_store, point_of_interest, store
+Rating: 3
+Teléfono: 9 9213 9231
+Horario: lunes: 9:00–18:00 | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 9:00–18:00 | sábado: Cerrado | domingo: Cerrado
+Web: 

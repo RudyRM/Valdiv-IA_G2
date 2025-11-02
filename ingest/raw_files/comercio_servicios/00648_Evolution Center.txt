@@ -1,0 +1,7 @@
+Nombre: Evolution Center
+Dirección: José Martí 70, 5110549 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest
+Rating: 5
+Teléfono: 
+Horario: lunes: 5:30–24:00 | martes: 5:30–24:00 | miércoles: 5:30–24:00 | jueves: 5:30–24:00 | viernes: 5:30–24:00 | sábado: 10:00–20:00 | domingo: 10:00–14:00
+Web: 

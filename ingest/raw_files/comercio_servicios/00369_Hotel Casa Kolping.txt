@@ -1,0 +1,7 @@
+Nombre: Hotel Casa Kolping
+Dirección: Gral Lagos 1608, 5111020 Valdivia, Los Ríos, Chile
+Tipo: establishment, lodging, point_of_interest
+Rating: 4
+Teléfono: (63) 221 2921
+Horario: 
+Web: 

@@ -1,0 +1,7 @@
+Nombre: Plaza de Juegos Parque Krammer
+Dirección: Ángel Muñoz 1163, 1089, 5091664 Valdivia, Los Ríos, Chile
+Tipo: establishment, park, point_of_interest
+Rating: 4.7
+Teléfono: 
+Horario: 
+Web: 

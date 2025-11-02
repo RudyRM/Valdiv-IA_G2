@@ -1,0 +1,7 @@
+Nombre: Mall Paseo Valdivia
+Dirección: Av. Ramón Picarte 422, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, shopping_mall
+Rating: 4.2
+Teléfono: 
+Horario: lunes: 11:00–20:00 | martes: 11:00–20:00 | miércoles: 11:00–20:00 | jueves: 11:00–20:00 | viernes: 11:00–20:00 | sábado: 11:00–20:00 | domingo: 11:00–20:00
+Web: https://mallpaseo.cl/

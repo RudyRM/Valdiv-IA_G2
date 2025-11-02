@@ -1,0 +1,7 @@
+Nombre: Comercial Ropulli ltda
+Dirección: Av. Ramón Picarte 2149, 5091575 Valdivia, Los Ríos, Chile
+Tipo: car_repair, establishment, point_of_interest, store
+Rating: 4.4
+Teléfono: (63) 220 5404
+Horario: lunes: 9:00–18:00 | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 9:00–18:00 | sábado: 9:00–13:00 | domingo: Cerrado
+Web: http://www.ropulli.cl/

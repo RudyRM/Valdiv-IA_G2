@@ -1,0 +1,7 @@
+Nombre: Café Altor
+Dirección: Ernesto Riquelme 453, 5090000 Valdivia, Los Ríos, Chile
+Tipo: cafe, establishment, food, point_of_interest, store
+Rating: 5
+Teléfono: 9 8360 2156
+Horario: lunes: 9:00–20:00 | martes: 9:00–20:00 | miércoles: 9:00–20:00 | jueves: 9:00–20:00 | viernes: 9:00–20:00 | sábado: 10:00–19:00 | domingo: Cerrado
+Web: http://www.arukah.cl/

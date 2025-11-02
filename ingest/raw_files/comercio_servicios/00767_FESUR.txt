@@ -1,0 +1,7 @@
+Nombre: FESUR
+Dirección: Ecuador S/N, 5100288 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest
+Rating: 
+Teléfono: 9 4216 0002
+Horario: 
+Web: 

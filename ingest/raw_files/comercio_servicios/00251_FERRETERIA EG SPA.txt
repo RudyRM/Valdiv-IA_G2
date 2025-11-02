@@ -1,0 +1,7 @@
+Nombre: FERRETERIA EG SPA
+Dirección: Aníbal Pinto 1386, 5110718 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, store
+Rating: 5
+Teléfono: 
+Horario: lunes: 9:00–18:00 | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 9:00–18:00 | sábado: 9:00–14:00 | domingo: Cerrado
+Web: 

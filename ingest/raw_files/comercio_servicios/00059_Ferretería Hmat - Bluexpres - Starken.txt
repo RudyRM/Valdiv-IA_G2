@@ -1,0 +1,7 @@
+Nombre: Ferretería Hmat - Bluexpres - Starken
+Dirección: Av. Pedro Aguirre Cerda 317, 5110380 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, store
+Rating: 4.7
+Teléfono: 9 6537 9811
+Horario: lunes: 9:00–18:20 | martes: 9:00–18:20 | miércoles: 9:00–18:20 | jueves: 9:00–18:20 | viernes: 9:00–18:20 | sábado: 9:00–17:00 | domingo: 10:00–16:30
+Web: http://www.hmat.cl/

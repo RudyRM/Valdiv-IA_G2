@@ -1,0 +1,7 @@
+Nombre: Clínica Austria Valdivia - Odontología y Medicina General
+Dirección: Austria 2132, 5090469 Valdivia, Los Ríos, Chile
+Tipo: establishment, health, hospital, point_of_interest
+Rating: 5
+Teléfono: 9 5385 0888
+Horario: lunes: 9:00–13:00, 15:00–20:00 | martes: 9:00–13:00, 15:00–20:00 | miércoles: 9:00–13:00, 15:00–20:00 | jueves: 3:00–20:00 | viernes: 9:00–13:00, 15:00–20:00 | sábado: 9:00–13:00 | domingo: Cerrado
+Web: http://clinicaaustria.cl/

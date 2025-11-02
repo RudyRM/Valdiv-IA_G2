@@ -1,0 +1,7 @@
+Nombre: Rent a Car Biobio
+Dirección: Independencia 521, 5110467 Valdivia, Los Ríos, Chile
+Tipo: car_rental, establishment, point_of_interest
+Rating: 4.6
+Teléfono: 9 4757 7900
+Horario: lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Abierto 24 horas | domingo: Abierto 24 horas
+Web: https://www.instagram.com/rentacar_biobio/

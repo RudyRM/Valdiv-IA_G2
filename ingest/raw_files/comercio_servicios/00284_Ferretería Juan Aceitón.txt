@@ -1,0 +1,7 @@
+Nombre: Ferretería Juan Aceitón
+Dirección: Población Gil de castro, 1 pasaje Veinte, casa 1, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest
+Rating: 4.6
+Teléfono: (63) 221 3608
+Horario: lunes: 9:30–19:00 | martes: 9:30–19:00 | miércoles: 9:30–19:00 | jueves: 9:30–19:00 | viernes: 9:30–19:00 | sábado: 9:30–19:00 | domingo: Cerrado
+Web: http://serviciosjuanaceiton.blogspot.com/

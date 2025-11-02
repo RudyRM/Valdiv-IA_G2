@@ -1,0 +1,7 @@
+Nombre: Valdimarco
+Dirección: Temuco 717, 5100503 Valdivia, Los Ríos, Chile
+Tipo: bakery, establishment, food, point_of_interest, store
+Rating: 4.7
+Teléfono: 
+Horario: lunes: 7:00–20:00 | martes: 7:00–20:00 | miércoles: 7:00–20:00 | jueves: 7:00–20:00 | viernes: 7:00–20:00 | sábado: 8:30–18:00 | domingo: Cerrado
+Web: 

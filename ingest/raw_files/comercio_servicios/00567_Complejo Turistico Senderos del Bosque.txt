@@ -1,0 +1,7 @@
+Nombre: Complejo Turistico Senderos del Bosque
+Dirección: Rua T S/N Sector Vuelta la Culebra - T-505, Valdivia, Los Ríos, Chile
+Tipo: establishment, lodging, point_of_interest
+Rating: 4.5
+Teléfono: 9 6762 1367
+Horario: lunes: 9:00–19:00 | martes: 9:00–19:00 | miércoles: 9:00–19:00 | jueves: 9:00–19:00 | viernes: 9:00–19:00 | sábado: 9:00–19:00 | domingo: 9:00–19:00
+Web: 

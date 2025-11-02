@@ -1,0 +1,7 @@
+Nombre: Inmunomédica Valdivia
+Dirección: Beauchef 925, 4210000 Valdivia, Los Ríos, Chile
+Tipo: establishment, health, hospital, point_of_interest
+Rating: 
+Teléfono: 9 3676 5689
+Horario: lunes: 8:00–17:30 | martes: 8:00–17:30 | miércoles: 8:00–17:30 | jueves: 8:00–17:30 | viernes: 8:00–17:30 | sábado: Cerrado | domingo: Cerrado
+Web: http://www.inmunomedica.cl/

@@ -1,0 +1,7 @@
+Nombre: MyN Print
+Dirección: San Miguel 760, 5091063 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, shopping_mall
+Rating: 3.8
+Teléfono: 9 4534 5057
+Horario: lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Cerrado | domingo: Cerrado
+Web: 

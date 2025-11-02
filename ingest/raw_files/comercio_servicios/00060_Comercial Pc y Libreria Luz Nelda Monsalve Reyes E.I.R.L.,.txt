@@ -1,0 +1,7 @@
+Nombre: Comercial Pc y Libreria Luz Nelda Monsalve Reyes E.I.R.L.,
+Dirección: Arauco 384, Valdivia, Los Ríos, Chile
+Tipo: book_store, establishment, point_of_interest, store
+Rating: 3
+Teléfono: 
+Horario: 
+Web: 

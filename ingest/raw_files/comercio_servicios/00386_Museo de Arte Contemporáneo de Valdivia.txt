@@ -1,0 +1,7 @@
+Nombre: Museo de Arte Contemporáneo de Valdivia
+Dirección: Los Laureles s/n, Valdivia, Los Ríos, Chile
+Tipo: establishment, museum, point_of_interest
+Rating: 4.3
+Teléfono: (63) 222 1968
+Horario: 
+Web: http://www.macvaldivia.cl/

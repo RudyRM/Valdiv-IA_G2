@@ -1,0 +1,7 @@
+Nombre: Gimnasio Cendyr
+Dirección: C. Dos, Valdivia, Los Ríos, Chile
+Tipo: establishment, gym, health, point_of_interest
+Rating: 4.6
+Teléfono: 
+Horario: lunes: 8:00–22:00 | martes: 8:00–22:00 | miércoles: 8:00–22:00 | jueves: 8:00–22:00 | viernes: 8:00–22:00 | sábado: 9:00–20:00 | domingo: 10:00–14:00
+Web: 

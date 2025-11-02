@@ -1,0 +1,7 @@
+Nombre: Feria Chilena del Libro | Valdivia
+Dirección: Camilo Henríquez 466, Valdivia, Los Ríos, Chile
+Tipo: book_store, establishment, point_of_interest, store
+Rating: 4.5
+Teléfono: (2) 2345 8330
+Horario: lunes: 10:00–20:00 | martes: 10:00–20:00 | miércoles: 10:00–20:00 | jueves: 10:00–20:00 | viernes: 10:00–20:00 | sábado: 10:00–20:00 | domingo: 11:00–18:00
+Web: 

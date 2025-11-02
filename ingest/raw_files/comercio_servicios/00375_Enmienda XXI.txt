@@ -1,0 +1,7 @@
+Nombre: Enmienda XXI
+Dirección: Los Alerces 20, 5090000 Valdivia, Los Ríos, Chile
+Tipo: bar, establishment, point_of_interest
+Rating: 4.8
+Teléfono: 
+Horario: lunes: 17:00–1:00 | martes: 17:00–1:00 | miércoles: 17:00–1:00 | jueves: 17:00–2:00 | viernes: 17:00–3:00 | sábado: 17:00–2:00 | domingo: Cerrado
+Web: https://www.instagram.com/laenmienda/

@@ -1,0 +1,7 @@
+Nombre: Club De Remeros Centenario
+Dirección: Av. Pedro Aguirre Cerda 005, Valdivia, Los Ríos, Chile
+Tipo: establishment, gym, health, point_of_interest
+Rating: 4.2
+Teléfono: 9 7305 9948
+Horario: 
+Web: 

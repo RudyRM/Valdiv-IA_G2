@@ -1,0 +1,7 @@
+Nombre: Banco de Chile
+Dirección: Coronel Santiago Bueras 902, 5111097 Valdivia, Los Ríos, Chile
+Tipo: bank, establishment, finance, point_of_interest
+Rating: 4.1
+Teléfono: 600 637 3737
+Horario: lunes: 9:00–14:00 | martes: 9:00–14:00 | miércoles: 9:00–14:00 | jueves: 9:00–14:00 | viernes: 9:00–14:00 | sábado: Cerrado | domingo: Cerrado
+Web: https://www.bancochile.cl/

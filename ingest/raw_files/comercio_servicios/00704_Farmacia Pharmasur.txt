@@ -1,0 +1,7 @@
+Nombre: Farmacia Pharmasur
+Dirección: Caupolicán 508, 5110503 Valdivia, Los Ríos, Chile
+Tipo: establishment, health, pharmacy, point_of_interest, store
+Rating: 3.5
+Teléfono: (2) 2884 1086
+Horario: lunes: 9:00–20:00 | martes: 9:00–20:00 | miércoles: 9:00–20:00 | jueves: 9:00–20:00 | viernes: 9:00–20:00 | sábado: 10:00–19:30 | domingo: Cerrado
+Web: 

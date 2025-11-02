@@ -1,0 +1,7 @@
+Nombre: Centro Médico y Dental Manuel Montt
+Dirección: Manuel Montt 0253, Valdivia, Los Ríos, Chile
+Tipo: establishment, health, hospital, point_of_interest
+Rating: 4
+Teléfono: (63) 221 6423
+Horario: lunes: 11:00–13:00, 15:00–20:00 | martes: 11:00–13:00, 15:00–20:00 | miércoles: 11:00–13:00, 15:00–20:00 | jueves: 11:00–13:00, 15:00–20:00 | viernes: 11:00–13:00, 15:00–20:00 | sábado: 11:00–15:00 | domingo: Cerrado
+Web: https://www.facebook.com/Centro-M%C3%A9dico-y-Dental-Manuel-Montt-80617415656/

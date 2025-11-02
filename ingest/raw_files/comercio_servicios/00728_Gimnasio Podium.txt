@@ -1,0 +1,7 @@
+Nombre: Gimnasio Podium
+Dirección: Cafe Bogador - Gral Lagos 1089, 5110693 Valdivia, Los Ríos, Chile
+Tipo: establishment, gym, health, point_of_interest
+Rating: 4.8
+Teléfono: 9 4155 4697
+Horario: lunes: 6:00–21:00 | martes: 7:00–21:00 | miércoles: 6:00–21:00 | jueves: 7:00–21:00 | viernes: 6:00–21:00 | sábado: 9:00–15:00 | domingo: Cerrado
+Web: 

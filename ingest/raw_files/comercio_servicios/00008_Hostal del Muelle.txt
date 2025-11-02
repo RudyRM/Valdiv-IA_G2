@@ -1,0 +1,7 @@
+Nombre: Hostal del Muelle
+Dirección: Yungay 736, 5110655 Valdivia, Los Ríos, Chile
+Tipo: establishment, lodging, point_of_interest
+Rating: 4.6
+Teléfono: 9 9938 7010
+Horario: lunes: 7:30–23:00 | martes: 7:30–23:00 | miércoles: 7:30–23:00 | jueves: 7:30–23:00 | viernes: 7:30–23:00 | sábado: 7:30–23:00 | domingo: 7:30–23:00
+Web: http://www.hostalvaldivia.cl/

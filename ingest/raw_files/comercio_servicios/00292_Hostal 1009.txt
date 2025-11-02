@@ -1,0 +1,7 @@
+Nombre: Hostal 1009
+Dirección: Av. Ramón Picarte 1009, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, lodging, point_of_interest
+Rating: 4.2
+Teléfono: 9 8522 0733
+Horario: 
+Web: https://hostal1009.aloha.co/

@@ -1,0 +1,7 @@
+Nombre: La Valdiviana
+Dirección: Errázuriz 1795, 5110922 Valdivia, Los Ríos, Chile
+Tipo: establishment, food, point_of_interest, restaurant
+Rating: 4.5
+Teléfono: 
+Horario: lunes: 12:00–19:00 | martes: 12:00–19:00 | miércoles: 12:00–19:00 | jueves: 12:00–19:00 | viernes: 12:00–19:00 | sábado: 12:00–16:00 | domingo: Cerrado
+Web: 

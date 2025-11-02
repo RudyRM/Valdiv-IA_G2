@@ -1,0 +1,7 @@
+Nombre: Soc Comercial Libros del Sur
+Dirección: Psje Pasaje Esmeralda 670, oficina 4, Valdivia, Los Ríos, Chile
+Tipo: book_store, establishment, point_of_interest, store
+Rating: 
+Teléfono: 
+Horario: lunes: 10:00–19:00 | martes: 10:00–19:00 | miércoles: 10:00–19:00 | jueves: 10:00–19:00 | viernes: 10:00–19:00 | sábado: 11:00–16:00 | domingo: Cerrado
+Web: 

@@ -1,0 +1,7 @@
+Nombre: Mall Chino Wutong
+Dirección: Errázuriz 2640, 5100923 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, shopping_mall
+Rating: 4
+Teléfono: 
+Horario: lunes: 10:00–20:30 | martes: 10:00–20:30 | miércoles: 10:00–20:30 | jueves: 10:00–20:30 | viernes: 10:00–20:30 | sábado: 10:00–20:30 | domingo: 10:00–20:30
+Web: 

@@ -1,0 +1,7 @@
+Nombre: Libreria Dragón Azul
+Dirección: Irlanda 1805, 2do piso, 5090000 Valdivia, Los Ríos, Chile
+Tipo: book_store, establishment, point_of_interest, store
+Rating: 5
+Teléfono: 9 4236 9110
+Horario: 
+Web: http://dragonazul.cl/

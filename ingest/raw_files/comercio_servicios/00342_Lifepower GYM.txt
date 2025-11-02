@@ -1,0 +1,7 @@
+Nombre: Lifepower GYM
+Dirección: Platón 2280, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, gym, health, point_of_interest
+Rating: 5
+Teléfono: 9 9352 7413
+Horario: lunes: 8:00–22:00 | martes: 8:00–22:00 | miércoles: 8:00–22:00 | jueves: 8:00–22:00 | viernes: 8:00–22:00 | sábado: 9:00–13:00 | domingo: Cerrado
+Web: https://www.instagram.com/lifepowercl

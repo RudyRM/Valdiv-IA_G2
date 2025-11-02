@@ -1,0 +1,7 @@
+Nombre: Mundo Tools - Un Mundo de Herramientas
+Dirección: Av. Ramón Picarte 823, Valdivia, Los Ríos, Chile
+Tipo: establishment, hardware_store, point_of_interest, store
+Rating: 5
+Teléfono: 9 4198 8202
+Horario: lunes: 9:00–13:30, 14:30–19:30 | martes: 9:00–13:30, 14:30–19:30 | miércoles: 9:00–13:30, 14:30–19:30 | jueves: 9:00–13:30, 14:30–19:30 | viernes: 9:00–13:30, 14:30–19:30 | sábado: 9:00–13:30 | domingo: Cerrado
+Web: 

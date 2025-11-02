@@ -1,0 +1,7 @@
+Nombre: Hotel Gerlach
+Dirección: Gral Lagos 969, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, lodging, point_of_interest
+Rating: 4.1
+Teléfono: 9 9155 9930
+Horario: lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Abierto 24 horas | domingo: Abierto 24 horas
+Web: https://instagram.com/hotel_gerlach?utm_medium=copy_link

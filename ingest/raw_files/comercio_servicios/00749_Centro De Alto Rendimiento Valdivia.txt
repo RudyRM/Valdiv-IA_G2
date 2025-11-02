@@ -1,0 +1,7 @@
+Nombre: Centro De Alto Rendimiento Valdivia
+Dirección: Av. Pedro Aguirre Cerda 150, 5110450 Valdivia, Los Ríos, Chile
+Tipo: establishment, gym, health, point_of_interest
+Rating: 5
+Teléfono: 
+Horario: lunes: 8:00–22:00 | martes: 8:00–22:00 | miércoles: 8:00–22:00 | jueves: 8:00–22:00 | viernes: 8:00–22:00 | sábado: 10:00–17:00 | domingo: Cerrado
+Web: 

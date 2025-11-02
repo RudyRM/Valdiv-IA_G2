@@ -1,0 +1,7 @@
+Nombre: Fusión 640 gastrobar
+Dirección: Av. Alemania 640, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, food, point_of_interest, restaurant
+Rating: 4.6
+Teléfono: (63) 220 4002
+Horario: lunes: 12:00–24:00 | martes: 12:00–24:00 | miércoles: 12:00–0:30 | jueves: 12:00–0:30 | viernes: 12:00–1:30 | sábado: 12:00–1:30 | domingo: Cerrado
+Web: https://fusion640gastrobar.designo.cl/#reserva

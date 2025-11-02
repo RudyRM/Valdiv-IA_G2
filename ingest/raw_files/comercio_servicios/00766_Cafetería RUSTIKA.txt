@@ -1,0 +1,7 @@
+Nombre: Cafetería RUSTIKA
+Dirección: Coronel Santiago Bueras 1178, 5090094 Valdivia, Los Ríos, Chile
+Tipo: cafe, establishment, food, point_of_interest, store
+Rating: 4.9
+Teléfono: 9 7539 8280
+Horario: lunes: 9:00–19:00 | martes: 9:00–19:00 | miércoles: 9:00–19:00 | jueves: 9:00–19:00 | viernes: 9:00–19:00 | sábado: 10:30–20:00 | domingo: Cerrado
+Web: 

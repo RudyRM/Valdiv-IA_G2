@@ -1,0 +1,7 @@
+Nombre: Cafetería Casona Berlin
+Dirección: Baquedano 1105, 5110802 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest
+Rating: 4.9
+Teléfono: 9 3081 3384
+Horario: lunes: 8:30–20:00 | martes: 8:30–20:00 | miércoles: 8:30–20:00 | jueves: 8:30–20:00 | viernes: 8:30–20:00 | sábado: 10:30–20:00 | domingo: Cerrado
+Web: 

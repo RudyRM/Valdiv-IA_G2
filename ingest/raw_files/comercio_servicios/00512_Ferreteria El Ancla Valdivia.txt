@@ -1,0 +1,7 @@
+Nombre: Ferreteria El Ancla Valdivia
+Dirección: Av. Pedro Aguirre Cerda 306, 5110380 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, store
+Rating: 4.4
+Teléfono: 
+Horario: lunes: 9:00–19:30 | martes: 9:00–19:30 | miércoles: 9:00–19:30 | jueves: 9:00–19:30 | viernes: 9:00–19:30 | sábado: 9:00–19:30 | domingo: 10:00–14:00
+Web: 

@@ -1,0 +1,7 @@
+Nombre: Bar 21
+Dirección: Saelzer 21, 5110208 Valdivia, Los Ríos, Chile
+Tipo: bar, establishment, food, point_of_interest, restaurant
+Rating: 4.4
+Teléfono: 
+Horario: lunes: 18:00–24:00 | martes: 18:00–24:00 | miércoles: 18:00–24:00 | jueves: 18:00–2:00 | viernes: 18:00–2:00 | sábado: 18:00–2:00 | domingo: Cerrado
+Web: https://bento.me/bar21valdivia

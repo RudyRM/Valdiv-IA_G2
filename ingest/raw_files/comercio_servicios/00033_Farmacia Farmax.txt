@@ -1,0 +1,7 @@
+Nombre: Farmacia Farmax
+Dirección: Camilo Henríquez 773, 5110599 Valdivia, Los Ríos, Chile
+Tipo: establishment, health, pharmacy, point_of_interest, store
+Rating: 
+Teléfono: 
+Horario: 
+Web: 

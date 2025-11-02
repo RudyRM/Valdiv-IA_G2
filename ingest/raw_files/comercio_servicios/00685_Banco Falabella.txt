@@ -1,0 +1,7 @@
+Nombre: Banco Falabella
+Dirección: Arauco 561, LOCAL 145, 5110640 Valdivia, Los Ríos, Chile
+Tipo: bank, establishment, finance, point_of_interest
+Rating: 2.4
+Teléfono: 
+Horario: lunes: 9:00–20:00 | martes: 9:00–20:00 | miércoles: 9:00–20:00 | jueves: 9:00–20:00 | viernes: 9:00–20:00 | sábado: 10:30–20:00 | domingo: 11:00–19:30
+Web: https://www.bancofalabella.cl/

@@ -1,0 +1,7 @@
+Nombre: Kapai Alojamientos
+Dirección: Av. Arturo Prat 737, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, lodging, point_of_interest
+Rating: 4.4
+Teléfono: 9 4435 2985
+Horario: 
+Web: http://www.kapai.cl/

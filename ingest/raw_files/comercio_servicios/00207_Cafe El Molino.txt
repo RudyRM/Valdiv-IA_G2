@@ -1,0 +1,7 @@
+Nombre: Cafe El Molino
+Dirección: Chacabuco, 5110361 Valdivia, Los Ríos, Chile
+Tipo: establishment, food, point_of_interest, restaurant
+Rating: 4.2
+Teléfono: (63) 222 5490
+Horario: lunes: 8:30–22:30 | martes: 8:30–22:30 | miércoles: 8:30–22:30 | jueves: 8:30–22:30 | viernes: 8:30–22:30 | sábado: 12:00–22:00 | domingo: 12:00–22:00
+Web: 

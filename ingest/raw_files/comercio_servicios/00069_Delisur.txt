@@ -1,0 +1,7 @@
+Nombre: Delisur
+Dirección: Chacabuco 369, 5110438 Valdivia, Los Ríos, Chile
+Tipo: bakery, establishment, food, point_of_interest, store
+Rating: 4.2
+Teléfono: (63) 231 3031
+Horario: lunes: 10:00–19:50 | martes: 10:00–19:50 | miércoles: 10:00–19:50 | jueves: 10:00–19:50 | viernes: 10:00–19:50 | sábado: 10:00–19:50 | domingo: 11:00–17:50
+Web: http://www.delisur.cl/

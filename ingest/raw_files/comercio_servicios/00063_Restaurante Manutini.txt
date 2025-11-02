@@ -1,0 +1,7 @@
+Nombre: Restaurante Manutini
+Dirección: Esmeralda 614, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, food, point_of_interest, restaurant
+Rating: 4.7
+Teléfono: 9 7886 1421
+Horario: lunes: 11:00–17:00 | martes: 11:00–17:00 | miércoles: 11:00–17:00 | jueves: 11:00–17:00 | viernes: 11:00–17:00 | sábado: Cerrado | domingo: Cerrado
+Web: https://manutini.cl/

@@ -1,0 +1,7 @@
+Nombre: Catedral de Valdivia
+Dirección: O'Higgins, 5110484 Valdivia, Los Ríos, Chile
+Tipo: church, establishment, place_of_worship, point_of_interest, tourist_attraction
+Rating: 4.6
+Teléfono: (63) 226 8301
+Horario: lunes: Cerrado | martes: 11:15–13:00 | miércoles: 11:15–13:00 | jueves: 11:15–13:00 | viernes: 11:15–13:00 | sábado: 18:30–20:00 | domingo: 10:00–13:00
+Web: http://obispadodevaldivia.cl/parroquias/parroquia-nuestra-senora-del-rosario-catedral/

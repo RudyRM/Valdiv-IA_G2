@@ -1,0 +1,7 @@
+Nombre: La Cueva Restobar
+Dirección: Esmeralda 660, 5110619 Valdivia, Los Ríos, Chile
+Tipo: bar, establishment, point_of_interest
+Rating: 
+Teléfono: 
+Horario: lunes: 12:30–2:00 | martes: 12:30–2:00 | miércoles: 12:30–2:00 | jueves: 12:30–2:00 | viernes: 12:30–4:00 | sábado: 18:00–4:00 | domingo: 18:00–2:00
+Web: https://m.facebook.com/profile.php?id=1320448071375692

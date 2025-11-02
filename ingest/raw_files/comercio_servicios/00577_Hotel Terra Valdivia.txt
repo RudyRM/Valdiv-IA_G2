@@ -1,0 +1,7 @@
+Nombre: Hotel Terra Valdivia
+Dirección: Anfión Muñoz - Carlos Anwandter #930, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, lodging, point_of_interest
+Rating: 4.3
+Teléfono: 9 3215 2791
+Horario: 
+Web: https://www.instagram.com/hotelterra_valdivia?igsh=MXdveXBodzl4NnZpbQ==

@@ -1,0 +1,7 @@
+Nombre: Farmacias del Dr. Simi
+Dirección: Av. Ramón Picarte 2661, 5100923 Valdivia, Los Ríos, Chile
+Tipo: establishment, health, pharmacy, point_of_interest, store
+Rating: 4.3
+Teléfono: (2) 2871 7007
+Horario: lunes: 9:00–19:45 | martes: 9:00–19:45 | miércoles: 9:00–19:45 | jueves: 9:00–19:45 | viernes: 9:00–19:45 | sábado: 9:30–19:45 | domingo: 9:30–18:45
+Web: https://www.drsimi.cl/

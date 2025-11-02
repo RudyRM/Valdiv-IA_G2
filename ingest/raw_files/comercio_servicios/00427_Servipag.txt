@@ -1,0 +1,7 @@
+Nombre: Servipag
+Dirección: Coronel Santiago Bueras N° 1400, 5111057 Valdivia, Los Ríos, Chile
+Tipo: establishment, finance, point_of_interest
+Rating: 4.1
+Teléfono: 
+Horario: lunes: 9:00–17:00 | martes: 9:00–17:00 | miércoles: 9:00–17:00 | jueves: 9:00–17:00 | viernes: 9:00–17:00 | sábado: 10:00–14:30 | domingo: Cerrado
+Web: https://www.servipag.com/

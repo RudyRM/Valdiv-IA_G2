@@ -1,0 +1,7 @@
+Nombre: Club Scas Valdivia
+Dirección: Camilo Henríquez 436, piso 2, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest
+Rating: 3.6
+Teléfono: 9 7498 3761
+Horario: 
+Web: 

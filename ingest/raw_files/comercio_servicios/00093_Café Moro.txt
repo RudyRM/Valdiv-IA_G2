@@ -1,0 +1,7 @@
+Nombre: Café Moro
+Dirección: Libertad 174, 5110484 Valdivia, Los Ríos, Chile
+Tipo: cafe, establishment, food, point_of_interest, store
+Rating: 4.5
+Teléfono: (63) 223 9084
+Horario: lunes: 9:00–22:00 | martes: 9:00–22:00 | miércoles: 9:00–22:00 | jueves: 9:00–22:00 | viernes: 9:00–22:00 | sábado: 9:00–22:00 | domingo: Cerrado
+Web: https://www.facebook.com/Caf%C3%A9Moro-342852462415923/

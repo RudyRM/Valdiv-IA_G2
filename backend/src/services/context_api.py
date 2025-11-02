@@ -1,18 +1,18 @@
-# databases/context_service/app.py
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
 from langchain_openai import OpenAIEmbeddings
 from langchain_redis import RedisVectorStore
 from redis import Redis
+from redis.commands.search.query import Query
 from dotenv import load_dotenv
-import os, json, re, unicodedata
+import os, re, unicodedata
 
 load_dotenv()
 
 REDIS_URL  = os.getenv("REDIS_URL", "redis://localhost:6379/0")
 API_KEY    = os.getenv("OPENAI_API_KEY")
-EMBED_MODEL = os.getenv("EMBED_MODEL", "text-embedding-3-large")
+EMBED_MODEL = os.getenv("EMBED_MODEL", "text-embedding-3-small")
 ALLOW_ORIGINS = os.getenv("ALLOW_ORIGINS", "*").split(",")
 
 app = FastAPI(title="Valdiv-IA Context Service", version="1.0")
@@ -41,14 +41,12 @@ class ContextResp(BaseModel):
 def clean_text(s: str) -> str:
     if not s:
         return s
-    # normalización rápida para acentos raros
     s = unicodedata.normalize("NFC", s)
     s = re.sub(r"\s+", " ", s).strip()
     return s
 
 @app.get("/health")
 def health():
-    # Verifica Redis y key de OpenAI por encima
     ok = bool(API_KEY)
     try:
         r = Redis.from_url(REDIS_URL)
@@ -61,14 +59,13 @@ def health():
 def context(req: ContextReq):
     if not API_KEY:
         raise HTTPException(500, "OPENAI_API_KEY no configurada")
+
     q = (req.query or "").strip()
     if not q:
         raise HTTPException(400, "query vacío")
 
-    # Embeddings
     emb = OpenAIEmbeddings(model=EMBED_MODEL, api_key=API_KEY)
 
-    # Listar índices
     try:
         r = Redis.from_url(REDIS_URL)
         indexes = [n.decode() for n in r.execute_command("FT._LIST")]
@@ -77,8 +74,8 @@ def context(req: ContextReq):
     except Exception as e:
         raise HTTPException(500, f"No se pudo listar índices: {e}")
 
-    # Buscar en TODOS los índices
     results = []
+
     for idx in indexes:
         try:
             vs = RedisVectorStore.from_existing_index(
@@ -86,7 +83,22 @@ def context(req: ContextReq):
                 index_name=idx,
                 redis_url=REDIS_URL
             )
+
+            # 🔹 Primero: búsqueda semántica
             hits = vs.similarity_search_with_score(q, k=req.k_per_index or 5)
+
+            # 🔹 Si no hay resultados, intentar búsqueda textual directa
+            if not hits:
+                query = Query(f"@text:{q}").paging(0, req.k_per_index or 5)
+                raw = r.ft(idx).search(query)
+                for doc in raw.docs:
+                    results.append({
+                        "index": idx,
+                        "score": 0.5,
+                        "text": getattr(doc, "text", ""),
+                        "metadata": {}
+                    })
+
             for doc, score in hits:
                 results.append({
                     "index": idx,
@@ -94,17 +106,17 @@ def context(req: ContextReq):
                     "text": doc.page_content or "",
                     "metadata": doc.metadata or {}
                 })
-        except Exception:
-            # si un índice falla, seguimos
-            pass
+
+        except Exception as e:
+            print(f"⚠️ Error al buscar en {idx}: {e}")
+            continue
 
     if not results:
         return ContextResp(context="", chunks=[], indexes_used=indexes, total_chars=0)
 
-    # Orden global por similitud (menor distancia = mejor)
+    # Ordenar por similitud
     results.sort(key=lambda x: x["score"])
 
-    # Armar bloque de contexto
     parts, chunks, total = [], [], 0
     max_total = req.max_total or 10
     per_doc_limit = req.per_doc_limit or 1200

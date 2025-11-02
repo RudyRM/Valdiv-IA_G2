@@ -1,0 +1,7 @@
+Nombre: Hospital Base Valdivia
+Dirección: Coronel Santiago Bueras 1003, Valdivia, Los Ríos, Chile
+Tipo: establishment, health, hospital, point_of_interest
+Rating: 2.7
+Teléfono: (63) 226 3300
+Horario: lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Abierto 24 horas | domingo: Abierto 24 horas
+Web: http://www.hbvaldivia.cl/portal

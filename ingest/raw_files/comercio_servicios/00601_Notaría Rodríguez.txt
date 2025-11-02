@@ -1,0 +1,7 @@
+Nombre: Notaría Rodríguez
+Dirección: Camilo Henríquez 540, local 3, 5110499 Valdivia, Los Ríos, Chile
+Tipo: establishment, finance, point_of_interest
+Rating: 4.1
+Teléfono: 
+Horario: lunes: 9:00–14:00, 15:00–17:00 | martes: 9:00–14:00, 15:00–17:00 | miércoles: 9:00–14:00, 15:00–17:00 | jueves: 9:00–14:00, 15:00–17:00 | viernes: 9:00–14:00, 15:00–17:00 | sábado: Cerrado | domingo: Cerrado
+Web: http://notariajuanrodriguez.cl/

@@ -1,0 +1,7 @@
+Nombre: Cafetería Date un gusto
+Dirección: Vicente Pérez Rosales 714, 5110616 Valdivia, Los Ríos, Chile
+Tipo: cafe, establishment, food, point_of_interest, store
+Rating: 4.4
+Teléfono: 
+Horario: lunes: 9:00–19:00 | martes: 9:00–19:00 | miércoles: 9:00–19:00 | jueves: 9:00–19:00 | viernes: 9:00–19:00 | sábado: 9:00–16:00 | domingo: Cerrado
+Web: https://instagram.com/dateungusto.valdivia?igshid=YmMyMTA2M2Y=

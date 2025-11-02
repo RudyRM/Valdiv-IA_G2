@@ -1,0 +1,7 @@
+Nombre: Restaurante Flotante Camino de Luna
+Dirección: Valdivia, Los Ríos, Chile
+Tipo: establishment, food, point_of_interest, restaurant
+Rating: 4
+Teléfono: (63) 223 4393
+Horario: lunes: 12:00–18:00 | martes: 12:00–21:00 | miércoles: 12:00–21:00 | jueves: 12:00–22:00 | viernes: 12:00–23:00 | sábado: 12:00–23:00 | domingo: 12:00–18:00
+Web: 

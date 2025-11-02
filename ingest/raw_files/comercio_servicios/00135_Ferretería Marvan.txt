@@ -1,0 +1,7 @@
+Nombre: Ferretería Marvan
+Dirección: Pje. Rubí 2199, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, hardware_store, point_of_interest, store
+Rating: 4.6
+Teléfono: 9 6278 6641
+Horario: lunes: 9:00–19:00 | martes: 9:00–19:00 | miércoles: 9:00–19:00 | jueves: 9:00–19:00 | viernes: 9:00–19:00 | sábado: 9:00–19:00 | domingo: Cerrado
+Web: 

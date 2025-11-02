@@ -1,0 +1,7 @@
+Nombre: SHOPPING
+Dirección: Edgardo Garrido Merino 125, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, shopping_mall
+Rating: 
+Teléfono: 9 8282 4581
+Horario: 
+Web: 

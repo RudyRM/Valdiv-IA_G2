@@ -1,0 +1,7 @@
+Nombre: Scotiabank
+Dirección: Independencia 563, 569, Valdivia, Los Ríos, Chile
+Tipo: bank, establishment, finance, point_of_interest
+Rating: 3.3
+Teléfono: 600 600 1100
+Horario: lunes: 9:00–14:00 | martes: 9:00–14:00 | miércoles: 9:00–14:00 | jueves: 9:00–14:00 | viernes: 9:00–14:00 | sábado: Cerrado | domingo: Cerrado
+Web: https://www.scotiabankchile.cl/

@@ -1,0 +1,7 @@
+Nombre: Grado 3
+Dirección: Esmeralda 693, 5110620 Valdivia, Los Ríos, Chile
+Tipo: bar, establishment, food, point_of_interest, restaurant
+Rating: 4.1
+Teléfono: (63) 227 7870
+Horario: lunes: 17:00–2:00 | martes: 17:00–1:00 | miércoles: 17:00–2:00 | jueves: 17:00–3:00 | viernes: 17:00–3:00 | sábado: 17:00–3:30 | domingo: Cerrado
+Web: 

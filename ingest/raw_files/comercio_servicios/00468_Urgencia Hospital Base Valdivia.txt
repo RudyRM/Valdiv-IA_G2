@@ -1,0 +1,7 @@
+Nombre: Urgencia Hospital Base Valdivia
+Dirección: Av. Simpson 850, Valdivia, Los Ríos, Chile
+Tipo: establishment, health, hospital, point_of_interest
+Rating: 2
+Teléfono: (63) 226 3759
+Horario: lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Abierto 24 horas | domingo: Abierto 24 horas
+Web: https://www.hbvaldivia.cl/portal/index.php/atencion-de-urgencia-las-24-horas/

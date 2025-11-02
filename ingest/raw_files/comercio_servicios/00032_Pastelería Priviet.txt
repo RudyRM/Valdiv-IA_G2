@@ -1,0 +1,7 @@
+Nombre: Pastelería Priviet
+Dirección: Camilo Henríquez 380, 5110376 Valdivia, Los Ríos, Chile
+Tipo: bakery, establishment, food, point_of_interest, store
+Rating: 3.4
+Teléfono: (63) 222 7755
+Horario: lunes: 8:00–20:00 | martes: 8:00–20:00 | miércoles: 8:00–20:00 | jueves: 8:00–20:00 | viernes: 8:00–20:00 | sábado: 9:30–14:00 | domingo: Cerrado
+Web: 

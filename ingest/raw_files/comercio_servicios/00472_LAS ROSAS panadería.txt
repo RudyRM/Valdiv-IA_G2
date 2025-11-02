@@ -1,0 +1,7 @@
+Nombre: LAS ROSAS panadería
+Dirección: Av. Balmaceda 6365, 5090000 Valdivia, Los Ríos, Chile
+Tipo: bakery, establishment, food, point_of_interest, store
+Rating: 4.8
+Teléfono: 9 3867 9279
+Horario: lunes: 6:30–21:30 | martes: 6:30–21:30 | miércoles: 6:30–21:30 | jueves: 6:30–21:30 | viernes: 6:30–21:30 | sábado: 7:30–21:30 | domingo: Cerrado
+Web: 

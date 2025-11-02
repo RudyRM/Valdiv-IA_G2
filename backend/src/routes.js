@@ -61,9 +61,9 @@ router.post('/chat', async (req, res, next) => {
   try {
     const userMsg = req.body?.message ?? '';
 
-    //const ctx = await fetchContext(userMsg);
+    const ctx = await fetchContext(userMsg);
 
-    const ctx = "Cerveza"
+    //const ctx = "Cerveza"
 
     if (!ctx?.context?.trim()) {
       return res.json({
@@ -77,7 +77,8 @@ router.post('/chat', async (req, res, next) => {
       content:
     `Asistente RAG para Valdivia (CL).
     Responde solo sobre Valdivia/entorno. No inventes; si falta info, dilo.
-    Usa SOLO el contexto provisto. Mantén nombres propios, códigos y unidades.
+    Usa SOLO el contexto provisto, pero no menciones sobre la existencia del contexto. Mantén nombres propios, códigos y unidades. 
+    Usa un lenguaje amigable, con emojis y texto enriquecido para comprender mejor la información (ej. negritas, enlaces, listas).
 
     Contexto:
     ${ctx.context}`

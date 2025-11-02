@@ -1,0 +1,7 @@
+Nombre: Museo de Sitio Castillo San Pedro de Alcántara
+Dirección: Corral, Los Ríos, Chile
+Tipo: establishment, point_of_interest
+Rating: 4.7
+Teléfono: 
+Horario: lunes: Cerrado | martes: 11:00–13:00, 14:00–19:00 | miércoles: 11:00–13:00, 14:00–19:00 | jueves: 11:00–13:00, 14:00–19:00 | viernes: 11:00–13:00, 14:00–19:00 | sábado: 10:00–13:00, 14:00–19:00 | domingo: 10:00–13:00, 14:00–19:00
+Web: 

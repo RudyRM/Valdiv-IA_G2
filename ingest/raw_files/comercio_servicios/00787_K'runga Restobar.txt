@@ -1,0 +1,7 @@
+Nombre: K'runga Restobar
+Dirección: Av. Alemania 270, 5110359 Valdivia, Los Ríos, Chile
+Tipo: bar, establishment, food, point_of_interest, restaurant
+Rating: 4
+Teléfono: (63) 220 0888
+Horario: lunes: 10:00–23:00 | martes: 10:00–24:00 | miércoles: 10:00–24:00 | jueves: 10:00–24:00 | viernes: 10:00–24:00 | sábado: 10:00–24:00 | domingo: 13:00–20:30
+Web: https://www.instagram.com/krungavaldivia_restobar/

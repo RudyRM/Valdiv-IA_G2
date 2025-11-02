@@ -1,0 +1,7 @@
+Nombre: Bosque humedal Angachilla
+Dirección: Valdivia, Los Ríos, Chile
+Tipo: establishment, park, point_of_interest
+Rating: 4.8
+Teléfono: 
+Horario: 
+Web: 

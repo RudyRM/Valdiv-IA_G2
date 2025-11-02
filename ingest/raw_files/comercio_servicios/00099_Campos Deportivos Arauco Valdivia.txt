@@ -1,0 +1,7 @@
+Nombre: Campos Deportivos Arauco Valdivia
+Dirección: Av. Balmaceda 6963, Valdivia, Los Ríos, Chile
+Tipo: establishment, gym, health, point_of_interest
+Rating: 4.6
+Teléfono: 9 8548 1138
+Horario: lunes: 8:00–23:00 | martes: 8:00–23:00 | miércoles: 8:00–23:00 | jueves: 8:00–23:00 | viernes: 8:00–23:00 | sábado: 8:00–23:00 | domingo: 8:00–23:00
+Web: 

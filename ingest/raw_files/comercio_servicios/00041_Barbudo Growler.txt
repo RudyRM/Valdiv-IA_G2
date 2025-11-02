@@ -1,0 +1,7 @@
+Nombre: Barbudo Growler
+Dirección: Beauchef 641, 5110603 Valdivia, Los Ríos, Chile
+Tipo: bar, establishment, food, point_of_interest, restaurant
+Rating: 4.7
+Teléfono: 9 8707 2039
+Horario: lunes: 17:00–24:00 | martes: 17:00–24:00 | miércoles: 17:00–24:00 | jueves: 17:00–24:00 | viernes: 14:00–1:00 | sábado: 14:00–1:00 | domingo: Cerrado
+Web: https://www.instagram.com/barbudogrowler/?hl=es-la
