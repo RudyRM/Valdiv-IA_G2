@@ -4,8 +4,8 @@ services:
     container_name: valdiv-ia-backend
     ports:
       - "4005:4005"
-    environment:
-      - NODE_ENV=production
+    env_file:
+      - ./backend/.env
     depends_on:
       - mongo
       - redis
@@ -19,39 +19,38 @@ services:
     container_name: valdiv-ia-frontend
     ports:
       - "3005:80"
-    environment:
-      - NODE_ENV=production
+    depends_on:
+      - backend
+    env_file:
+      - ./frontend/client/.env
     restart: always
     networks:
       - red_taller_software
-
 
   mongo:
     image: mongo:6
     container_name: valdiv-ia-mongo
     ports:
       - "27017:27017"
+    env_file:
+      - ./databases/historial/.env
     volumes:
-      - mongo_data:/data/db       # ✅ persistencia real
+      - mongo_data:/data/db
+      - ./databases/historial/mongo-init/init.sql:/docker-entrypoint-initdb.d/init.sql
     restart: always
     networks:
       - red_taller_software
-    environment:
-      - MONGO_INITDB_ROOT_USERNAME=${MONGO_USER}
-      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_PASSWORD}
 
   postgres:
     image: postgres:15
     container_name: valdiv-ia-postgres
+    env_file:
+      - ./databases/historial/.env
     ports:
       - "5432:5432"
-    environment:
-      - POSTGRES_USER=${POSTGRES_USER}
-      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
-      - POSTGRES_DB=${POSTGRES_DB}
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./databases/historial/postgres-init/init.sql:/docker-entrypoint-initdb.d/init.sql
     restart: always
     networks:
       - red_taller_software
@@ -72,10 +71,8 @@ services:
       context: ./backend/src/services/
     ports:
       - "8001:8001"
-    environment:
-      - OPENAI_API_KEY=${OPENAI_API_KEY}
-      - REDIS_URL=redis://redis:6379/0
-      - ALLOW_ORIGINS=*
+    env_file:
+      - ./backend/.env
     depends_on:
       - redis
     networks:
@@ -84,16 +81,14 @@ services:
   ingest:
       build:
         context: ./ingest
-      container_name: valdivia-ingest
+      container_name: valdiv-ia-ingest
+      env_file:
+        - ./backend/.env
       depends_on:
         - redis
-      environment:
-        - OPENAI_API_KEY=${OPENAI_API_KEY}
-        - REDIS_URL=redis://redis:6379/0
       volumes:
         - ./ingest/raw_files:/app/raw_files
         - ./ingest/utils_ingest.py:/app/utils_ingest.py
-      command: ["python", "ingest_redis.py"]
       restart: on-failure
       networks:
         - red_taller_software
