@@ -1,0 +1,9 @@
+
+Para inyectar los datos:
+docker compose run --rm ingest_redis python ingest_redis.py
+
+Para ver la redis (entrar a la bd)
+docker exec -it valdiv-ia-redis redis-cli
+
+Luego para ver si hay datos se puede hacer
+KEYS *

@@ -73,6 +73,13 @@ def main():
             index_name = re.sub(r"[^a-zA-Z0-9:_-]", "_", name)
             ingest_folder_as_collection(index_name, folder_path, embeddings)
 
+    try:
+        r = redis.Redis.from_url(REDIS_URL, decode_responses=True)
+        r.bgsave()
+        print("💾 Guardado automático iniciado en background (BGSAVE).")
+    except Exception as e:
+        print(f"⚠️ No se pudo ejecutar BGSAVE: {e}")
+
 
 if __name__ == "__main__":
     main()

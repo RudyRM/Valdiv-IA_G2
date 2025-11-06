@@ -56,12 +56,13 @@ services:
       - red_taller_software
 
   redis:
-    image: redis/redis-stack-server:latest
+    image: redis/redis-stack:latest
     container_name: valdiv-ia-redis
     ports:
       - "6379:6379"
+      - "8002:8001"   # ← Redis Insight ahora accesible en localhost:8002
     volumes:
-      - redis_data:/data
+      - ./databases/redis_data:/data
     restart: unless-stopped
     networks:
       - red_taller_software
@@ -78,25 +79,26 @@ services:
     networks:
       - red_taller_software
 
-  ingest:
-      build:
-        context: ./ingest
-      container_name: valdiv-ia-ingest
-      env_file:
-        - ./backend/.env
-      depends_on:
-        - redis
-      volumes:
-        - ./ingest/raw_files:/app/raw_files
-        - ./ingest/utils_ingest.py:/app/utils_ingest.py
-      restart: on-failure
-      networks:
-        - red_taller_software
+  ingest_redis:
+    build: ./ingest
+    container_name: ingest_redis
+    working_dir: /app
+    volumes:
+      - ./ingest:/app
+    env_file:
+      - ./ingest/.env 
+    networks:
+      - red_taller_software
+    command: ["sleep", "infinity"]
+    restart: "no"
+    profiles: ["manual"]
 
 volumes:
   mongo_data:
   postgres_data:
   redis_data:
+    external: true  # 🔹 evita que se borre con `down -v`
+
 
 networks:
   red_taller_software:

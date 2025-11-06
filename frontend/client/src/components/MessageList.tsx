@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { MutableRefObject } from "react";
 import loboMarino from "../assets/lobo-marino-cara.png";
 import sealSound from "../assets/seal-sound.mp3";
+import remarkGfm from "remark-gfm";
 
 type ChatMsg = { role: "user" | "assistant"; content: string };
 
