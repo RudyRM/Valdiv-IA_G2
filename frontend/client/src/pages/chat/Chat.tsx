@@ -13,7 +13,12 @@ import MessageList from "../../components/MessageList";
 import MessageInput from "../../components/MessageInput";
 import { FiMenu } from "react-icons/fi"; // Icono para el botón
 
-type ChatMsg = { role: "user" | "assistant"; content: string };
+type ChatMsg = {
+  role: "user" | "assistant";
+  content: string;
+  audioUrl?: string;      
+  durationSec?: number;
+};
 // Definimos un tipo simple para la sesión
 type ChatSession = {
   session_id: string;
@@ -120,17 +125,16 @@ const Chat: React.FC = () => {
     fetchSessions();
   }, [userEmail, token]); // Depende de userEmail y token
 
-  // --- 🔹 Enviar mensaje
-  const handleSend = async () => {
-    if (!userEmail) {
-      alert("Error: no se ha identificado el usuario.");
-      return;
-    }
+  const handleSend = async (prompt?: string) => {
+    if (!userEmail) { alert("Error: no se ha identificado el usuario."); return; }
 
-    const text = input.trim();
+    // usa el parámetro si viene, si no el state
+    const text = (prompt ?? input).trim();
     if (!text || isSending) return;
 
-    setInput("");
+    // si el envío viene desde el textarea, limpiamos el state
+    if (prompt === undefined) setInput("");
+
     setIsSending(true);
     setIsLoading(true);
 
@@ -141,31 +145,15 @@ const Chat: React.FC = () => {
     setMessages((prev) => [...prev, userMessage]);
 
     try {
-      // 1. Guardar mensaje del usuario
       await fetch(`${API_URL}/api/chats`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({
-          session_id: sessionIdToUse,
-          role: "user",
-          content: text,
-        }),
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ session_id: sessionIdToUse, role: "user", content: text }),
       });
-    } catch (err) {
-      console.error("Error guardando mensaje de usuario:", err);
-    }
 
-    try {
-      // 2. Enviar al backend para obtener respuesta
       const res = await fetch(`${API_URL}/api/chat`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
         body: JSON.stringify({ message: text }),
       });
 
@@ -174,21 +162,14 @@ const Chat: React.FC = () => {
 
       const assistantMessage: ChatMsg =
         !res.ok || data?.status === "error"
-          ? {
-              role: "assistant",
-              content: `⚠️ ${data?.error || "Error desconocido"}`,
-            }
+          ? { role: "assistant", content: `⚠️ ${data?.error || "Error desconocido"}` }
           : { role: "assistant", content: data?.reply || "(sin respuesta)" };
 
       setMessages((prev) => [...prev, assistantMessage]);
 
-      // 3. Guardar respuesta del asistente
       await fetch(`${API_URL}/api/chats`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
         body: JSON.stringify({
           session_id: sessionIdToUse,
           role: "assistant",
@@ -196,7 +177,6 @@ const Chat: React.FC = () => {
         }),
       });
 
-      // 4. Actualizar estado local de sesiones
       if (isNewSession) {
         const newSession: ChatSession = {
           session_id: sessionIdToUse,
@@ -208,32 +188,59 @@ const Chat: React.FC = () => {
         setCurrentSessionId(sessionIdToUse);
       } else {
         setSessions((prev) => {
-          const updatedSession = prev.find(
-            (s) => s.session_id === sessionIdToUse
-          );
-          if (updatedSession) {
-            updatedSession.messages.push(userMessage, assistantMessage);
-            updatedSession.updated_at = new Date().toISOString();
+          const updated = prev.find((s) => s.session_id === sessionIdToUse);
+          if (updated) {
+            updated.messages.push(userMessage, assistantMessage);
+            updated.updated_at = new Date().toISOString();
           }
-          const otherSessions = prev.filter(
-            (s) => s.session_id !== sessionIdToUse
-          );
-          return [updatedSession, ...otherSessions].filter(
-            Boolean
-          ) as ChatSession[];
+          const others = prev.filter((s) => s.session_id !== sessionIdToUse);
+          return [updated, ...others].filter(Boolean) as ChatSession[];
         });
       }
-    } catch (e) {
-      const errorMsg: ChatMsg = {
-        role: "assistant",
-        content: "⚠️ No se pudo conectar con el servidor.",
-      };
-      setMessages((prev) => [...prev, errorMsg]);
+    } catch {
+      setMessages((p) => [...p, { role: "assistant", content: "⚠️ No se pudo conectar con el servidor." }]);
     } finally {
       setIsSending(false);
       setIsLoading(false);
     }
   };
+
+  // --- handler para resultados de voz ---
+  const handleVoiceResult = async (r: { text: string; audioUrl?: string; durationSec?: number }) => {
+    const sessionIdToUse = currentSessionId || `${userEmail}-${Date.now()}`;
+
+    // 1️⃣ Mostrar el mensaje del usuario con audio en el chat
+    const userMsg: ChatMsg = {
+      role: "user",
+      content: r.text || "(audio)",
+      audioUrl: r.audioUrl,
+      durationSec: r.durationSec,
+    };
+    setMessages((prev) => [...prev, userMsg]);
+    /*
+    // 2️⃣ Guardarlo en backend (si tu /api/chats lo acepta)
+    try {
+      await fetch(`${API_URL}/api/chats`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({
+          session_id: sessionIdToUse,
+          role: "user",
+          content: userMsg.content,
+          audioUrl: userMsg.audioUrl,
+          durationSec: userMsg.durationSec,
+        }),
+      });
+    } catch (e) {
+      console.warn("Error guardando mensaje de audio", e);
+    }
+
+    // 3️⃣ Ahora pide la respuesta normal de la IA usando la transcripción
+    await handleSend(r.text);
+    */
+  };
+
+
 
   // --- 🔹 Enviar con Enter
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -340,6 +347,7 @@ const Chat: React.FC = () => {
             handleKeyDown={handleKeyDown}
             isSending={isSending}
             maxChars={MAX_CHARS}
+            onVoiceResult={handleVoiceResult}
           />
         </VStack>
       </Flex>
