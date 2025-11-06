@@ -9,7 +9,7 @@ services:
     restart: always
     networks:
       - red_taller_software
-
+      
   frontend:
     build: ./frontend/client
     container_name: valdiv-ia-frontend

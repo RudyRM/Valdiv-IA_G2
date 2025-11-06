@@ -1,8 +1,24 @@
-import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import router from './src/routes.js';
 import { errorHandler } from './src/error_handler.js';
+
+import path from 'path';
+import { fileURLToPath } from 'url';
+import dotenv from 'dotenv';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname  = path.dirname(__filename);
+
+// Carga UN SOLO .env, el que está junto a server.js
+dotenv.config({ path: path.join(__dirname, '.env') });
+
+console.log('Variables de entorno cargadas:', {
+  NODE_ENV: process.env.NODE_ENV,
+  PORT_BACKEND: process.env.PORT_BACKEND,
+  MONGO_HOST: process.env.MONGO_HOST,
+  // No mostrar variables sensibles como contraseñas
+});
 
 const app = express();
 

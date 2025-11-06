@@ -4,7 +4,12 @@ import { MutableRefObject } from "react";
 import loboMarino from "../assets/lobo-marino-cara.png";
 import sealSound from "../assets/seal-sound.mp3";
 
-type ChatMsg = { role: "user" | "assistant"; content: string };
+type ChatMsg = {
+  role: "user" | "assistant";
+  content: string;
+  audioUrl?: string;
+  durationSec?: number; 
+};
 
 interface MessageListProps {
   messages: ChatMsg[];
@@ -110,6 +115,21 @@ const MessageList: React.FC<MessageListProps> = ({
               transition: "all 0.15s ease",
             }}
           >
+            {msg.audioUrl && (
+              <Box mb={2}>
+                <audio
+                  controls
+                  src={msg.audioUrl}
+                  preload="metadata"
+                  style={{ width: "100%" }}
+                />
+                {typeof msg.durationSec === "number" && msg.durationSec > 0 && (
+                  <Text fontSize="xs" color="gray.500" mt={1}>
+                    {Math.round(msg.durationSec)} s
+                  </Text>
+                )}
+              </Box>
+            )}
             <Text
               whiteSpace="pre-wrap"
               fontSize="15px"

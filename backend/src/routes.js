@@ -6,9 +6,15 @@ import user_db from './db_user.js';
 import chats_db from './db_chats.js';
 import { authenticateToken } from './middleware/auth.js';
 import jwt from 'jsonwebtoken';
+import multer from 'multer';
+import fs from 'fs';
+import audioRoutes from './audio.js';
+
 
 const router = Router();
+const upload = multer({ dest: 'uploads/' });
 
+router.use('/audio', audioRoutes);
 
 router.post('/login', async (req, res, next) => {
   try {
@@ -57,13 +63,15 @@ router.post('/login', async (req, res, next) => {
   }
 });
 
+
+
 router.post('/chat', async (req, res, next) => {
   try {
     const userMsg = req.body?.message ?? '';
 
-    //const ctx = await fetchContext(userMsg);
+    const ctx = await fetchContext(userMsg);
 
-    const ctx = "Cerveza"
+    //const ctx = "Cerveza"
 
     if (!ctx?.context?.trim()) {
       return res.json({
