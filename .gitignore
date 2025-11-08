@@ -3,3 +3,4 @@ node_modules
 __pycache__
 databases/redis_data/dump.rdb
 .venv
+databases/redis_data/
