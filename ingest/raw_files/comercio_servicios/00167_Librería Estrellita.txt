@@ -1,0 +1,7 @@
+Nombre: Librería Estrellita
+Dirección: Arauco 485, 5110621 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, school, store
+Rating: 3.8
+Teléfono: (63) 220 6267
+Horario: lunes: 10:00–19:30 | martes: 10:00–19:30 | miércoles: 10:00–19:30 | jueves: 10:00–19:30 | viernes: 10:00–19:30 | sábado: 10:30–18:00 | domingo: Cerrado
+Web: https://www.instagram.com/libreriaestrellita_arauco/

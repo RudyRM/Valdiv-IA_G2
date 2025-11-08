@@ -1,0 +1,7 @@
+Nombre: Plaza Carlos Lorca
+Dirección: José Victorino Lastarria 200, 5100818 Valdivia, Los Ríos, Chile
+Tipo: establishment, park, point_of_interest
+Rating: 4.2
+Teléfono: 
+Horario: 
+Web: 

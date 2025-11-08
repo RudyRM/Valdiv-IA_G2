@@ -1,0 +1,7 @@
+Nombre: Falabella Valdivia
+Dirección: Arauco 561, Valdivia, Los Ríos, Chile
+Tipo: department_store, establishment, point_of_interest, store
+Rating: 3.9
+Teléfono: 600 329 2002
+Horario: lunes: 10:00–20:00 | martes: 10:00–20:00 | miércoles: 10:00–20:00 | jueves: 10:00–20:00 | viernes: 10:00–20:00 | sábado: 10:00–20:00 | domingo: 11:00–19:30
+Web: https://www.falabella.com/falabella-cl

@@ -1,0 +1,7 @@
+Nombre: Caja de Compensacion de Asignacion Familiar los Heroes
+Dirección: Chacabuco 369, Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest
+Rating: 4
+Teléfono: (63) 225 2199
+Horario: lunes: 9:30–17:00 | martes: 9:00–17:00 | miércoles: 9:00–17:00 | jueves: 9:00–17:00 | viernes: 9:00–17:00 | sábado: Cerrado | domingo: Cerrado
+Web: https://www.losheroes.cl/

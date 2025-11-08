@@ -1,0 +1,7 @@
+Nombre: Panaderia Smolko
+Dirección: Av. Ramón Picarte 2808, Valdivia, Los Ríos, Chile
+Tipo: bakery, establishment, food, point_of_interest, store
+Rating: 4.1
+Teléfono: (63) 221 7776
+Horario: lunes: 7:00–22:00 | martes: 7:00–22:00 | miércoles: 7:00–22:00 | jueves: 7:00–22:00 | viernes: 7:00–22:00 | sábado: 7:00–22:00 | domingo: 8:00–22:00
+Web: 

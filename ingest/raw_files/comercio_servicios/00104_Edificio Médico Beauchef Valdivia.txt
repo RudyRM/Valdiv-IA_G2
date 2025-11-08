@@ -1,0 +1,7 @@
+Nombre: Edificio Médico Beauchef Valdivia
+Dirección: Beauchef 723, 5090000 Valdivia, Los Ríos, Chile
+Tipo: doctor, establishment, health, point_of_interest
+Rating: 2
+Teléfono: (63) 222 5422
+Horario: lunes: 8:00–20:00 | martes: 8:00–20:00 | miércoles: 8:00–20:00 | jueves: 8:00–20:00 | viernes: 8:00–20:00 | sábado: Cerrado | domingo: Cerrado
+Web: 

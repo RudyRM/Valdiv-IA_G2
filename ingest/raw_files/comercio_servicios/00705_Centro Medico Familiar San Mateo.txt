@@ -1,0 +1,7 @@
+Nombre: Centro Medico Familiar San Mateo
+Dirección: Janequeo 500, Valdivia, Los Ríos, Chile
+Tipo: doctor, establishment, health, point_of_interest
+Rating: 4.8
+Teléfono: (63) 222 6999
+Horario: lunes: 8:30–19:00 | martes: 8:30–19:00 | miércoles: 8:30–19:00 | jueves: 8:30–19:00 | viernes: 8:30–19:00 | sábado: Cerrado | domingo: Cerrado
+Web: 

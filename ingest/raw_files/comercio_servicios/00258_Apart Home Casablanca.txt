@@ -1,0 +1,7 @@
+Nombre: Apart Home Casablanca
+Dirección: García Reyes 406, 5110473 Valdivia, Los Ríos, Chile
+Tipo: establishment, lodging, point_of_interest
+Rating: 4.3
+Teléfono: (63) 221 5393
+Horario: 
+Web: 

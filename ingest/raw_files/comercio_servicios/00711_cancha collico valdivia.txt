@@ -1,0 +1,7 @@
+Nombre: cancha collico valdivia
+Dirección: Av. Balmaceda 5521, Valdivia, Los Ríos, Chile
+Tipo: establishment, gym, health, point_of_interest
+Rating: 3.6
+Teléfono: 
+Horario: 
+Web: 

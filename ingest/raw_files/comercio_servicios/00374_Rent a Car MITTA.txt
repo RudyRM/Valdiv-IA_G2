@@ -1,0 +1,7 @@
+Nombre: Rent a Car MITTA
+Dirección: Carampangue 488, 5090000 Valdivia, Los Ríos, Chile
+Tipo: car_rental, establishment, point_of_interest
+Rating: 4.4
+Teléfono: (63) 221 8316
+Horario: lunes: 8:00–18:30 | martes: 8:00–18:30 | miércoles: 8:00–18:30 | jueves: 8:00–18:30 | viernes: 8:00–18:30 | sábado: 9:00–13:15 | domingo: Cerrado
+Web: https://www.mitta.cl/sucursales/

@@ -1,0 +1,7 @@
+Nombre: Farmacia Las Animas
+Dirección: Chacabuco 320, 5110378 Valdivia, Los Ríos, Chile
+Tipo: establishment, health, pharmacy, point_of_interest, store
+Rating: 3.5
+Teléfono: 
+Horario: 
+Web: https://www.instagram.com/farmacialasanimas/

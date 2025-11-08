@@ -1,0 +1,7 @@
+Nombre: CECOSF Collico
+Dirección: Balmaceda con - Cjón. Stolzenbach, Valdivia, Los Ríos, Chile
+Tipo: establishment, health, point_of_interest
+Rating: 4.3
+Teléfono: 600 401 1600
+Horario: lunes: 8:00–13:00, 14:00–17:00 | martes: 8:00–13:00, 14:00–17:00 | miércoles: 8:00–13:00 | jueves: 8:00–13:00, 14:00–17:00 | viernes: 8:00–13:00, 14:00–16:00 | sábado: Cerrado | domingo: Cerrado
+Web: http://www.facebook.com/cecosf.collico

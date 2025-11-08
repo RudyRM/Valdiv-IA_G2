@@ -1,0 +1,7 @@
+Nombre: Librería Capullito
+Dirección: Errázuriz 2237, Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, store
+Rating: 4.6
+Teléfono: 9 7967 8172
+Horario: lunes: 9:30–19:30 | martes: 9:30–19:30 | miércoles: 9:30–19:30 | jueves: 9:30–19:30 | viernes: 9:30–19:30 | sábado: 9:30–19:30 | domingo: Cerrado
+Web: https://www.libreriacapullito.cl/

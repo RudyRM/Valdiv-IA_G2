@@ -1,0 +1,7 @@
+Nombre: Salón de Té & Cafetería Entrelagos
+Dirección: Vicente Pérez Rosales 640, 5110615 Valdivia, Los Ríos, Chile
+Tipo: bakery, cafe, establishment, food, point_of_interest, restaurant, store
+Rating: 3.9
+Teléfono: 9 7414 3234
+Horario: lunes: 8:15–22:00 | martes: 8:15–22:00 | miércoles: 8:15–22:00 | jueves: 8:15–22:00 | viernes: 8:15–22:00 | sábado: 9:00–22:00 | domingo: 10:15–22:00
+Web: https://www.entrelagos.cl/salon-de-te

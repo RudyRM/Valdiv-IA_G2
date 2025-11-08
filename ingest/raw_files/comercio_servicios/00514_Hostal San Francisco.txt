@@ -1,0 +1,7 @@
+Nombre: Hostal San Francisco
+Dirección: Av. Arturo Prat 795, Valdivia, Los Ríos, Chile
+Tipo: establishment, lodging, point_of_interest
+Rating: 3.8
+Teléfono: (41) 323 3333
+Horario: lunes: 8:00–3:00 | martes: 8:00–3:00 | miércoles: 8:00–3:00 | jueves: 8:00–3:00 | viernes: 8:00–3:00 | sábado: 8:00–3:00 | domingo: 8:00–3:00
+Web: http://www.hostalsanfrancisco.cl/

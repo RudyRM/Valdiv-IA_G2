@@ -1,0 +1,7 @@
+Nombre: Paoka
+Dirección: Vicente Pérez Rosales 565, 5110533 Valdivia, Los Ríos, Chile
+Tipo: book_store, establishment, point_of_interest, store
+Rating: 5
+Teléfono: (63) 222 2221
+Horario: lunes: 10:00–18:30 | martes: 10:00–18:30 | miércoles: 10:00–18:30 | jueves: 10:00–18:30 | viernes: 10:00–18:30 | sábado: 11:00–13:30 | domingo: Cerrado
+Web: https://www.paoka.cl/

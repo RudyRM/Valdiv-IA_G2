@@ -1,0 +1,7 @@
+Nombre: Museo de las Telecomunicaciones
+Dirección: Vicente Pérez Rosales 708, 5110615 Valdivia, Los Ríos, Chile
+Tipo: establishment, museum, point_of_interest
+Rating: 5
+Teléfono: (63) 231 6684
+Horario: lunes: Cerrado | martes: 10:00–17:15 | miércoles: 10:00–17:15 | jueves: 10:00–17:15 | viernes: 10:00–17:15 | sábado: 10:00–17:15 | domingo: 10:00–17:15
+Web: http://www.mut.museum/

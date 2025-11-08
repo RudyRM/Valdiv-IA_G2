@@ -1,0 +1,7 @@
+Nombre: FERRETERIA EL TITO
+Dirección: Av. Circunvalación Sur 2680, 5090988 Valdivia, Los Ríos, Chile
+Tipo: establishment, home_goods_store, point_of_interest, store
+Rating: 5
+Teléfono: 
+Horario: 
+Web: 

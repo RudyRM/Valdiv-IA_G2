@@ -1,0 +1,7 @@
+Nombre: Western Union
+Dirección: Av. Ramón Picarte 431, 5110501 Valdivia, Los Ríos, Chile
+Tipo: establishment, finance, point_of_interest
+Rating: 2.4
+Teléfono: (63) 221 5012
+Horario: lunes: 9:00–18:00 | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 9:00–18:00 | sábado: 10:00–13:00 | domingo: Cerrado
+Web: https://locations.westernunion.com/cl/los-rios/valdivia/71f12010d4a0e324a1584ccc3c6b4216?utm_source=google&utm_medium=distrib&utm_campaign=google-distrib

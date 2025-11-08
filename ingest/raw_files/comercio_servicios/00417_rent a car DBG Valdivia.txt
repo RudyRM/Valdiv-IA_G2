@@ -1,0 +1,7 @@
+Nombre: rent a car DBG Valdivia
+Dirección: sin numero - san ignacio, 5090000 Valdivia, Los Ríos, Chile
+Tipo: car_rental, establishment, point_of_interest
+Rating: 5
+Teléfono: 9 8866 7023
+Horario: 
+Web: https://instagram.com/rentacar_dbg

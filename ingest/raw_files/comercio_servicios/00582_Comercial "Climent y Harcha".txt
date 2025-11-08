@@ -1,0 +1,7 @@
+Nombre: Comercial "Climent y Harcha"
+Dirección: Errázuriz 1889, 5090009 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, store
+Rating: 5
+Teléfono: 
+Horario: 
+Web: 

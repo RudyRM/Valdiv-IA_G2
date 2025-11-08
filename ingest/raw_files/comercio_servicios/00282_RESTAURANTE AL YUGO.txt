@@ -1,0 +1,7 @@
+Nombre: RESTAURANTE AL YUGO
+Dirección: Camilo Henríquez 326, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, food, point_of_interest, restaurant
+Rating: 3.9
+Teléfono: 9 9979 6177
+Horario: lunes: 10:00–3:00 | martes: 10:00–3:00 | miércoles: 10:00–3:00 | jueves: 10:00–3:00 | viernes: 10:00–4:00 | sábado: 10:00–4:00 | domingo: 10:00–3:00
+Web: 

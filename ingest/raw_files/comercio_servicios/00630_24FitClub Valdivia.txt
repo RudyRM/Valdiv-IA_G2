@@ -1,0 +1,7 @@
+Nombre: 24FitClub Valdivia
+Dirección: Av. Francia 2651, Local S-7, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest
+Rating: 5
+Teléfono: 
+Horario: lunes: 8:30–11:00, 20:00–22:00 | martes: Cerrado | miércoles: 8:30–11:00, 20:00–22:00 | jueves: Cerrado | viernes: 8:30–11:00 | sábado: Cerrado | domingo: Cerrado
+Web: https://www.facebook.com/24hNutricionyBienestar/

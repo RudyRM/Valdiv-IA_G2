@@ -1,0 +1,7 @@
+Nombre: Farmacia Pacífico
+Dirección: Gabriela Mistral 595, 5101472 Valdivia, Los Ríos, Chile
+Tipo: clothing_store, establishment, health, pharmacy, point_of_interest, store
+Rating: 4.8
+Teléfono: 9 8914 9806
+Horario: 
+Web: 

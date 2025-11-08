@@ -1,0 +1,7 @@
+Nombre: Islote Haverbeck
+Dirección: Arica 2233, Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, tourist_attraction
+Rating: 4.4
+Teléfono: (63) 222 7909
+Horario: lunes: 8:30–20:00 | martes: 8:30–20:00 | miércoles: 8:30–20:00 | jueves: 8:30–20:00 | viernes: 8:30–20:00 | sábado: 8:30–20:00 | domingo: 8:30–20:00
+Web: http://www.rolandsa.cl/

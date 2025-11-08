@@ -1,0 +1,7 @@
+Nombre: Parque Nacional Alerce Costero
+Dirección: 5190000 Corral, Los Ríos, Chile
+Tipo: establishment, park, point_of_interest, tourist_attraction
+Rating: 4.3
+Teléfono: (64) 224 4101
+Horario: lunes: Cerrado | martes: 8:00–17:00 | miércoles: 8:00–17:00 | jueves: 8:00–17:00 | viernes: 8:00–17:00 | sábado: 8:00–17:00 | domingo: 8:00–17:00
+Web: http://www.conaf.cl/parques/parque-nacional-alerce-costero/

@@ -1,0 +1,7 @@
+Nombre: Ikigai Box CrossFit
+Dirección: Valdivia, Los Ríos, Chile
+Tipo: establishment, gym, health, point_of_interest
+Rating: 5
+Teléfono: 
+Horario: lunes: 6:00–12:00, 16:30–21:30 | martes: 6:00–12:00, 16:30–21:30 | miércoles: 6:00–12:00, 16:30–21:30 | jueves: 6:00–12:00, 16:30–21:30 | viernes: 6:00–12:00, 16:30–21:30 | sábado: 10:00–13:00 | domingo: Cerrado
+Web: https://www.instagram.com/box_ikigai/

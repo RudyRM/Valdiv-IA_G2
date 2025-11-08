@@ -1,0 +1,7 @@
+Nombre: Pastelería Pflaumen
+Dirección: los robles 861 Av balmaceda 3634 - Lautaro 178, 5090000 Valdivia, Los Ríos, Chile
+Tipo: bakery, establishment, food, point_of_interest, store
+Rating: 4
+Teléfono: 
+Horario: lunes: 8:00–20:30 | martes: 8:00–20:30 | miércoles: 8:00–20:30 | jueves: 8:00–20:30 | viernes: 8:00–20:30 | sábado: 8:00–20:30 | domingo: 9:00–14:30, 15:00–18:00
+Web: https://instagram.com/pasteleriapflaumen

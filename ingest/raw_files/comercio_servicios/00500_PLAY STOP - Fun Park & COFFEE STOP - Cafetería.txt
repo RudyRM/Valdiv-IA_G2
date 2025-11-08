@@ -1,0 +1,7 @@
+Nombre: PLAY STOP - Fun Park & COFFEE STOP - Cafetería
+Dirección: Av. Arturo Prat 327, 5110184 Valdivia, Los Ríos, Chile
+Tipo: cafe, establishment, food, point_of_interest, store
+Rating: 4.9
+Teléfono: 9 2648 5697
+Horario: lunes: Cerrado | martes: 15:00–20:00 | miércoles: 15:00–20:00 | jueves: 15:00–20:00 | viernes: 15:00–20:30 | sábado: 11:00–20:30 | domingo: 11:00–20:30
+Web: https://www.fullpark.cl/playstop

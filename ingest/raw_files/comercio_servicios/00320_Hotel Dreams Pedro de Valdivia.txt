@@ -1,0 +1,7 @@
+Nombre: Hotel Dreams Pedro de Valdivia
+Dirección: Carampangue 190, Valdivia, Los Ríos, Chile
+Tipo: establishment, lodging, point_of_interest
+Rating: 4.6
+Teléfono: 600 424 0000
+Horario: 
+Web: http://www.mundodreams.com/

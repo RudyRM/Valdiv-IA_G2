@@ -1,0 +1,7 @@
+Nombre: Repostería LowCarb Valdivia
+Dirección: Orquídeas 181, Valdivia, Los Ríos, Chile
+Tipo: bakery, establishment, food, point_of_interest, store
+Rating: 3.7
+Teléfono: 9 4171 2391
+Horario: lunes: 9:00–20:00 | martes: 9:00–20:00 | miércoles: 9:00–20:00 | jueves: 9:00–20:00 | viernes: 9:00–19:00 | sábado: 9:00–20:00 | domingo: Cerrado
+Web: 

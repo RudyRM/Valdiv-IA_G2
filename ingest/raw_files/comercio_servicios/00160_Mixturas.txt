@@ -1,0 +1,7 @@
+Nombre: Mixturas
+Dirección: Esmeralda 404, 5110600 Valdivia, Los Ríos, Chile
+Tipo: bar, establishment, point_of_interest
+Rating: 4
+Teléfono: (63) 243 2700
+Horario: lunes: 11:00–3:00 | martes: 11:00–3:00 | miércoles: 11:00–3:00 | jueves: 11:00–3:00 | viernes: 11:00–3:00 | sábado: 11:00–3:00 | domingo: Cerrado
+Web: http://www.mixturas.cl/

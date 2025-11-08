@@ -1,0 +1,7 @@
+Nombre: Braci - Cocina Italiana
+Dirección: Saelzer 60, 5110221 Valdivia, Los Ríos, Chile
+Tipo: bar, establishment, food, point_of_interest, restaurant
+Rating: 4.8
+Teléfono: 9 8368 9985
+Horario: lunes: Cerrado | martes: 12:30–23:00 | miércoles: 12:30–23:00 | jueves: 12:30–23:00 | viernes: 12:30–23:00 | sábado: 12:30–23:00 | domingo: 12:30–17:00
+Web: https://bento.me/braci

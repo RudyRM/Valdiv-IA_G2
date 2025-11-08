@@ -1,0 +1,7 @@
+Nombre: Radio Taxis Real Line
+Dirección: Nva San Luis 3610, 5090995 Valdivia, Los Ríos, Chile
+Tipo: establishment, moving_company, point_of_interest
+Rating: 3.1
+Teléfono: (63) 221 3111
+Horario: 
+Web: 

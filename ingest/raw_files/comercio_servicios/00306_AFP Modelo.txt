@@ -1,0 +1,7 @@
+Nombre: AFP Modelo
+Dirección: Independencia 521, Piso 2, oficina 207, 5110467 Valdivia, Los Ríos, Chile
+Tipo: establishment, finance, point_of_interest
+Rating: 1.3
+Teléfono: 600 828 7200
+Horario: lunes: 8:45–16:30 | martes: 8:45–16:30 | miércoles: 8:45–16:30 | jueves: 8:45–16:30 | viernes: 8:45–13:45 | sábado: Cerrado | domingo: Cerrado
+Web: https://www.afpmodelo.cl/

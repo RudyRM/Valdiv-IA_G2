@@ -1,0 +1,7 @@
+Nombre: Cadiz Apartamentos Turísticos
+Dirección: Barrientos 1280, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, real_estate_agency, travel_agency
+Rating: 4.3
+Teléfono: 9 7861 6039
+Horario: lunes: 8:00–1:00 | martes: 8:00–24:00 | miércoles: 8:00–1:00 | jueves: 8:00–23:30 | viernes: 1:00–17:00 | sábado: 10:00–1:00 | domingo: 10:00–1:00
+Web: 

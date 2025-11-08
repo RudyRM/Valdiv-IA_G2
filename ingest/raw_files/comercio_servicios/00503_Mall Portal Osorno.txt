@@ -1,0 +1,7 @@
+Nombre: Mall Portal Osorno
+Dirección: Plaza Yungay - Osorno 609, 5310606 Osorno, Los Lagos, Chile
+Tipo: establishment, point_of_interest, shopping_mall
+Rating: 4.2
+Teléfono: (64) 233 8796
+Horario: lunes: 9:00–23:59 | martes: 9:00–23:59 | miércoles: 9:00–23:59 | jueves: 9:00–23:59 | viernes: 9:00–23:59 | sábado: 9:00–23:59 | domingo: 9:00–23:59
+Web: http://portalosorno.cl/

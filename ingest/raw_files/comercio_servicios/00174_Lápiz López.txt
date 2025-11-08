@@ -1,0 +1,7 @@
+Nombre: Lápiz López
+Dirección: Coronel Santiago Bueras 1400, 5111057 Valdivia, Los Ríos, Chile
+Tipo: book_store, establishment, point_of_interest, store
+Rating: 
+Teléfono: 
+Horario: 
+Web: https://www.lapizlopez.cl/

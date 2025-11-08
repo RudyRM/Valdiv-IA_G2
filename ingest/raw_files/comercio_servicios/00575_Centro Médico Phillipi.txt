@@ -1,0 +1,7 @@
+Nombre: Centro Médico Phillipi
+Dirección: Hnos Phillipi 1470, 5311092 Osorno, Los Lagos, Chile
+Tipo: establishment, health, point_of_interest
+Rating: 3.8
+Teléfono: (64) 245 8000
+Horario: lunes: 8:00–20:00 | martes: 8:00–20:00 | miércoles: 8:00–20:00 | jueves: 8:00–20:00 | viernes: 8:00–20:00 | sábado: Cerrado | domingo: Cerrado
+Web: 

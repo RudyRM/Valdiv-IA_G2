@@ -1,0 +1,7 @@
+Nombre: Museo de la Exploración Rudolph Amandus Philippi
+Dirección: Isla Teja Campus de Los Museos UACh - Los Laureles 95, 5110290 Valdivia, Los Ríos, Chile
+Tipo: establishment, museum, point_of_interest, tourist_attraction
+Rating: 4.6
+Teléfono: (63) 229 3723
+Horario: lunes: Cerrado | martes: 10:00–13:00, 14:00–18:00 | miércoles: 10:00–13:00, 14:00–18:00 | jueves: 10:00–13:00, 14:00–18:00 | viernes: 10:00–13:00, 14:00–18:00 | sábado: 10:00–13:00, 14:00–18:00 | domingo: 10:00–13:00, 14:00–18:00
+Web: http://www.museosaustral.cl/museo-de-la-exploracion-r-a-philippi/

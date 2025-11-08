@@ -1,0 +1,7 @@
+Nombre: Plaza de la República
+Dirección: O'Higgins, Valdivia, Los Ríos, Chile
+Tipo: establishment, park, point_of_interest
+Rating: 4.3
+Teléfono: (63) 222 0490
+Horario: lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Abierto 24 horas | domingo: Abierto 24 horas
+Web: 

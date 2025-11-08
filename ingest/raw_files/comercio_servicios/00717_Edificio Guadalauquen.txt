@@ -1,0 +1,7 @@
+Nombre: Edificio Guadalauquen
+Dirección: Cochrane 173, 5110736 Valdivia, Los Ríos, Chile
+Tipo: establishment, lodging, point_of_interest
+Rating: 4.1
+Teléfono: (63) 243 4956
+Horario: lunes: 9:00–21:00 | martes: 9:00–21:00 | miércoles: 9:00–21:00 | jueves: 9:00–21:00 | viernes: 9:00–21:00 | sábado: 9:00–21:00 | domingo: 9:00–21:00
+Web: http://www.edificioguadalauquen.cl/

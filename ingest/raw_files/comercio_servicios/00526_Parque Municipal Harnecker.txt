@@ -1,0 +1,7 @@
+Nombre: Parque Municipal Harnecker
+Dirección: Errázuriz 1101-1299, Valdivia, Los Ríos, Chile
+Tipo: establishment, park, point_of_interest, tourist_attraction
+Rating: 4.6
+Teléfono: 
+Horario: lunes: 8:00–18:00 | martes: 8:00–18:00 | miércoles: 8:00–18:00 | jueves: 8:00–18:00 | viernes: 8:00–18:00 | sábado: 8:00–18:00 | domingo: 8:00–18:00
+Web: 

@@ -1,0 +1,7 @@
+Nombre: Vecinos Lounge Restobar
+Dirección: Irlanda 1901, 5090432 Valdivia, Los Ríos, Chile
+Tipo: bar, establishment, food, meal_delivery, point_of_interest, restaurant
+Rating: 4.6
+Teléfono: (63) 220 4141
+Horario: lunes: Cerrado | martes: 18:30–1:00 | miércoles: 18:30–0:30 | jueves: 18:30–0:30 | viernes: 18:30–0:30 | sábado: 18:30–0:30 | domingo: Cerrado
+Web: 

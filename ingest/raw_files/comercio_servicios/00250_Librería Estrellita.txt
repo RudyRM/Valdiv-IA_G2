@@ -1,0 +1,7 @@
+Nombre: Librería Estrellita
+Dirección: Chacabuco 623, 5110460 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, store
+Rating: 4.6
+Teléfono: (63) 223 3040
+Horario: lunes: 9:00–13:30, 15:00–18:30 | martes: 9:00–13:30, 15:00–18:30 | miércoles: 9:00–13:30, 15:00–18:30 | jueves: 9:00–13:30, 15:00–18:30 | viernes: 9:00–13:30, 15:00–18:30 | sábado: 10:00–14:00 | domingo: Cerrado
+Web: 

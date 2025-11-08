@@ -1,0 +1,7 @@
+Nombre: Farmacia Municipal Zona Sur
+Dirección: Av. Ramón Picarte 2582, 5100716 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest
+Rating: 5
+Teléfono: 
+Horario: lunes: 8:00–13:00 | martes: 8:00–13:00 | miércoles: 8:00–13:00 | jueves: 8:00–13:00 | viernes: 8:00–13:00 | sábado: Cerrado | domingo: Cerrado
+Web: 

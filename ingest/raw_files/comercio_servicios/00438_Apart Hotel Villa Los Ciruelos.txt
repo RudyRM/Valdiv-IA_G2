@@ -1,0 +1,7 @@
+Nombre: Apart Hotel Villa Los Ciruelos
+Dirección: Rudloff 2041, 5111071 Valdivia, Los Ríos, Chile
+Tipo: establishment, lodging, point_of_interest
+Rating: 4.4
+Teléfono: (63) 227 8391
+Horario: lunes: 8:00–24:00 | martes: 8:00–24:00 | miércoles: 8:00–24:00 | jueves: 8:00–24:00 | viernes: 8:00–24:00 | sábado: 8:00–24:00 | domingo: 8:00–24:00
+Web: http://www.villalosciruelos.cl/

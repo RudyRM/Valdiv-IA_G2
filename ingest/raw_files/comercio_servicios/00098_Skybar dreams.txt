@@ -1,0 +1,7 @@
+Nombre: Skybar dreams
+Dirección: Carampangue 190, Valdivia, Los Ríos, Chile
+Tipo: bar, establishment, point_of_interest
+Rating: 2.8
+Teléfono: 
+Horario: lunes: 7:00–11:00, 13:00–24:00 | martes: 7:00–11:00, 13:00–2:00 | miércoles: 7:00–11:00, 13:00–2:00 | jueves: 7:00–11:00, 13:00–2:00 | viernes: 7:00–11:00, 13:00–3:00 | sábado: 7:00–11:00, 13:00–3:00 | domingo: 7:00–11:00, 13:00–24:00
+Web: 

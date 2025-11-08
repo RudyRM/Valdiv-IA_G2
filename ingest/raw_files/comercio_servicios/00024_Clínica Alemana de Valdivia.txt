@@ -1,0 +1,7 @@
+Nombre: Clínica Alemana de Valdivia
+Dirección: Beauchef 765, 5110683 Valdivia, Los Ríos, Chile
+Tipo: establishment, health, hospital, point_of_interest
+Rating: 3.4
+Teléfono: (63) 224 6100
+Horario: lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Abierto 24 horas | domingo: Abierto 24 horas
+Web: https://portal.alemana.cl/wps/wcm/connect/valdivia/home

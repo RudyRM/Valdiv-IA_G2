@@ -1,0 +1,7 @@
+Nombre: Pastelería Trica Valdivia
+Dirección: Ramírez 1262, 5090000 Valdivia, Los Ríos, Chile
+Tipo: bakery, establishment, food, point_of_interest, store
+Rating: 5
+Teléfono: 9 6342 5319
+Horario: lunes: 9:00–18:00 | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 9:00–18:00 | sábado: 10:00–16:00 | domingo: 10:00–16:00
+Web: https://www.facebook.com/tricavaldivia

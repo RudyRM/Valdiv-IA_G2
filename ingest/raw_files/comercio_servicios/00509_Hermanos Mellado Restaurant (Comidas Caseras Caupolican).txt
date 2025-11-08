@@ -1,0 +1,7 @@
+Nombre: Hermanos Mellado Restaurant (Comidas Caseras Caupolican)
+Dirección: Coronel Santiago Bueras 1476, 5110990 Valdivia, Los Ríos, Chile
+Tipo: establishment, food, point_of_interest, restaurant
+Rating: 4.5
+Teléfono: (63) 221 4421
+Horario: lunes: Cerrado | martes: 12:00–20:00 | miércoles: 12:00–20:00 | jueves: 12:00–20:00 | viernes: 12:00–20:00 | sábado: 12:00–16:00 | domingo: 12:00–16:00
+Web: 

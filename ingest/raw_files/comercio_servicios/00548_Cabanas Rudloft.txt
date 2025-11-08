@@ -1,0 +1,7 @@
+Nombre: Cabanas Rudloft
+Dirección: Rudloft 20, 5110490 Valdivia, Los Ríos, Chile
+Tipo: establishment, lodging, point_of_interest
+Rating: 4.8
+Teléfono: (63) 228 2847
+Horario: 
+Web: 

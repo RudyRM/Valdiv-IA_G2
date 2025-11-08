@@ -1,0 +1,7 @@
+Nombre: Farmacia Libertador
+Dirección: Río Calle Calle 4045, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, health, pharmacy, point_of_interest, store
+Rating: 4.6
+Teléfono: 9 5672 8152
+Horario: lunes: 10:00–21:00 | martes: 10:00–21:00 | miércoles: 10:00–21:00 | jueves: 10:00–21:00 | viernes: 10:00–21:00 | sábado: 10:00–21:00 | domingo: 10:00–21:00
+Web: 

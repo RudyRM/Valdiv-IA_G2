@@ -1,0 +1,7 @@
+Nombre: Dra. Heike Müschen
+Dirección: Beauchef 925, 5090000 Valdivia, Los Ríos, Chile
+Tipo: doctor, establishment, health, point_of_interest
+Rating: 5
+Teléfono: (63) 223 9257
+Horario: lunes: 9:00–17:00 | martes: 9:00–17:00 | miércoles: 9:00–17:00 | jueves: 9:00–17:00 | viernes: 9:00–17:00 | sábado: Cerrado | domingo: Cerrado
+Web: https://encuadrado.com/p/heike-muschen/

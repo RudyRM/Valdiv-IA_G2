@@ -1,0 +1,7 @@
+Nombre: Lungo Cafeteria&Restaurant
+Dirección: Pérez Rosales 733, 5110652 Valdivia, Los Ríos, Chile
+Tipo: establishment, food, point_of_interest, restaurant
+Rating: 4.7
+Teléfono: 
+Horario: 
+Web: 

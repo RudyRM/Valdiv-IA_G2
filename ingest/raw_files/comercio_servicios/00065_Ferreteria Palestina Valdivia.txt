@@ -1,0 +1,7 @@
+Nombre: Ferreteria Palestina Valdivia
+Dirección: C. Palestina 286, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, store
+Rating: 5
+Teléfono: 9 9856 2525
+Horario: lunes: 10:00–21:30 | martes: 10:00–21:30 | miércoles: 10:00–21:30 | jueves: 10:00–21:30 | viernes: 10:00–21:30 | sábado: 10:00–21:30 | domingo: Cerrado
+Web: 

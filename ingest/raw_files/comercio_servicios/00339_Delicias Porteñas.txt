@@ -1,0 +1,7 @@
+Nombre: Delicias Porteñas
+Dirección: Chacabuco 340, 5110361 Valdivia, Los Ríos, Chile
+Tipo: bakery, establishment, food, point_of_interest, store
+Rating: 3.9
+Teléfono: 
+Horario: lunes: 7:00–21:00 | martes: 7:00–21:00 | miércoles: 7:00–21:00 | jueves: 7:00–21:00 | viernes: 7:00–21:00 | sábado: 7:00–21:00 | domingo: 8:00–21:00
+Web: http://www.deliciasporteñas.cl/

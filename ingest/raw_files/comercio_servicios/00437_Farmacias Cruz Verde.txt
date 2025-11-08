@@ -1,0 +1,7 @@
+Nombre: Farmacias Cruz Verde
+Dirección: Los Laureles 80, local 7; local 8, 5110236 Valdivia, Los Ríos, Chile
+Tipo: drugstore, establishment, health, pharmacy, point_of_interest, store
+Rating: 3.5
+Teléfono: 800 802 800
+Horario: lunes: 8:30–19:30 | martes: 8:30–19:30 | miércoles: 8:30–19:30 | jueves: 8:30–19:30 | viernes: 9:30–19:30 | sábado: 10:30–19:30 | domingo: 11:30–19:30
+Web: https://www.cruzverde.cl/?utm_source=gbp&utm_medium=organic&utm_campaign=ficha_google&utm_content=1052

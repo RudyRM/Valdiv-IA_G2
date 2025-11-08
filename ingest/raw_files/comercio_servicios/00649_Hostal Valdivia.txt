@@ -1,0 +1,7 @@
+Nombre: Hostal Valdivia
+Dirección: Av. Ramón Picarte 737, Valdivia, Los Ríos, Chile
+Tipo: establishment, lodging, point_of_interest
+Rating: 4.2
+Teléfono: 9 7582 9182
+Horario: lunes: 8:30–24:00 | martes: 8:30–24:00 | miércoles: 8:30–24:00 | jueves: 8:30–24:00 | viernes: 8:30–24:00 | sábado: 8:30–24:00 | domingo: 8:30–24:00
+Web: 

@@ -1,0 +1,7 @@
+Nombre: Cecof Norte Grande
+Dirección: Antofagasta 704-764, 5111339 Valdivia, Los Ríos, Chile
+Tipo: doctor, establishment, health, point_of_interest
+Rating: 4
+Teléfono: (63) 226 5332
+Horario: 
+Web: 

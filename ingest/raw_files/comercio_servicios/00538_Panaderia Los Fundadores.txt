@@ -1,0 +1,7 @@
+Nombre: Panaderia Los Fundadores
+Dirección: Intendente Luis Damann Asenjo 1034, 5091235 Valdivia, Los Ríos, Chile
+Tipo: establishment, food, grocery_or_supermarket, point_of_interest, store, supermarket
+Rating: 4.4
+Teléfono: (63) 222 6826
+Horario: lunes: 8:00–23:00 | martes: 8:00–23:00 | miércoles: 8:00–23:00 | jueves: 8:00–23:00 | viernes: 8:00–23:00 | sábado: 8:00–23:00 | domingo: 8:00–23:00
+Web: 

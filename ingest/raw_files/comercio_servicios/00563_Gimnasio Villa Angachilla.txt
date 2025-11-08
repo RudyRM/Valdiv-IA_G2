@@ -1,0 +1,7 @@
+Nombre: Gimnasio Villa Angachilla
+Dirección: Pje Uno 215, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, gym, health, point_of_interest
+Rating: 4
+Teléfono: 9 9673 2863
+Horario: lunes: 8:00–21:00 | martes: 8:00–21:00 | miércoles: 8:00–21:00 | jueves: 8:00–21:00 | viernes: 8:00–21:00 | sábado: Cerrado | domingo: Cerrado
+Web: 

@@ -1,0 +1,7 @@
+Nombre: Seremi de Transportes y Telecomunicaciones
+Dirección: Av. Ramón Picarte 837, 5110605 Valdivia, Los Ríos, Chile
+Tipo: establishment, local_government_office, point_of_interest
+Rating: 1.8
+Teléfono: (2) 2421 3634
+Horario: lunes: 9:00–13:30 | martes: 9:00–13:30 | miércoles: 9:00–13:30 | jueves: 9:00–13:30 | viernes: 9:00–13:30 | sábado: Cerrado | domingo: Cerrado
+Web: http://www.mtt.gob.cl/

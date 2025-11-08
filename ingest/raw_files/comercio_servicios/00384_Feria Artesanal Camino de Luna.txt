@@ -1,0 +1,7 @@
+Nombre: Feria Artesanal Camino de Luna
+Dirección: General Lagos, 5110391 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, shopping_mall
+Rating: 4.2
+Teléfono: 
+Horario: lunes: 8:00–15:00 | martes: 8:00–15:00 | miércoles: 8:00–15:00 | jueves: 8:00–15:00 | viernes: 8:00–15:00 | sábado: 8:00–15:00 | domingo: 8:00–15:00
+Web: 

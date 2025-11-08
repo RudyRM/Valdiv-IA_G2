@@ -1,0 +1,7 @@
+Nombre: Centro Médico Hesed
+Dirección: Ramón Freire 957 - Ramón Freire 941, 5310792 Osorno, Los Lagos, Chile
+Tipo: dentist, doctor, establishment, health, hospital, point_of_interest
+Rating: 5
+Teléfono: 9 6423 1728
+Horario: 
+Web: 

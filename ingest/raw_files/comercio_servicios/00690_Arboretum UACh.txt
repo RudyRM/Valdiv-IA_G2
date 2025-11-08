@@ -1,0 +1,7 @@
+Nombre: Arboretum UACh
+Dirección: Unnamed Rd,, Valdivia, Los Ríos, Chile
+Tipo: establishment, park, point_of_interest
+Rating: 4.7
+Teléfono: (63) 229 3439
+Horario: lunes: Cerrado | martes: 9:00–20:00 | miércoles: 9:00–20:00 | jueves: 9:00–20:00 | viernes: 9:00–20:00 | sábado: Cerrado | domingo: Cerrado
+Web: http://www.uach.cl/

@@ -1,0 +1,7 @@
+Nombre: Gimnasio UACh
+Dirección: Valdivia, Los Ríos, Chile
+Tipo: establishment, gym, health, point_of_interest
+Rating: 4.6
+Teléfono: 
+Horario: 
+Web: 

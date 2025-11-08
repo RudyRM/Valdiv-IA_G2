@@ -1,0 +1,7 @@
+Nombre: Cocinería Don George
+Dirección: Gálvez 597, 5090004 Valdivia, Los Ríos, Chile
+Tipo: establishment, food, point_of_interest, restaurant
+Rating: 4.9
+Teléfono: 9 7190 9713
+Horario: lunes: 9:00–17:00 | martes: 9:00–17:00 | miércoles: 9:00–17:00 | jueves: 9:00–17:00 | viernes: 9:00–17:00 | sábado: 12:00–17:00 | domingo: Cerrado
+Web: 

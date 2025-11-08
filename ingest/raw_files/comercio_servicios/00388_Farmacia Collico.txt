@@ -1,0 +1,7 @@
+Nombre: Farmacia Collico
+Dirección: C. Río Rapel 6785, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, health, pharmacy, point_of_interest, store
+Rating: 4.8
+Teléfono: 9 4265 2487
+Horario: lunes: 10:30–21:00 | martes: 10:30–21:00 | miércoles: 10:30–21:00 | jueves: 10:30–21:00 | viernes: 10:30–21:00 | sábado: 10:00–18:00 | domingo: Cerrado
+Web: https://instagram.com/farmaciacollico?igshid=YmMyMTA2M2Y=

@@ -1,0 +1,7 @@
+Nombre: Tilo Restobar
+Dirección: Yungay 745, Valdivia, Los Ríos, Chile
+Tipo: bar, establishment, food, point_of_interest, restaurant
+Rating: 3.9
+Teléfono: (2) 2494 9087
+Horario: lunes: 0:00–12:00, 12:30–23:00 | martes: 12:30–23:30 | miércoles: 12:30–23:00 | jueves: 12:30–23:30 | viernes: 12:30–23:30 | sábado: 16:30–23:00 | domingo: 15:00–24:00
+Web: https://www.instagram.com/tilorestobar/

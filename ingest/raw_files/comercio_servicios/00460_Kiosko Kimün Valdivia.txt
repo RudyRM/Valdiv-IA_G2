@@ -1,0 +1,7 @@
+Nombre: Kiosko Kimün Valdivia
+Dirección: Coronel Santiago Bueras 1201-1299, 5111057 Valdivia, Los Ríos, Chile
+Tipo: book_store, establishment, point_of_interest, store
+Rating: 5
+Teléfono: 9 4528 9809
+Horario: 
+Web: https://www.facebook.com/kiosko.kimun.valdivia

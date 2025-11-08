@@ -1,0 +1,7 @@
+Nombre: Café Mico
+Dirección: Av. Ramón Picarte 605, 5090000 Valdivia, Los Ríos, Chile
+Tipo: cafe, establishment, food, point_of_interest, store
+Rating: 5
+Teléfono: 9 3307 4098
+Horario: lunes: 8:30–20:00 | martes: 8:30–20:00 | miércoles: 8:30–20:00 | jueves: 8:30–20:00 | viernes: 8:30–20:00 | sábado: 9:00–19:00 | domingo: Cerrado
+Web: https://www.instagram.com/elcafedemico/

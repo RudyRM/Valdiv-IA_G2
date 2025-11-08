@@ -1,0 +1,7 @@
+Nombre: Ferretería Sur - Constructor Express
+Dirección: Av. Ramón Picarte 3207, 5101318 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, store
+Rating: 4.6
+Teléfono: 
+Horario: lunes: 9:00–18:00 | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 9:00–18:00 | sábado: 9:30–13:30 | domingo: Cerrado
+Web: http://www.ferreteriasur.cl/

@@ -1,0 +1,7 @@
+Nombre: Ferreteria castillo
+Dirección: Camilo Henríquez 971, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, store
+Rating: 
+Teléfono: 9 9555 4254
+Horario: lunes: 9:30–19:00 | martes: 9:30–19:00 | miércoles: 9:30–13:00, 15:30–19:00 | jueves: 9:30–13:00, 15:30–19:00 | viernes: 9:30–13:00, 15:30–19:00 | sábado: 11:00–14:00, 15:30–18:00 | domingo: Cerrado
+Web: 

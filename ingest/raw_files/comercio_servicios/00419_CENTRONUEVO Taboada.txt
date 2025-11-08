@@ -1,0 +1,7 @@
+Nombre: CENTRONUEVO Taboada
+Dirección: Camilo Henríquez 466, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, shopping_mall
+Rating: 4.5
+Teléfono: 9 9485 7506
+Horario: lunes: 10:00–20:00 | martes: 10:00–20:00 | miércoles: 10:00–20:00 | jueves: 10:00–20:00 | viernes: 10:00–20:00 | sábado: 10:00–20:00 | domingo: 11:00–18:00
+Web: https://taboada.cl/

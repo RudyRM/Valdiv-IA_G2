@@ -1,0 +1,7 @@
+Nombre: COPEC
+Dirección: Picarte, Esq - Av. Simpson, 5090049 Valdivia, Los Ríos, Chile
+Tipo: atm, convenience_store, establishment, finance, food, gas_station, point_of_interest, store
+Rating: 4.2
+Teléfono: 800 200 354
+Horario: lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Abierto 24 horas | domingo: Abierto 24 horas
+Web: https://ww2.copec.cl/

@@ -1,0 +1,7 @@
+Nombre: Patagonia Gym - Central Valdivia - Chile
+Dirección: Bombero Classing 80, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, gym, health, point_of_interest
+Rating: 
+Teléfono: 9 7223 4923
+Horario: lunes: 8:40–9:40, 17:30–22:30 | martes: 8:40–9:40, 17:30–22:30 | miércoles: 8:40–9:40, 17:30–22:30 | jueves: 8:40–9:40, 17:30–22:30 | viernes: 8:40–9:40, 17:30–22:30 | sábado: 11:00–12:00 | domingo: Cerrado
+Web: https://www.patagoniagym.cl/

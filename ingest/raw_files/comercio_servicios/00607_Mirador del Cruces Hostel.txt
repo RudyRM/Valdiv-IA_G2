@@ -1,0 +1,7 @@
+Nombre: Mirador del Cruces Hostel
+Dirección: Pintor Rodulfo Petersen 1132, 5111431 Valdivia, Los Ríos, Chile
+Tipo: establishment, lodging, point_of_interest
+Rating: 4.2
+Teléfono: 
+Horario: 
+Web: 

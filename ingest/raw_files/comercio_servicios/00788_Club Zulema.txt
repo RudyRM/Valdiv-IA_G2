@@ -1,0 +1,7 @@
+Nombre: Club Zulema
+Dirección: Vicente Pérez Rosales 1446, 5090000 Valdivia, Los Ríos, Chile
+Tipo: bar, establishment, point_of_interest
+Rating: 3.6
+Teléfono: 
+Horario: lunes: Cerrado | martes: 0:00–8:00 | miércoles: 0:00–8:00 | jueves: 0:00–8:00 | viernes: 0:00–8:00 | sábado: 0:00–8:00 | domingo: Cerrado
+Web: 

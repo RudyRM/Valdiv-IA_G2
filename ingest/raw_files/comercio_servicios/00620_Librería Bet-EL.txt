@@ -1,0 +1,7 @@
+Nombre: Librería Bet-EL
+Dirección: Avenida Patricio Lynch - LONCOMILLA 2271, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, store
+Rating: 4.6
+Teléfono: 9 6318 6727
+Horario: lunes: 11:00–21:00 | martes: 11:00–21:00 | miércoles: 11:00–21:00 | jueves: 11:00–21:00 | viernes: 11:00–21:00 | sábado: 14:00–20:00 | domingo: Cerrado
+Web: 

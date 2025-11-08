@@ -1,0 +1,7 @@
+Nombre: ParaleloS Valdivia
+Dirección: San Martín 1086, 5090000 Valdivia, Los Ríos, Chile
+Tipo: bar, establishment, food, meal_takeaway, point_of_interest, restaurant
+Rating: 4.5
+Teléfono: 9 6673 2827
+Horario: lunes: 17:30–24:00 | martes: 17:30–0:30 | miércoles: 17:30–0:30 | jueves: 17:30–0:30 | viernes: 17:30–0:30 | sábado: 17:30–0:30 | domingo: Cerrado
+Web: 

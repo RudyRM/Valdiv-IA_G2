@@ -1,0 +1,7 @@
+Nombre: Hostal Prat II
+Dirección: Carlos Anwandter 570, 5110244 Valdivia, Los Ríos, Chile
+Tipo: establishment, lodging, point_of_interest
+Rating: 
+Teléfono: (63) 254 0705
+Horario: 
+Web: 

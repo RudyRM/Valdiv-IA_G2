@@ -1,0 +1,7 @@
+Nombre: Museo Naval Submarino O' Brien
+Dirección: Av. Arturo Prat 2-20, Valdivia, Los Ríos, Chile
+Tipo: establishment, museum, point_of_interest, tourist_attraction
+Rating: 4.4
+Teléfono: (63) 223 6906
+Horario: lunes: Cerrado | martes: 10:00–13:00, 15:00–19:00 | miércoles: 10:00–13:00, 15:00–19:00 | jueves: 10:00–13:00, 15:00–19:00 | viernes: 10:00–13:00, 15:00–19:00 | sábado: 10:00–13:00, 15:00–19:00 | domingo: 10:00–13:00, 15:00–19:00
+Web: https://www.registromuseoschile.cl/663/w3-article-119207.html

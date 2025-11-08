@@ -1,0 +1,7 @@
+Nombre: Cerveceria Bundor
+Dirección: Valdivia, Los Ríos, Chile
+Tipo: bar, establishment, food, point_of_interest, restaurant
+Rating: 4.5
+Teléfono: (63) 227 2325
+Horario: lunes: 8:00–17:30 | martes: 8:00–17:30 | miércoles: 8:00–17:30 | jueves: 8:00–17:30 | viernes: 8:00–17:30 | sábado: Cerrado | domingo: Cerrado
+Web: 

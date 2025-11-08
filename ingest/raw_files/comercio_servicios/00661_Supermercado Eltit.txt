@@ -1,0 +1,7 @@
+Nombre: Supermercado Eltit
+Dirección: Camilo Henríquez 780, 5110613 Valdivia, Los Ríos, Chile
+Tipo: establishment, food, grocery_or_supermarket, point_of_interest, store, supermarket
+Rating: 4.5
+Teléfono: (63) 264 6501
+Horario: lunes: 8:30–21:00 | martes: 8:30–21:00 | miércoles: 8:30–21:00 | jueves: 8:30–21:00 | viernes: 8:30–21:00 | sábado: 8:30–21:00 | domingo: 8:30–21:00
+Web: 

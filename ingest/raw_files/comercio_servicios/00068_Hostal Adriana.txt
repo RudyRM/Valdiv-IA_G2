@@ -1,0 +1,7 @@
+Nombre: Hostal Adriana
+Dirección: Carlos Anwandter 380, 5110182 Valdivia, Los Ríos, Chile
+Tipo: establishment, lodging, point_of_interest
+Rating: 3.6
+Teléfono: 
+Horario: 
+Web: 

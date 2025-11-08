@@ -1,0 +1,7 @@
+Nombre: Supermercado Mayorista 10
+Dirección: Av. Ramón Picarte 2593, 5100841 Valdivia, Los Ríos, Chile
+Tipo: establishment, food, grocery_or_supermarket, point_of_interest, store, supermarket
+Rating: 3.7
+Teléfono: 600 600 0025
+Horario: lunes: 8:00–21:30 | martes: 8:00–21:30 | miércoles: 8:00–21:30 | jueves: 8:00–21:30 | viernes: 8:00–21:30 | sábado: 8:00–21:30 | domingo: 9:00–20:00
+Web: 

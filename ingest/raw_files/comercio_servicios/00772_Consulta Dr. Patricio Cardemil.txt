@@ -1,0 +1,7 @@
+Nombre: Consulta Dr. Patricio Cardemil
+Dirección: Beauchef 723, 5110683 Valdivia, Los Ríos, Chile
+Tipo: doctor, establishment, health, point_of_interest
+Rating: 1
+Teléfono: 9 3250 1846
+Horario: lunes: 9:00–19:00 | martes: 9:00–19:00 | miércoles: 9:00–19:00 | jueves: Cerrado | viernes: Cerrado | sábado: Cerrado | domingo: Cerrado
+Web: 

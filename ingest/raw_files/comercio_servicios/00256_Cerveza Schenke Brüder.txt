@@ -1,0 +1,7 @@
+Nombre: Cerveza Schenke Brüder
+Dirección: Camino El Arenal/Pasaje San Felix Santa Elvira, 5090000 Valdivia, Los Ríos, Chile
+Tipo: bar, establishment, food, point_of_interest, restaurant
+Rating: 4.7
+Teléfono: 9 5991 9132
+Horario: lunes: 8:00–20:00 | martes: 8:00–21:00 | miércoles: 8:00–21:00 | jueves: 8:00–21:00 | viernes: 8:00–21:30 | sábado: 11:00–21:30 | domingo: Cerrado
+Web: https://www.facebook.com/Cerveza-Schenke-Br%C3%BCder-Valdivia-2022216444679796/

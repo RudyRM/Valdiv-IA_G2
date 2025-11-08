@@ -1,0 +1,7 @@
+Nombre: Austral Rental
+Dirección: Carlos - Carlos Anwandter 288, A, 5090000 Valdivia, Los Ríos, Chile
+Tipo: car_rental, establishment, point_of_interest
+Rating: 3.4
+Teléfono: (63) 221 2770
+Horario: lunes: 9:00–13:00, 15:00–19:00 | martes: 9:00–13:00, 15:00–19:00 | miércoles: 9:00–13:00, 15:00–19:00 | jueves: 9:00–13:00, 15:00–19:00 | viernes: 9:00–13:00, 15:00–19:00 | sábado: 10:00–14:00 | domingo: Cerrado
+Web: http://www.rentacaraustral.cl/

@@ -1,0 +1,7 @@
+Nombre: París
+Dirección: y, Caupolican 475 Entre las calles Ramon picarte - Chacabuco, 5110437 Valdivia, Los Ríos, Chile
+Tipo: clothing_store, establishment, furniture_store, home_goods_store, point_of_interest, shoe_store, shopping_mall, store
+Rating: 3.8
+Teléfono: 
+Horario: lunes: 10:00–20:30 | martes: 10:00–20:30 | miércoles: 10:00–20:30 | jueves: 10:00–20:30 | viernes: 10:00–20:30 | sábado: 10:00–20:30 | domingo: 10:00–20:30
+Web: http://www.paris.cl/

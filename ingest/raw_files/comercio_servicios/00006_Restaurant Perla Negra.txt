@@ -1,0 +1,7 @@
+Nombre: Restaurant Perla Negra
+Dirección: Av. Arturo Prat 400, 5110391 Valdivia, Los Ríos, Chile
+Tipo: establishment, food, point_of_interest, restaurant
+Rating: 3.8
+Teléfono: 
+Horario: lunes: 10:30–22:00 | martes: 10:30–22:00 | miércoles: 10:30–22:00 | jueves: 10:30–22:00 | viernes: 10:30–22:00 | sábado: 10:30–21:00 | domingo: 10:30–22:00
+Web: 

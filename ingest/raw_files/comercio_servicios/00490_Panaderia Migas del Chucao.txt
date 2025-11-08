@@ -1,0 +1,7 @@
+Nombre: Panaderia Migas del Chucao
+Dirección: René Schneider 71, 5090000 Valdivia, Los Ríos, Chile
+Tipo: bakery, establishment, food, point_of_interest, store
+Rating: 4.9
+Teléfono: 9 3294 2338
+Horario: lunes: 8:30–20:00 | martes: 8:30–20:00 | miércoles: 8:30–20:00 | jueves: 8:30–20:00 | viernes: 8:30–20:00 | sábado: Cerrado | domingo: Cerrado
+Web: https://migasdelchucao.cl/

@@ -1,0 +1,7 @@
+Nombre: Unimarc
+Dirección: Yungay N° 420, Valdivia, Los Ríos, Chile
+Tipo: establishment, food, grocery_or_supermarket, point_of_interest, store, supermarket
+Rating: 3.7
+Teléfono: 600 600 0025
+Horario: lunes: 8:30–21:00 | martes: 8:30–21:00 | miércoles: 8:30–21:00 | jueves: 8:30–21:00 | viernes: 8:30–21:00 | sábado: 8:30–21:00 | domingo: 11:00–19:00
+Web: http://www.unimarc.cl/

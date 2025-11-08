@@ -1,0 +1,7 @@
+Nombre: Hostal Entre Rios
+Dirección: Carlos Anwandter 337, 5110229 Valdivia, Los Ríos, Chile
+Tipo: establishment, lodging, point_of_interest
+Rating: 4.7
+Teléfono: (63) 225 9310
+Horario: 
+Web: 

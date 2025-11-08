@@ -4,6 +4,8 @@ import path from 'path';
 import { HttpError } from "../shared/http_errors.js";
 import { ErrorCode } from "../shared/errors.js";
 
+console.log("🚀 askChatGPT cargado");
+
 dotenv.config({ path: path.resolve('../.env') });
 const OPENAI_URL = 'https://api.openai.com/v1/chat/completions';
 const MODEL = 'gpt-5-nano'; // cambia aqui si usas otro
@@ -19,6 +21,12 @@ export async function askChatGPT(messages, { temperature = 1 } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try{
+  console.log("[askChatGPT] Enviando mensaje a OpenAI:", {
+  model: MODEL,
+  messages,
+  temperature,
+});
+
   const resp = await fetch(OPENAI_URL, {
     method: 'POST',
     signal: controller.signal,
@@ -38,6 +46,7 @@ export async function askChatGPT(messages, { temperature = 1 } = {}) {
     }
 
     const data = await resp.json().catch(() => null);
+    console.log("[askChatGPT] Respuesta de OpenAI:", data);
     const reply = data?.choices?.[0]?.message?.content;
     if (!reply) {
       throw new HttpError(502, ErrorCode.OPENAI_BAD_RESPONSE, "OpenAI devolvió una respuesta inválida");

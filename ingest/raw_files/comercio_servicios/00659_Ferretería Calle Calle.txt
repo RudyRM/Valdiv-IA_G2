@@ -1,0 +1,7 @@
+Nombre: Ferretería Calle Calle
+Dirección: Ing. Federico Wiese 681, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, hardware_store, point_of_interest, store
+Rating: 4.8
+Teléfono: 9 3784 7401
+Horario: lunes: 9:00–18:30 | martes: 9:00–18:30 | miércoles: 9:00–18:30 | jueves: 9:00–18:30 | viernes: 9:00–18:30 | sábado: 9:00–18:00 | domingo: Cerrado
+Web: http://www.ferreteriacallecalle.cl/

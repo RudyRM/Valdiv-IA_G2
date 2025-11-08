@@ -1,0 +1,7 @@
+Nombre: Broncopulmonar , Telemedicina salud al día
+Dirección: Francisco Bilbao, 5290000 Osorno, Los Lagos, Chile
+Tipo: establishment, health, point_of_interest
+Rating: 5
+Teléfono: 
+Horario: lunes: 9:00–18:00 | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 9:00–18:00 | sábado: 9:00–18:00 | domingo: 9:00–18:00
+Web: https://www.telemedicinasaludaldia.cl/

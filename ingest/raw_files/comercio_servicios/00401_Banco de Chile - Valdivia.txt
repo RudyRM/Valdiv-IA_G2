@@ -1,0 +1,7 @@
+Nombre: Banco de Chile - Valdivia
+Dirección: Letelier 300, 5110419 Valdivia, Los Ríos, Chile
+Tipo: bank, establishment, finance, point_of_interest
+Rating: 3.2
+Teléfono: (63) 229 8201
+Horario: lunes: 9:00–14:00 | martes: 9:00–14:00 | miércoles: 9:00–14:00 | jueves: 9:00–14:00 | viernes: 9:00–14:00 | sábado: Cerrado | domingo: Cerrado
+Web: 

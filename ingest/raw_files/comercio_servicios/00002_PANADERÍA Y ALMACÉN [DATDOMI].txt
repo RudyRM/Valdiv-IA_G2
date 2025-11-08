@@ -1,0 +1,7 @@
+Nombre: PANADERÍA Y ALMACÉN [DATDOMI]
+Dirección: Cochrane 379, 5090000 Valdivia, Los Ríos, Chile
+Tipo: bakery, establishment, food, point_of_interest, store
+Rating: 5
+Teléfono: 9 6903 8217
+Horario: lunes: 7:30–22:00 | martes: 7:30–22:00 | miércoles: 7:30–22:00 | jueves: 7:30–22:00 | viernes: 7:30–22:00 | sábado: 7:30–22:00 | domingo: Cerrado
+Web: 

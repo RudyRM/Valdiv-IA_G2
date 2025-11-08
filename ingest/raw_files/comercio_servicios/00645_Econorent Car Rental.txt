@@ -1,0 +1,7 @@
+Nombre: Econorent Car Rental
+Dirección: García Reyes 381, 5090000 Valdivia, Los Ríos, Chile
+Tipo: car_rental, establishment, point_of_interest
+Rating: 4.8
+Teléfono: 9 6608 3976
+Horario: lunes: 8:30–18:00 | martes: 8:30–18:00 | miércoles: 8:30–18:00 | jueves: 8:30–18:00 | viernes: 8:30–18:00 | sábado: Cerrado | domingo: Cerrado
+Web: https://www.econorent.cl/

@@ -1,0 +1,7 @@
+Nombre: Libros Teresa Pueblito Comercial
+Dirección: Chacabuco 485, local 9, 5110441 Valdivia, Los Ríos, Chile
+Tipo: book_store, establishment, point_of_interest, store
+Rating: 5
+Teléfono: 9 2050 9768
+Horario: lunes: 10:00–19:00 | martes: 10:00–19:00 | miércoles: 10:00–19:00 | jueves: 10:00–19:00 | viernes: 10:00–19:00 | sábado: 10:00–18:00 | domingo: Cerrado
+Web: 

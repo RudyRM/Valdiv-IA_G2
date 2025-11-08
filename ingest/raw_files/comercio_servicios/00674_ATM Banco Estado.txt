@@ -1,0 +1,7 @@
+Nombre: ATM Banco Estado
+Dirección: Av - Los Laureles 90, Valdivia, Los Ríos, Chile
+Tipo: bank, establishment, finance, point_of_interest
+Rating: 
+Teléfono: 600 200 7000
+Horario: lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Abierto 24 horas | domingo: Cerrado
+Web: http://www.bancoestado.cl/

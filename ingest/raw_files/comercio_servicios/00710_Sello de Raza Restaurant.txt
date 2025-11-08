@@ -1,0 +1,7 @@
+Nombre: Sello de Raza Restaurant
+Dirección: Las Encinas 191, 5110209 Valdivia, Los Ríos, Chile
+Tipo: establishment, food, point_of_interest, restaurant
+Rating: 4.4
+Teléfono: 9 6228 5448
+Horario: lunes: 12:00–23:30 | martes: 12:00–23:30 | miércoles: 12:00–23:30 | jueves: 12:00–23:30 | viernes: 12:00–23:30 | sábado: 12:00–23:30 | domingo: 10:30–18:30
+Web: http://www.restaurantselloderaza.cl/

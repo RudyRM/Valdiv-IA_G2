@@ -1,0 +1,7 @@
+Nombre: Banco Estado (cajero)
+Dirección: Isla del Rey 2565, Valdivia, Los Ríos, Chile
+Tipo: atm, establishment, finance, point_of_interest
+Rating: 3.7
+Teléfono: 
+Horario: lunes: 9:00–20:30 | martes: 9:00–20:30 | miércoles: 9:00–20:30 | jueves: 9:00–20:30 | viernes: 9:00–20:30 | sábado: 9:00–20:30 | domingo: 9:00–20:30
+Web: 

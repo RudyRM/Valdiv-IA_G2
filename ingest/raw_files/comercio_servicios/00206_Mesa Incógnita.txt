@@ -1,0 +1,7 @@
+Nombre: Mesa Incógnita
+Dirección: O'Higgins 210, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, food, point_of_interest, restaurant
+Rating: 4.8
+Teléfono: 9 4901 1435
+Horario: lunes: 12:00–16:30 | martes: 12:00–16:30 | miércoles: 12:00–23:00 | jueves: 12:00–23:00 | viernes: 12:00–23:00 | sábado: 12:30–23:00 | domingo: 12:30–16:30
+Web: http://www.mesaincognita.cl/

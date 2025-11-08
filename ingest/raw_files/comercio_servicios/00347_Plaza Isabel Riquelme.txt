@@ -1,0 +1,7 @@
+Nombre: Plaza Isabel Riquelme
+Dirección: C Bennet 1301-1499, Valdivia, Los Ríos, Chile
+Tipo: establishment, park, point_of_interest
+Rating: 4.5
+Teléfono: 
+Horario: 
+Web: 

@@ -1,0 +1,7 @@
+Nombre: Apart Hotel Colonia
+Dirección: José Martí 83, 5110508 Valdivia, Los Ríos, Chile
+Tipo: establishment, lodging, point_of_interest
+Rating: 4.5
+Teléfono: (63) 223 2326
+Horario: 
+Web: 

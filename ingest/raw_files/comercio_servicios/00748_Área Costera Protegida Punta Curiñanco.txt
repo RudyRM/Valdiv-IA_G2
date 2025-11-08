@@ -1,0 +1,7 @@
+Nombre: Área Costera Protegida Punta Curiñanco
+Dirección: Curiñanco, Valdivia, Los Ríos, Chile
+Tipo: establishment, park, point_of_interest
+Rating: 4.8
+Teléfono: 9 8335 5938
+Horario: lunes: Cerrado | martes: 9:00–15:00 | miércoles: 9:00–15:00 | jueves: 9:00–15:00 | viernes: 9:00–15:00 | sábado: 9:00–15:00 | domingo: 9:00–15:00
+Web: https://codeff.cl/area-punta-curinanco/

@@ -1,0 +1,7 @@
+Nombre: AFP PlanVital
+Dirección: Vicente Pérez Rosales 721, 5110652 Valdivia, Los Ríos, Chile
+Tipo: establishment, finance, point_of_interest
+Rating: 3.3
+Teléfono: 800 072 072
+Horario: lunes: 8:45–14:00, 14:45–17:30 | martes: 8:45–14:00, 14:45–17:30 | miércoles: 8:45–14:00, 14:45–17:30 | jueves: 8:45–14:00, 14:45–17:30 | viernes: 8:45–12:45 | sábado: Cerrado | domingo: Cerrado
+Web: https://www.planvital.cl/afiliado/inicio

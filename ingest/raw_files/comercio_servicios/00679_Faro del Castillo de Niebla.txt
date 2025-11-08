@@ -1,0 +1,7 @@
+Nombre: Faro del Castillo de Niebla
+Dirección: Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, tourist_attraction
+Rating: 4.8
+Teléfono: 
+Horario: lunes: Cerrado | martes: 10:00–17:00 | miércoles: 10:00–17:00 | jueves: 10:00–17:00 | viernes: 10:00–17:00 | sábado: 10:00–17:00 | domingo: Cerrado
+Web: 

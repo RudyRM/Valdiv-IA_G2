@@ -1,0 +1,7 @@
+Nombre: Café Bar La Firma
+Dirección: Bernardo O'Higgins 422, 5090000 Valdivia, Los Ríos, Chile
+Tipo: bar, establishment, food, point_of_interest, restaurant
+Rating: 4.3
+Teléfono: (63) 229 9849
+Horario: lunes: 8:00–21:00 | martes: 8:00–21:00 | miércoles: 8:00–21:00 | jueves: 8:00–21:00 | viernes: 8:00–22:00 | sábado: 8:30–22:00 | domingo: 10:30–18:00
+Web: https://www.facebook.com/cafelafirma

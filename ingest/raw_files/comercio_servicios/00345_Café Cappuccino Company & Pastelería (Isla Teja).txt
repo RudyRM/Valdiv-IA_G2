@@ -1,0 +1,7 @@
+Nombre: Café Cappuccino Company & Pastelería (Isla Teja)
+Dirección: Saelzer 20, 5090000 Valdivia, Los Ríos, Chile
+Tipo: bakery, establishment, food, point_of_interest, store
+Rating: 4.2
+Teléfono: (63) 222 9848
+Horario: lunes: 8:30–22:00 | martes: 8:30–22:00 | miércoles: 8:30–22:00 | jueves: 8:30–22:00 | viernes: 8:30–23:00 | sábado: 10:00–23:00 | domingo: 13:00–20:00
+Web: https://www.facebook.com/www.cappuccinovaldivia.cl

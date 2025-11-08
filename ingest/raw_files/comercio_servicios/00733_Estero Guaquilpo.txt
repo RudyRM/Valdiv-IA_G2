@@ -1,0 +1,7 @@
+Nombre: Estero Guaquilpo
+Dirección: T-509, Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, tourist_attraction
+Rating: 5
+Teléfono: 
+Horario: 
+Web: 

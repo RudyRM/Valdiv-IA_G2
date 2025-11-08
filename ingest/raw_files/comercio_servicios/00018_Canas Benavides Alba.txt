@@ -1,0 +1,7 @@
+Nombre: Canas Benavides Alba
+Dirección: Av. Ramón Picarte 1890, 5100247 Valdivia, Los Ríos, Chile
+Tipo: establishment, health, pharmacy, point_of_interest, store
+Rating: 1
+Teléfono: 
+Horario: 
+Web: 

@@ -1,0 +1,7 @@
+Nombre: Primero Mall Chino
+Dirección: Independencia 528, 5110483 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, shopping_mall
+Rating: 4
+Teléfono: 
+Horario: lunes: 10:00–19:00 | martes: 10:00–19:00 | miércoles: 10:00–19:00 | jueves: 10:00–19:00 | viernes: 10:00–19:00 | sábado: Cerrado | domingo: Cerrado
+Web: 

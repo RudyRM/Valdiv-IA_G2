@@ -1,0 +1,7 @@
+Nombre: Clover Irish Pub
+Dirección: Esmeralda 691, 5090000 Valdivia, Los Ríos, Chile
+Tipo: bar, establishment, point_of_interest
+Rating: 4.4
+Teléfono: (63) 224 5353
+Horario: lunes: 13:00–3:00 | martes: 13:00–3:00 | miércoles: 13:00–3:00 | jueves: 13:00–3:00 | viernes: 13:00–3:00 | sábado: 13:00–3:00 | domingo: Cerrado
+Web: 

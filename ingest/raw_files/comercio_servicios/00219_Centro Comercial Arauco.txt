@@ -1,0 +1,7 @@
+Nombre: Centro Comercial Arauco
+Dirección: Arauco 331, 5110604 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, shopping_mall
+Rating: 4
+Teléfono: 
+Horario: lunes: 8:00–20:00 | martes: 8:00–20:00 | miércoles: 8:00–20:00 | jueves: 8:00–20:00 | viernes: 8:00–20:00 | sábado: 10:00–20:30 | domingo: Cerrado
+Web: 

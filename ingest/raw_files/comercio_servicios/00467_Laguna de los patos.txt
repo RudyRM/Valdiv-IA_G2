@@ -1,0 +1,7 @@
+Nombre: Laguna de los patos
+Dirección: Isla Teja, 5110179 Valdivia, Los Ríos, Chile
+Tipo: establishment, park, point_of_interest
+Rating: 4.8
+Teléfono: 
+Horario: 
+Web: 

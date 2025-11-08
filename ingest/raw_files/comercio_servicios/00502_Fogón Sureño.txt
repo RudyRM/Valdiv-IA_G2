@@ -1,0 +1,7 @@
+Nombre: Fogón Sureño
+Dirección: Janequeo 382, 5110230 Valdivia, Los Ríos, Chile
+Tipo: establishment, food, point_of_interest, restaurant
+Rating: 4.4
+Teléfono: (63) 222 9222
+Horario: lunes: 12:00–22:30 | martes: 12:00–22:30 | miércoles: 12:00–22:30 | jueves: 12:00–22:30 | viernes: 12:00–23:00 | sábado: 12:00–23:00 | domingo: 12:00–17:00
+Web: https://www.facebook.com/fogonsureno/

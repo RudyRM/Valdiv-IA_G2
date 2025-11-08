@@ -1,0 +1,7 @@
+Nombre: Reserva Costera Valdiviana
+Dirección: Valdivia, Los Ríos, Chile
+Tipo: establishment, park, point_of_interest, tourist_attraction
+Rating: 4.6
+Teléfono: (63) 234 4564
+Horario: 
+Web: 

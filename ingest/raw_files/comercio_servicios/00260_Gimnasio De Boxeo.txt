@@ -1,0 +1,7 @@
+Nombre: Gimnasio De Boxeo
+Dirección: Andres Bello, 5100850 Valdivia, Los Ríos, Chile
+Tipo: establishment, gym, health, point_of_interest
+Rating: 4.9
+Teléfono: (63) 000 0000
+Horario: lunes: 19:00–21:00 | martes: 19:00–21:00 | miércoles: 19:00–21:00 | jueves: 19:00–21:00 | viernes: 19:00–21:00 | sábado: Cerrado | domingo: Cerrado
+Web: 

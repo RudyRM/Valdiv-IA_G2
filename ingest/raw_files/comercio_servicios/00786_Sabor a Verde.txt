@@ -1,0 +1,7 @@
+Nombre: Sabor a Verde
+Dirección: Camilo Henríquez 822, 5110698 Valdivia, Los Ríos, Chile
+Tipo: bakery, cafe, establishment, food, health, point_of_interest, restaurant, store
+Rating: 5
+Teléfono: 9 5233 5148
+Horario: lunes: 10:00–20:00 | martes: 10:00–20:00 | miércoles: 10:00–20:00 | jueves: 10:00–20:00 | viernes: 10:00–20:00 | sábado: 0:00–16:00 | domingo: Cerrado
+Web: http://www.saboraverde.com/

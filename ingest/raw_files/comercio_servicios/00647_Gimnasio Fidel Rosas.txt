@@ -1,0 +1,7 @@
+Nombre: Gimnasio Fidel Rosas
+Dirección: Unnamed Road, 5110603 Valdivia, Los Ríos, Chile
+Tipo: establishment, gym, health, point_of_interest
+Rating: 4.5
+Teléfono: 9 8949 0591
+Horario: lunes: 8:00–22:00 | martes: 8:00–22:00 | miércoles: 8:00–22:00 | jueves: 8:00–22:00 | viernes: 8:00–22:00 | sábado: 11:00–16:00 | domingo: Cerrado
+Web: https://www.google.com/url?sa=t&source=web&rct=j&url=https://m.facebook.com/pages/category/Stadium--Arena---Sports-Venue/Gimnasio-Fidel-Rosas-406537229395182/&ved=2ahUKEwj_3urK08vjAhVeGbkGHYjSAm4QjjgwCnoECAIQAQ&usg=AOvVaw30IulK7Iwvi1Fh0zFFspjX

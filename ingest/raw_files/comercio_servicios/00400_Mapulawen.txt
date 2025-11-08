@@ -1,0 +1,7 @@
+Nombre: Mapulawen
+Dirección: Arauco 384, Valdivia, Los Ríos, Chile
+Tipo: establishment, health, pharmacy, point_of_interest, store
+Rating: 3
+Teléfono: 9 7572 9609
+Horario: 
+Web: 

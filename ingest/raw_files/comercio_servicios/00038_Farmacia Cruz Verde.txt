@@ -1,0 +1,7 @@
+Nombre: Farmacia Cruz Verde
+Dirección: Av. Francia, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, health, pharmacy, point_of_interest, store
+Rating: 4.1
+Teléfono: 9 8483 0035
+Horario: lunes: 9:00–21:00 | martes: 9:00–21:00 | miércoles: 9:00–21:00 | jueves: 9:00–21:00 | viernes: 9:00–21:00 | sábado: 9:00–21:00 | domingo: 10:00–20:00
+Web: https://www.cruzverde.cl/

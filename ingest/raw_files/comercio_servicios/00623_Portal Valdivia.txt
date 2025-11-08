@@ -1,0 +1,7 @@
+Nombre: Portal Valdivia
+Dirección: Errázuriz 1102-1298, Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, shopping_mall
+Rating: 4.4
+Teléfono: 
+Horario: lunes: 10:30–21:00 | martes: 10:30–21:00 | miércoles: 10:30–21:00 | jueves: 10:30–21:00 | viernes: 10:30–21:00 | sábado: 10:30–21:00 | domingo: 10:30–20:30
+Web: 

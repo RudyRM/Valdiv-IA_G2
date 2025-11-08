@@ -1,0 +1,7 @@
+Nombre: Rent a Car Pradines Valdivia
+Dirección: Anfión Muñoz 360, 5110509 Valdivia, Los Ríos, Chile
+Tipo: car_rental, establishment, point_of_interest
+Rating: 5
+Teléfono: 9 9225 7027
+Horario: lunes: 9:00–19:00 | martes: 9:00–19:00 | miércoles: 9:00–19:00 | jueves: 9:00–19:00 | viernes: 9:00–19:00 | sábado: 9:00–19:00 | domingo: 9:00–18:00
+Web: http://www.rentacarpradines.cl/

@@ -1,0 +1,7 @@
+Nombre: Cassis Valdivia
+Dirección: Caupolicán 465, local 232, 5110437 Valdivia, Los Ríos, Chile
+Tipo: cafe, establishment, food, point_of_interest, restaurant, store
+Rating: 4.4
+Teléfono: (63) 257 6256
+Horario: lunes: 10:00–20:00 | martes: 10:00–20:00 | miércoles: 10:00–20:00 | jueves: 10:00–20:00 | viernes: 10:00–20:00 | sábado: 10:00–20:00 | domingo: 10:00–20:00
+Web: https://cassiscafe.com/

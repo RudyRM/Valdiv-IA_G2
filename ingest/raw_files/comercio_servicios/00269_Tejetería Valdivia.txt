@@ -1,0 +1,7 @@
+Nombre: Tejetería Valdivia
+Dirección: Beauchef 742, 5110660 Valdivia, Los Ríos, Chile
+Tipo: cafe, establishment, food, point_of_interest, store
+Rating: 4.9
+Teléfono: 
+Horario: lunes: 8:30–20:00 | martes: 8:30–20:00 | miércoles: 8:30–20:00 | jueves: 8:30–20:00 | viernes: 8:30–20:00 | sábado: Cerrado | domingo: Cerrado
+Web: https://www.instagram.com/tejeteriavaldivia/

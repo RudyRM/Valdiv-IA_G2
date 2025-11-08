@@ -1,0 +1,7 @@
+Nombre: CECOSF Mulato
+Dirección: Pje. Dieciséis 701, 5100533 Valdivia, Los Ríos, Chile
+Tipo: establishment, health, hospital, point_of_interest
+Rating: 
+Teléfono: 
+Horario: lunes: 8:00–20:00 | martes: 8:00–17:00 | miércoles: 8:00–20:00 | jueves: 8:00–17:00 | viernes: 8:00–19:00 | sábado: Cerrado | domingo: Cerrado
+Web: 

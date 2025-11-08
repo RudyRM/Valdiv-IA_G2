@@ -1,0 +1,7 @@
+Nombre: Canopy Selva Valdiviana
+Dirección: Camino cerro Oncol km 29, Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest
+Rating: 4.9
+Teléfono: 
+Horario: lunes: 12:00–18:00 | martes: 12:30–18:00 | miércoles: 12:00–18:00 | jueves: 12:00–18:00 | viernes: 12:00–18:00 | sábado: 12:00–18:00 | domingo: 12:00–18:00
+Web: 

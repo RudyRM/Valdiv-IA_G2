@@ -1,0 +1,7 @@
+Nombre: Café el Escritorio
+Dirección: Jardín botánico UACh - Camilo Henríquez, 5090000 Valdivia, Los Ríos, Chile
+Tipo: cafe, establishment, food, library, point_of_interest, store
+Rating: 4.7
+Teléfono: 
+Horario: lunes: 8:10–19:00 | martes: 8:10–19:00 | miércoles: 8:10–19:00 | jueves: 8:10–19:00 | viernes: 8:10–19:00 | sábado: 10:30–18:30 | domingo: 10:30–18:30
+Web: https://www.instagram.com/cafeelescritorio/

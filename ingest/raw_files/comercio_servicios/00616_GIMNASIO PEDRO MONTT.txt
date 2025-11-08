@@ -1,0 +1,7 @@
+Nombre: GIMNASIO PEDRO MONTT
+Dirección: Valdivia, Los Ríos, Chile
+Tipo: establishment, gym, health, point_of_interest
+Rating: 3.7
+Teléfono: 
+Horario: 
+Web: 

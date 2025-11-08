@@ -1,0 +1,7 @@
+Nombre: Farmacia Niebla
+Dirección: Del Castillo 1094, Valdivia, Los Ríos, Chile
+Tipo: establishment, health, pharmacy, point_of_interest, store
+Rating: 4.4
+Teléfono: 9 8359 6651
+Horario: lunes: 10:00–20:30 | martes: 10:00–20:30 | miércoles: 10:00–20:30 | jueves: 10:00–20:30 | viernes: 10:00–20:30 | sábado: 10:00–20:30 | domingo: 11:00–20:00
+Web: 

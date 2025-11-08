@@ -1,0 +1,7 @@
+Nombre: Valky Rent
+Dirección: Suecia 222, 5090483 Valdivia, Los Ríos, Chile
+Tipo: car_rental, establishment, point_of_interest
+Rating: 4.8
+Teléfono: 9 8882 3894
+Horario: lunes: 9:00–23:00 | martes: 9:00–23:00 | miércoles: 9:00–23:00 | jueves: 9:00–23:00 | viernes: 9:00–23:00 | sábado: 9:00–23:00 | domingo: 10:00–23:00
+Web: http://instagram.com/valky_rent

@@ -1,0 +1,7 @@
+Nombre: La Bäckerei Isla Teja
+Dirección: Los Avellanos 288, 5110490 Valdivia, Los Ríos, Chile
+Tipo: bakery, establishment, food, point_of_interest, store
+Rating: 4.9
+Teléfono: 9 6605 5286
+Horario: lunes: 10:00–14:30, 15:00–20:00 | martes: 10:00–14:30, 15:00–20:00 | miércoles: 10:00–14:30, 15:00–20:00 | jueves: 10:00–14:30, 15:00–20:00 | viernes: 10:00–14:30, 15:00–20:00 | sábado: 10:00–14:00 | domingo: Cerrado
+Web: 

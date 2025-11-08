@@ -1,0 +1,7 @@
+Nombre: Gohan Sushi & Shrimps
+Dirección: Carampangue 190, Valdivia, Los Ríos, Chile
+Tipo: establishment, food, point_of_interest, restaurant
+Rating: 4.5
+Teléfono: (63) 220 1110
+Horario: lunes: 13:00–22:30 | martes: 13:00–22:30 | miércoles: 13:00–22:30 | jueves: 13:00–22:30 | viernes: 13:00–23:00 | sábado: 13:00–23:00 | domingo: Cerrado
+Web: 

@@ -1,0 +1,7 @@
+Nombre: Mall Chino Collico
+Dirección: Av. Balmaceda 6121, 5102044 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, shopping_mall
+Rating: 5
+Teléfono: 
+Horario: lunes: 9:30–21:00 | martes: 9:30–21:00 | miércoles: 9:30–21:00 | jueves: 9:30–21:00 | viernes: 9:30–21:00 | sábado: 9:30–21:00 | domingo: 10:00–21:00
+Web: 

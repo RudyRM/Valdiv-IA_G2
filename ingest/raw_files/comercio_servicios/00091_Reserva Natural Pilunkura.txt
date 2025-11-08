@@ -1,0 +1,7 @@
+Nombre: Reserva Natural Pilunkura
+Dirección: Camino a Pilolcura km 6.5, Valdivia, Los Ríos, Chile
+Tipo: establishment, park, point_of_interest
+Rating: 5
+Teléfono: 9 5300 7562
+Horario: 
+Web: 

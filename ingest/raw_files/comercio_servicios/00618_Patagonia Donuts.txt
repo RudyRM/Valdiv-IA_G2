@@ -1,0 +1,7 @@
+Nombre: Patagonia Donuts
+Dirección: Av. Alemania 901-1099, 5110507 Valdivia, Los Ríos, Chile
+Tipo: cafe, establishment, food, point_of_interest
+Rating: 4.3
+Teléfono: 
+Horario: lunes: 7:00–12:00, 14:30–21:30 | martes: 7:00–12:00, 14:30–21:30 | miércoles: 7:00–12:00, 14:30–21:30 | jueves: 7:00–12:00, 14:30–21:30 | viernes: 7:00–12:00, 14:30–21:30 | sábado: 7:00–12:00, 14:30–21:30 | domingo: 7:00–12:00, 14:30–21:30
+Web: http://www.patagoniadonuts.cl/

@@ -1,0 +1,7 @@
+Nombre: Ferretería Arique
+Dirección: 5XRP+G6, Valdivia, Los Ríos, Chile
+Tipo: establishment, hardware_store, point_of_interest, store
+Rating: 4.9
+Teléfono: 9 7824 4022
+Horario: lunes: 9:00–20:00 | martes: 9:00–20:00 | miércoles: 9:00–20:00 | jueves: 9:00–20:00 | viernes: 9:00–20:00 | sábado: 9:00–20:00 | domingo: 9:00–14:00
+Web: https://www.instagram.com/ferreteria_arique?igsh=amQ5b3NkNTU1YnZr

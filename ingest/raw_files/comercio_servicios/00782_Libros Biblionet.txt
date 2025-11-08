@@ -1,0 +1,7 @@
+Nombre: Libros Biblionet
+Dirección: Caupolicán 360, Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest, shopping_mall
+Rating: 4.3
+Teléfono: (63) 221 4583
+Horario: 
+Web: 

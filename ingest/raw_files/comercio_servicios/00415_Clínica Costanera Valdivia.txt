@@ -1,0 +1,7 @@
+Nombre: Clínica Costanera Valdivia
+Dirección: Av. Arturo Prat 799, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, health, point_of_interest
+Rating: 3.5
+Teléfono: 600 401 0009
+Horario: lunes: 7:30–20:00 | martes: 7:30–20:00 | miércoles: 7:30–20:00 | jueves: 7:30–20:00 | viernes: 7:30–20:00 | sábado: 7:30–14:00 | domingo: Cerrado
+Web: https://ccostanera.cl/

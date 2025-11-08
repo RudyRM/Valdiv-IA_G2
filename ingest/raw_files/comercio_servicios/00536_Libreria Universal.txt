@@ -1,0 +1,7 @@
+Nombre: Libreria Universal
+Dirección: Av. Ramón Picarte 461, 5090000 Valdivia, Los Ríos, Chile
+Tipo: book_store, establishment, point_of_interest, store
+Rating: 4.6
+Teléfono: (63) 221 2945
+Horario: lunes: 10:00–20:00 | martes: 10:00–20:00 | miércoles: 10:00–20:00 | jueves: 10:00–20:00 | viernes: 10:00–20:00 | sábado: Cerrado | domingo: Cerrado
+Web: 

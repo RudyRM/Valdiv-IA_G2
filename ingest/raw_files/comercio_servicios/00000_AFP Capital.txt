@@ -1,0 +1,7 @@
+Nombre: AFP Capital
+Dirección: Lautaro 185, 5110654 Valdivia, Los Ríos, Chile
+Tipo: establishment, finance, point_of_interest
+Rating: 2.4
+Teléfono: 600 660 0900
+Horario: lunes: 8:00–15:30 | martes: 8:00–15:30 | miércoles: 8:00–15:30 | jueves: 8:00–15:30 | viernes: 8:00–14:30 | sábado: Cerrado | domingo: Cerrado
+Web: http://www.afpcapital.cl/

@@ -1,0 +1,7 @@
+Nombre: aCuenta Banco Estado
+Dirección: Av. Pedro Montt 4300, 5091249 Valdivia, Los Ríos, Chile
+Tipo: atm, establishment, finance, point_of_interest
+Rating: 3.5
+Teléfono: 
+Horario: lunes: 9:00–21:30 | martes: 9:00–21:30 | miércoles: 9:00–21:30 | jueves: 9:00–21:30 | viernes: 9:00–21:30 | sábado: 9:00–21:30 | domingo: 9:00–21:30
+Web: 

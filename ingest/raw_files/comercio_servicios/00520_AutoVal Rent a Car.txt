@@ -1,0 +1,7 @@
+Nombre: AutoVal Rent a Car
+Dirección: Vicente Pérez Rosales 660, 5110615 Valdivia, Los Ríos, Chile
+Tipo: car_dealer, car_rental, establishment, point_of_interest, real_estate_agency, store, travel_agency
+Rating: 3.4
+Teléfono: (63) 221 2786
+Horario: lunes: 9:15–13:30, 15:00–19:30 | martes: 9:15–13:30, 15:00–19:30 | miércoles: 9:15–13:30, 15:00–19:30 | jueves: 9:15–13:30, 15:00–19:30 | viernes: 9:15–13:30, 15:00–19:30 | sábado: 9:15–13:30 | domingo: Cerrado
+Web: http://www.autovalrentacar.cl/

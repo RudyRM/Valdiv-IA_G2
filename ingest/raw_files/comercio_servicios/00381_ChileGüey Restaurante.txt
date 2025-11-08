@@ -1,0 +1,7 @@
+Nombre: ChileGüey Restaurante
+Dirección: Carlos Anwandter 288b, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, food, point_of_interest, restaurant
+Rating: 4.7
+Teléfono: 9 3084 6111
+Horario: lunes: Cerrado | martes: 19:00–23:00 | miércoles: 19:00–23:00 | jueves: 19:00–23:00 | viernes: 19:00–23:00 | sábado: 19:00–23:00 | domingo: Cerrado
+Web: http://www.chileguey.cl/

@@ -1,0 +1,7 @@
+Nombre: Restaurant La Bahía
+Dirección: T-352 3650, Valdivia, Los Ríos, Chile
+Tipo: establishment, food, point_of_interest, restaurant
+Rating: 4
+Teléfono: (63) 228 2067
+Horario: lunes: 12:00–18:00 | martes: 12:00–20:30 | miércoles: 12:00–20:30 | jueves: 12:00–20:30 | viernes: 12:00–20:30 | sábado: 12:00–20:30 | domingo: 12:00–18:00
+Web: 

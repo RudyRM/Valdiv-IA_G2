@@ -1,0 +1,7 @@
+Nombre: Otto Sandwich Valdivia
+Dirección: Los Laureles 75, local 16, 5090000 Valdivia, Los Ríos, Chile
+Tipo: establishment, food, point_of_interest, restaurant
+Rating: 4.5
+Teléfono: (63) 220 0008
+Horario: lunes: 12:30–21:30 | martes: 12:30–21:30 | miércoles: 12:30–21:30 | jueves: 12:30–21:30 | viernes: 12:30–21:30 | sábado: 12:30–21:30 | domingo: Cerrado
+Web: http://www.ottovaldivia.cl/

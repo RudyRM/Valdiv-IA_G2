@@ -1,0 +1,7 @@
+Nombre: Gym FBX Isla Teja
+Dirección: Los Coigües 635, 5110126 Valdivia, Los Ríos, Chile
+Tipo: establishment, gym, health, point_of_interest
+Rating: 5
+Teléfono: 
+Horario: lunes: 6:00–22:30 | martes: 6:00–22:30 | miércoles: 6:00–22:30 | jueves: 6:00–22:30 | viernes: 6:00–22:30 | sábado: 21:00–24:00 | domingo: 0:00–16:30
+Web: 

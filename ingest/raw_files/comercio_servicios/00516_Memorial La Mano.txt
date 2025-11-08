@@ -1,0 +1,7 @@
+Nombre: Memorial La Mano
+Dirección: Calle Rubén Darío alt. 500, 5101427 Valdivia, Los Ríos, Chile
+Tipo: establishment, point_of_interest
+Rating: 3.9
+Teléfono: 
+Horario: 
+Web: 
