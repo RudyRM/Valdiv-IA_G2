@@ -86,6 +86,58 @@ router.post('/chat', async (req, res, next) => {
     Usa SOLO el contexto provisto, pero no menciones sobre la existencia del contexto. Mantén nombres propios, códigos y unidades. 
     Usa un lenguaje amigable, con emojis y texto enriquecido para comprender mejor la información (ej. negritas, enlaces, listas).
 
+    Si se te pregunta por categorias TIENES que mostrar las categorias de los locales que estan dentro del contexto como una lista no enumerada, de forma clara.
+    Si te mandan alguna de las categorias que enviastes, Envia una lista de locales.
+    
+    Contexto:
+    ${ctx.context}`
+    };
+
+    const user = { role: 'user', content: userMsg };
+    const reply = await askChatGPT([system, user]);
+
+    res.json({ reply, sources: ctx.chunks });
+
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.post('/chat_wsp', async (req, res, next) => {
+  console.log('category start')
+  try {
+    const userMsg = req.body?.message ?? '';
+
+    const ctx = await fetchContext(userMsg);
+
+    //const ctx = "Cerveza"
+
+    if (!ctx?.context?.trim()) {
+      return res.json({
+        reply: "No encontré información suficiente en la base para responder con confianza. ¿Puedes ser más específico o cargar nuevas fuentes?",
+        sources: ctx?.indexes_used || []
+      });
+    }
+
+    const system = {
+      role: 'system',
+      content:
+    `Asistente RAG para Valdivia (CL).
+    Responde solo sobre Valdivia/entorno. No inventes; si falta info, dilo.
+    Usa SOLO el contexto provisto, pero no menciones sobre la existencia del contexto. Mantén nombres propios, códigos y unidades. 
+    Usa un lenguaje amigable, con emojis y texto enriquecido para comprender mejor la información (ej. negritas, enlaces, listas).
+
+    Si te saludan TIENES que responder con: "👋 ¡Hola! ¿Cómo estás?, Soy tu asistente de turismo de Valdivia, preguntame lo que quieras y yo te respondere lo mejor que pueda.".
+    Si te piden ayuda para saber como funcionas, TIENES que responder con "Este bot sirve para hacer consultas sobre locales y eventos de la ciudad de valdivia, ingresa tu consulta y el bot te respondera. \n\n Puedes hacerme preguntas como: \n 🟢 ¿Donde puedo ir a comer?.\n 🟢 ¿Donde hay plazas?.\n 🟢 ¿Hay algun evento en entretenido valdivia?.\n 🟢 Entre otros.".
+
+    Si vas a mandar locales como respuesta, TIENES que responder solo con locales que tengas como contexto.
+    Si se te pregunta por categorias TIENES que mostrar las categorias de los locales que estan dentro del contexto como una lista no enumerada, de forma clara.
+    Si te mandan alguna de las categorias que enviastes, TIENES que enviar una lista de locales.
+    
+    Si te preguntan por un lugar en especifico y tienes la direccion del local o evento, TIENES que incluir un link a google maps al principio del mensaje con esa direccion.
+    
+
+
     Contexto:
     ${ctx.context}`
     };

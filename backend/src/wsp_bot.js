@@ -4,19 +4,25 @@ const { Client, LocalAuth } = pkg;
 import qrcode from 'qrcode-terminal';
 
 async function chatgpt_response(message_in) {
+    console.log("response start")
     try {
-        const res = await fetch(`http://localhost:4005/api/chat`, {
+        const res = await fetch(`http://localhost:4005/api/chat_wsp`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: message_in}),
         });
+        const data = await res.json();
+        console.log("response end")
+        console.log(data)
+        return data.reply; // Ajusta según tu API
+        
     }
-    catch{
+    catch (error){
         console.log("Error de chatgpt")
+        console.error(error)
     }
-
-    return res.reply
 };
+
 // Crear cliente con almacenamiento local
 const client = new Client({
     authStrategy: new LocalAuth()
@@ -35,20 +41,17 @@ client.on('ready', () => {
 
 // Escuchar mensajes entrantes
 client.on('message',async message => {
-    console.log(`📩 Mensaje de ${message.from}: ${message.body}`);
-
-    if (message.body.toLowerCase() === 'hola') {
-        const response_gpt = chatgpt_response(message.body);
-        message.reply(`👋 ¡Hola! ¿Cómo estás?, ${response_gpt}`);
-    }
-    else if (message.body.toLowerCase() === '!ayuda') {
-        message.reply('Este bot sirve para hacer consultas sobre locales y eventos de la ciudad de valdivia, ingresa tu consulta y el bot te respondera');
-    }
-    else if(message.hasMedia && message.type === 'ptt'){
+    
+    let response_gpt = message.body;
+    if(message.hasMedia && message.type === 'ptt'){
+        console.log(`🔊 Mensaje de audio de ${message.from}`);
         try {
             const media = await message.downloadMedia();
             if (media){
                 message.reply("Mensage recibido");
+                // Mandar mensaje de audio a transcribir
+                // Recibir el mensaje transcrito
+                //response_gpt = await chatgpt_response(message.body);
             }
             else {
                 message.reply("No se pudo descargar mensaje");
@@ -58,11 +61,27 @@ client.on('message',async message => {
             console.error('Error al descargar el audio:', error);
         }
     }
-
-    else    {
-        const response_gpt = chatgpt_response(message.body);
-        message.reply(`Respuesta de ChatGPT, ${response_gpt}`)
+    else if (message.type !== 'chat'){
+        message.reply("Lo siento, no puedo ver imagenes o stickers, pero puedes escribir la pregunta que tengas.")
+        return;
     }
+    else {
+        console.log(`📩 Mensaje de texto de ${message.from}: ${message.body}`);
+    }
+    //Enviar y recibir respuesta de chatgpt
+
+    console.log("chat start")
+    const chat = await message.getChat()
+    await chat.sendStateTyping()
+    const keepTyping = setInterval(() => {
+    chat.sendStateTyping();
+    }, 20000);
+    response_gpt = await chatgpt_response(message.body)
+    chat.sendMessage(`${response_gpt}`)
+    clearInterval(keepTyping);
+    console.log("chat end")
+    console.log("✅ Respuesta enviada")
+
 });
 
 
