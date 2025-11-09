@@ -106,7 +106,6 @@ router.post('/chat', async (req, res, next) => {
 });
 
 router.post('/chat_wsp', async (req, res, next) => {
-  console.log('category start')
   try {
     const userMsg = req.body?.message ?? '';
 

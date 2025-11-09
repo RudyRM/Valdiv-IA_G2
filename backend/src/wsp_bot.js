@@ -68,9 +68,8 @@ client.on('message',async message => {
     else {
         console.log(`📩 Mensaje de texto de ${message.from}: ${message.body}`);
     }
-    //Enviar y recibir respuesta de chatgpt
 
-    console.log("chat start")
+    //Enviar y recibir respuesta de chatgpt
     const chat = await message.getChat()
     await chat.sendStateTyping()
     const keepTyping = setInterval(() => {
@@ -79,7 +78,7 @@ client.on('message',async message => {
     response_gpt = await chatgpt_response(message.body)
     chat.sendMessage(`${response_gpt}`)
     clearInterval(keepTyping);
-    console.log("chat end")
+
     console.log("✅ Respuesta enviada")
 
 });
