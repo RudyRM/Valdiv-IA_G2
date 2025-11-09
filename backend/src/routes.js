@@ -63,8 +63,6 @@ router.post('/login', async (req, res, next) => {
   }
 });
 
-
-
 router.post('/chat', async (req, res, next) => {
   try {
     const userMsg = req.body?.message ?? '';

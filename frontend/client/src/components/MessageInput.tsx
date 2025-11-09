@@ -110,7 +110,7 @@ const MessageInput: React.FC<MessageInputProps> = ({
                   onVoiceResult(r);
                 } else {
                   setInput(r.text);
-                  //handleSend(r.text);
+                  handleSend(r.text);
                 }
               }}
             />
