@@ -17,6 +17,7 @@ import {
   FiHash,
 } from "react-icons/fi";
 import { useState } from "react";
+import { CategorySelector } from "./CategorySelector";
 
 // Definimos los tipos de sesión aquí también para las props
 type ChatMsg = { role: "user" | "assistant"; content: string };
@@ -35,6 +36,10 @@ interface SidebarProps {
   onNewChat: () => void;
   onSelectSession: (sessionId: string) => void;
   isMobile?: boolean; // <-- Prop para detectar móvil
+
+  categories: string[];
+  selectedCategories: string[];
+  onChangeCategories: (values: string[]) => void;
 }
 
 const Sidebar: React.FC<SidebarProps> = ({
@@ -45,6 +50,9 @@ const Sidebar: React.FC<SidebarProps> = ({
   onNewChat,
   onSelectSession,
   isMobile, // <-- Recibimos la prop
+  categories,
+  selectedCategories,
+  onChangeCategories,
 }) => {
   const navigate = useNavigate();
   const [showUserMenu, setShowUserMenu] = useState(false);
@@ -160,6 +168,36 @@ const Sidebar: React.FC<SidebarProps> = ({
           <Box as={FiSearch} w={4} h={4} mr={isOpen ? 2 : 0} />
           {isOpen ? "Buscar conversación" : null}
         </Button>
+
+        {/* --- Filtros/Categorías --- */}
+        {isOpen ? (
+          <Box mt={3} mb={2} p={2} border="1px solid" borderColor={borderColor} borderRadius="md">
+            <HStack mb={2} color="gray.600">
+              <Box as={FiHash} />
+              <Text fontSize="sm" fontWeight="bold">Categorías</Text>
+            </HStack>
+
+            <CategorySelector
+              categories={categories}
+              selectedCategories={selectedCategories}
+              onChangeCategories={onChangeCategories}
+              isOpen={true}
+            />
+          </Box>
+        ) : (
+          <Button
+            size="sm"
+            variant="ghost"
+            _hover={{ bg: hoverBg }}
+            display="flex"
+            alignItems="center"
+            justifyContent="center"
+            onClick={toggleSidebar}  // abre el sidebar
+            mt={2}
+          >
+            <Box as={FiHash} w={4} h={4} />
+          </Button>
+        )}
 
         {/* --- Título de la Lista de Chats --- */}
         {isOpen && (

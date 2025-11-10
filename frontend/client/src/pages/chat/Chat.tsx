@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import {
   Flex,
   VStack,
@@ -12,8 +12,10 @@ import Header from "../../components/Header";
 import MessageList from "../../components/MessageList";
 import MessageInput from "../../components/MessageInput";
 import { FiMenu } from "react-icons/fi"; // Icono para el botón
+import { v4 as uuid } from "uuid";
 
 type ChatMsg = {
+  id?: string;  
   role: "user" | "assistant";
   content: string;
   audioUrl?: string;      
@@ -35,13 +37,15 @@ const WELCOME_MESSAGE: ChatMsg = {
 };
 
 const Chat: React.FC = () => {
+  const [selectedCategories, setSelectedCategories] = useState<string[]>(["Todo"]); const categories = ["Todo", "Movilidad", "Servicios Privados", "Salud", "Tramites", "Anuncios y Noticias", "Recreacion y Cultura", "Servicios Publicos", "Comercio"];
   // Estado de los mensajes de la sesión ACTIVA
   const [messages, setMessages] = useState<ChatMsg[]>([WELCOME_MESSAGE]);
   // Estado de TODAS las sesiones del usuario
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   // ID de la sesión activa. 'null' significa "Nuevo Chat"
   const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
-
+  const [isAudioProcessing, setIsAudioProcessing] = useState(false);
+  const tempMsgIdRef = useRef<string | null>(null);
   const [input, setInput] = useState("");
   const [isSending, setIsSending] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -64,6 +68,34 @@ const Chat: React.FC = () => {
 
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const token = localStorage.getItem("token");
+
+  const handleProcessingChange = useCallback((busy: boolean) => {
+  setIsAudioProcessing(busy);
+
+  if (busy) {
+    // añade bubble "cargando" si no existe
+    if (!tempMsgIdRef.current) {
+      const id = uuid();
+      tempMsgIdRef.current = id;
+      setMessages(prev => [
+        ...prev,
+        {
+          id,
+          role: "assistant",
+          content: "Transcribiendo audio…",
+          loading: true,          // 👈 tu UI puede usar esta flag para renderizar un spinner
+        } as ChatMsg
+      ]);
+    }
+  } else {
+    // quita el bubble temporal
+    if (tempMsgIdRef.current) {
+      const id = tempMsgIdRef.current;
+      tempMsgIdRef.current = null;
+      setMessages(prev => prev.filter(m => m.id !== id));
+    }
+  }
+}, [setMessages]);
 
   // --- 🔹 Obtener email del usuario
   useEffect(() => {
@@ -154,7 +186,10 @@ const Chat: React.FC = () => {
       const res = await fetch(`${API_URL}/api/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ message: text }),
+        body: JSON.stringify({
+          message: text,
+          categories: selectedCategories?.includes("Todo") ? [] : selectedCategories, // <- clave
+        }),
       });
 
       const payloadText = await res.text();
@@ -314,6 +349,9 @@ const Chat: React.FC = () => {
         onNewChat={handleNewChat}
         onSelectSession={handleSelectSession}
         isMobile={isMobile} // Pasamos la prop 'isMobile'
+        categories={categories} 
+        selectedCategories={selectedCategories} 
+        onChangeCategories={setSelectedCategories}
       />
 
       <Flex direction="column" flex="1" bg="white" w="100%" h="100%">
@@ -346,6 +384,8 @@ const Chat: React.FC = () => {
             isSending={isSending}
             maxChars={MAX_CHARS}
             onVoiceResult={handleVoiceResult}
+            isAudioProcessing={isAudioProcessing}   // 👈 para deshabilitar la caja de texto
+            onMicProcessingChange={handleProcessingChange} // 👈 forward para el recorder
           />
         </VStack>
       </Flex>

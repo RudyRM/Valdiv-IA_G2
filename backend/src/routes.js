@@ -67,7 +67,13 @@ router.post('/chat', async (req, res, next) => {
   try {
     const userMsg = req.body?.message ?? '';
 
-    const ctx = await fetchContext(userMsg);
+    const ctx = await fetchContext(userMsg, {
+      categories,          // <- nuevo
+      k_per_index: 5,
+      max_total: 10,
+      per_doc_limit: 1200,
+      max_chars: 6000,
+    });
 
     //const ctx = "Cerveza"
 

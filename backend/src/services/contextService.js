@@ -10,6 +10,7 @@ export async function fetchContext(query, opts = {}) {
     max_total: opts.max_total ?? 10,
     per_doc_limit: opts.per_doc_limit ?? 1200,
     max_chars: opts.max_chars ?? 6000,
+    categories: Array.isArray(opts.categories) ? opts.categories : [], // <- nuevo
   };
   const res = await axios.post(CONTEXT_URL, payload, { timeout: TIMEOUT_MS });
   return res.data; // { context, chunks, indexes_used, total_chars }
