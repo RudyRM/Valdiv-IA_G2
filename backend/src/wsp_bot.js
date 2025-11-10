@@ -2,9 +2,17 @@ import pkg from 'whatsapp-web.js';
 const { Client, LocalAuth } = pkg;
 
 import qrcode from 'qrcode-terminal';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+
+
+// Para obtener __dirname en ES modules
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 async function chatgpt_response(message_in) {
-    console.log("response start")
     try {
         const res = await fetch(`http://localhost:4005/api/chat_wsp`, {
         method: "POST",
@@ -12,7 +20,6 @@ async function chatgpt_response(message_in) {
         body: JSON.stringify({ message: message_in}),
         });
         const data = await res.json();
-        console.log("response end")
         console.log(data)
         return data.reply; // Ajusta según tu API
         
@@ -22,6 +29,43 @@ async function chatgpt_response(message_in) {
         console.error(error)
     }
 };
+
+
+async function transcribeAudio(media) {
+  try {
+    // 1) Limpiar base64 si viene con prefijo
+    const b64 = media.data.includes(',') ? media.data.split(',')[1] : media.data;
+    const buffer = Buffer.from(b64, 'base64');
+
+    // 2) Deducir extensión
+    let ext = '.ogg';
+    if (media.mimetype?.includes('mpeg')) ext = '.mp3';
+    else if (media.mimetype?.includes('mp4')) ext = '.m4a'; // mejor que .mp4 para audio/mp4
+    else if (media.mimetype?.includes('webm')) ext = '.webm';
+
+    // 3) FormData nativo (undici)
+    const form = new FormData();
+    const blob = new Blob([buffer], { type: media.mimetype || 'audio/ogg' });
+    form.append('audio', blob, 'audio_${Date.now()}${ext}');
+
+    // 4) NO pongas headers manualmente; undici los arma
+    const response = await fetch('http://localhost:4005/api/audio', {
+      method: 'POST',
+      body: form
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error('API ${response.status}: ${errorText}');
+    }
+
+    const result = await response.json();
+    return result.text || 'No se pudo transcribir el audio';
+  } catch (e) {
+    console.error('❌ Error transcribir:', e);
+    throw e;
+  }
+}
 
 // Crear cliente con almacenamiento local
 const client = new Client({
@@ -43,22 +87,22 @@ client.on('ready', () => {
 client.on('message',async message => {
     
     let response_gpt = message.body;
+    let send_msg = "";
     if(message.hasMedia && message.type === 'ptt'){
         console.log(`🔊 Mensaje de audio de ${message.from}`);
         try {
             const media = await message.downloadMedia();
             if (media){
-                message.reply("Mensage recibido");
-                // Mandar mensaje de audio a transcribir
-                // Recibir el mensaje transcrito
-                //response_gpt = await chatgpt_response(message.body);
+                const transcription = await transcribeAudio(media);
+                console.log(`📝 Transcripción: ${transcription}`);
+                send_msg = transcription;
             }
             else {
                 message.reply("No se pudo descargar mensaje");
             }
         }
-        catch{
-            console.error('Error al descargar el audio:', error);
+        catch(err){
+            console.error(err);
         }
     }
     else if (message.type !== 'chat'){
@@ -67,6 +111,7 @@ client.on('message',async message => {
     }
     else {
         console.log(`📩 Mensaje de texto de ${message.from}: ${message.body}`);
+        send_msg = message.body;
     }
 
     //Enviar y recibir respuesta de chatgpt
@@ -75,7 +120,7 @@ client.on('message',async message => {
     const keepTyping = setInterval(() => {
     chat.sendStateTyping();
     }, 20000);
-    response_gpt = await chatgpt_response(message.body)
+    response_gpt = await chatgpt_response(send_msg)
     chat.sendMessage(`${response_gpt}`)
     clearInterval(keepTyping);
 
