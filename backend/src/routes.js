@@ -63,60 +63,63 @@ router.post('/login', async (req, res, next) => {
   }
 });
 
-router.post('/chat', async (req, res, next) => {
+router.post('/chat', authenticateToken, async (req, res, next) => {
   try {
-    const userMsg = req.body?.message ?? '';
+    const userMsg = req.body?.message || '';
+    const contextMessages = req.body?.context || []; // Array de mensajes del frontend
+    const MAX_CONTEXT_MESSAGES = 10; // Límite de mensajes que enviaremos
 
-    const ctx = await fetchContext(userMsg);
+    // Tomamos solo los últimos N mensajes del contexto
+    const limitedContext = contextMessages.slice(-MAX_CONTEXT_MESSAGES);
 
-    //const ctx = "Cerveza"
-
-    if (!ctx?.context?.trim()) {
+    if (!limitedContext.length) {
       return res.json({
         reply: "No encontré información suficiente en la base para responder con confianza. ¿Puedes ser más específico o cargar nuevas fuentes?",
-        sources: ctx?.indexes_used || []
+        sources: []
       });
     }
 
+    // Construimos el mensaje del sistema con todo el contexto
     const system = {
       role: 'system',
-      content:
-    `Asistente RAG para Valdivia (CL).
-    Responde solo sobre Valdivia/entorno. No inventes; si falta info, dilo.
-    Usa SOLO el contexto provisto, pero no menciones sobre la existencia del contexto. Mantén nombres propios, códigos y unidades. 
-    Usa un lenguaje amigable, con emojis y texto enriquecido para comprender mejor la información (ej. negritas, enlaces, listas).
+      content: `
+      Asistente RAG para Valdivia (CL).
+      Responde solo sobre Valdivia/entorno. No inventes; si falta info, dilo.
+      Usa SOLO el contexto provisto. Mantén nombres propios, códigos y unidades.
 
-    Si se te pregunta por categorias TIENES que mostrar las categorias de los locales que estan dentro del contexto como una lista no enumerada, de forma clara.
-    Si te mandan alguna de las categorias que enviastes, Envia una lista de locales.
-    
-    Contexto:
-    ${ctx.context}`
+      Contexto:
+      ${limitedContext.map(msg => `[${msg.role}]: ${msg.content}`).join('\n')}
+      `.trim()
     };
 
     const user = { role: 'user', content: userMsg };
+
+    // Llamada al modelo con contexto
     const reply = await askChatGPT([system, user]);
 
-    res.json({ reply, sources: ctx.chunks });
-
+    res.json({ reply, sources: [] }); // Ajusta sources si quieres
   } catch (err) {
     next(err);
   }
 });
 
+
 router.post('/chat_wsp', async (req, res, next) => {
   try {
-    const userMsg = req.body?.message ?? '';
+    const userMsg = req.body?.message || '';
+    const contextMessages = req.body?.context || []; // Array de mensajes del frontend
+    const MAX_CONTEXT_MESSAGES = 10; // Límite de mensajes que enviaremos
 
-    const ctx = await fetchContext(userMsg);
+    // Tomamos solo los últimos N mensajes del contexto
+    const limitedContext = contextMessages.slice(-MAX_CONTEXT_MESSAGES);
 
-    //const ctx = "Cerveza"
-
-    if (!ctx?.context?.trim()) {
+    if (!limitedContext.length) {
       return res.json({
         reply: "No encontré información suficiente en la base para responder con confianza. ¿Puedes ser más específico o cargar nuevas fuentes?",
-        sources: ctx?.indexes_used || []
+        sources: []
       });
     }
+
 
     const system = {
       role: 'system',
@@ -138,7 +141,8 @@ router.post('/chat_wsp', async (req, res, next) => {
 
 
     Contexto:
-    ${ctx.context}`
+      ${limitedContext.map(msg => `[${msg.role}]: ${msg.content}`).join('\n')}
+      `.trim()
     };
 
     const user = { role: 'user', content: userMsg };
