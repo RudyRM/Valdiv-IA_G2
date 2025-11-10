@@ -113,8 +113,8 @@ client.on('message',async message => {
         console.log(`📩 Mensaje de texto de ${message.from}: ${message.body}`);
         send_msg = message.body;
     }
-    //Enviar y recibir respuesta de chatgpt
 
+    //Enviar y recibir respuesta de chatgpt
     const chat = await message.getChat()
     await chat.sendStateTyping()
     const keepTyping = setInterval(() => {
@@ -123,6 +123,7 @@ client.on('message',async message => {
     response_gpt = await chatgpt_response(send_msg)
     chat.sendMessage(`${response_gpt}`)
     clearInterval(keepTyping);
+
     console.log("✅ Respuesta enviada")
 
 });

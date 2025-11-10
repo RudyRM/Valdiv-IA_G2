@@ -217,8 +217,7 @@ const Chat: React.FC = () => {
       durationSec: r.durationSec,
     };
     setMessages((prev) => [...prev, userMsg]);
-    /*
-    // 2️⃣ Guardarlo en backend (si tu /api/chats lo acepta)
+    // 2️⃣ Guardarlo en backend
     try {
       await fetch(`${API_URL}/api/chats`, {
         method: "POST",
@@ -237,7 +236,6 @@ const Chat: React.FC = () => {
 
     // 3️⃣ Ahora pide la respuesta normal de la IA usando la transcripción
     await handleSend(r.text);
-    */
   };
 
 
