@@ -188,7 +188,7 @@ const Chat: React.FC = () => {
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
         body: JSON.stringify({
           message: text,
-          categories: selectedCategories?.includes("Todo") ? [] : selectedCategories, // <- clave
+          categories: selectedCategories?.includes("Todo") ? [] : selectedCategories,
         }),
       });
 

@@ -66,9 +66,10 @@ router.post('/login', async (req, res, next) => {
 router.post('/chat', authenticateToken, async (req, res, next) => {
   try {
     const userMsg = req.body?.message || '';
+    const categories = req.body?.categories || [];
 
     const ctx = await fetchContext(userMsg, {
-      categories,          // <- nuevo
+      categories,         
       k_per_index: 5,
       max_total: 10,
       per_doc_limit: 1200,
@@ -89,7 +90,8 @@ router.post('/chat', authenticateToken, async (req, res, next) => {
       Asistente RAG para Valdivia (CL).
       Responde solo sobre Valdivia/entorno. No inventes; si falta info, dilo.
       Usa SOLO el contexto provisto. Mantén nombres propios, códigos y unidades.
-
+      
+      Si no encuentras la información en el contexto, intenta guiar al usuario para que haga una consulta más específica o le sugieres cargar nuevas fuentes segun lo que el usuario pregunte.
       Contexto:
       ${ctx.context}`
 
