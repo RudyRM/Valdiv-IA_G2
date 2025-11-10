@@ -6,6 +6,8 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
+
+
 // Para obtener __dirname en ES modules
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -28,79 +30,41 @@ async function chatgpt_response(message_in) {
     }
 };
 
+
 async function transcribeAudio(media) {
-    try {
-        // Convertir base64 a Buffer
-        const buffer = Buffer.from(media.data, 'base64');
-        
-        // Determinar extensión según mimetype
-        let extension = '.ogg'; // default para WhatsApp PTT
-        if (media.mimetype.includes('ogg')) {
-            extension = '.ogg';
-        } else if (media.mimetype.includes('mpeg')) {
-            extension = '.mp3';
-        } else if (media.mimetype.includes('mp4')) {
-            extension = '.mp4';
-        } else if (media.mimetype.includes('webm')) {
-            extension = '.webm';
-        }
-        
-        // Crear directorio para audios si no existe
-        const audioDir = path.join(__dirname, 'audios');
-        if (!fs.existsSync(audioDir)) {
-            fs.mkdirSync(audioDir, { recursive: true });
-            console.log(`📁 Directorio de audios creado: ${audioDir}`);
-        }
-        
-        // Generar nombre único para el archivo
-        const filename = `audio_${Date.now()}${extension}`;
-        const filepath = path.join(audioDir, filename);
-        
-        // Guardar el audio en el sistema de archivos
-        fs.writeFileSync(filepath, buffer);
-        console.log(`💾 Audio guardado en: ${filepath}`);
-        console.log(`   Tamaño: ${buffer.length} bytes`);
-        
-        // Enviar la ruta del archivo a la API
-        console.log(`📤 Enviando ruta del audio a API de transcripción...`);
-        console.log(`   URL: http://localhost:4005/api/audio`);
-        console.log(`   Path: ${filepath}`);
-        
-        const response = await fetch('http://localhost:4005/api/audio', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                audio: "${filepath} ",
-                file: filepath,
-                mimetype: media.mimetype
-            })
-            
-        });
-        
-        
-        console.log(`📥 Respuesta recibida con status: ${response.status}`);
-        
-        if (!response.ok) {
-            const errorText = await response.text();
-            console.error(`❌ Error de API: ${errorText}`);
-            throw new Error(`API respondió con status ${response.status}: ${errorText}`);
-        }
-        
-        const result = await response.json();
-        console.log('✅ Transcripción recibida:', result);
-        
-        // Opcional: Eliminar el archivo después de transcribirlo
-        fs.unlinkSync(filepath);
-        console.log(`🗑️ Archivo temporal eliminado`);
-        
-        return result.text || result.transcription || 'No se pudo transcribir el audio';
-        
-    } catch (error) {
-        console.error('❌ Error al transcribir audio:', error);
-        throw error;
+  try {
+    // 1) Limpiar base64 si viene con prefijo
+    const b64 = media.data.includes(',') ? media.data.split(',')[1] : media.data;
+    const buffer = Buffer.from(b64, 'base64');
+
+    // 2) Deducir extensión
+    let ext = '.ogg';
+    if (media.mimetype?.includes('mpeg')) ext = '.mp3';
+    else if (media.mimetype?.includes('mp4')) ext = '.m4a'; // mejor que .mp4 para audio/mp4
+    else if (media.mimetype?.includes('webm')) ext = '.webm';
+
+    // 3) FormData nativo (undici)
+    const form = new FormData();
+    const blob = new Blob([buffer], { type: media.mimetype || 'audio/ogg' });
+    form.append('audio', blob, 'audio_${Date.now()}${ext}');
+
+    // 4) NO pongas headers manualmente; undici los arma
+    const response = await fetch('http://localhost:4005/api/audio', {
+      method: 'POST',
+      body: form
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error('API ${response.status}: ${errorText}');
     }
+
+    const result = await response.json();
+    return result.text || 'No se pudo transcribir el audio';
+  } catch (e) {
+    console.error('❌ Error transcribir:', e);
+    throw e;
+  }
 }
 
 // Crear cliente con almacenamiento local
@@ -123,6 +87,7 @@ client.on('ready', () => {
 client.on('message',async message => {
     
     let response_gpt = message.body;
+    let send_msg = "";
     if(message.hasMedia && message.type === 'ptt'){
         console.log(`🔊 Mensaje de audio de ${message.from}`);
         try {
@@ -130,6 +95,7 @@ client.on('message',async message => {
             if (media){
                 const transcription = await transcribeAudio(media);
                 console.log(`📝 Transcripción: ${transcription}`);
+                send_msg = transcription;
             }
             else {
                 message.reply("No se pudo descargar mensaje");
@@ -145,18 +111,19 @@ client.on('message',async message => {
     }
     else {
         console.log(`📩 Mensaje de texto de ${message.from}: ${message.body}`);
+        send_msg = message.body;
     }
     //Enviar y recibir respuesta de chatgpt
 
-    /*const chat = await message.getChat()
+    const chat = await message.getChat()
     await chat.sendStateTyping()
     const keepTyping = setInterval(() => {
     chat.sendStateTyping();
     }, 20000);
-    response_gpt = await chatgpt_response(message.body)
+    response_gpt = await chatgpt_response(send_msg)
     chat.sendMessage(`${response_gpt}`)
     clearInterval(keepTyping);
-    console.log("✅ Respuesta enviada")*/
+    console.log("✅ Respuesta enviada")
 
 });
 
