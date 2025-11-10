@@ -106,19 +106,19 @@ router.post('/chat', authenticateToken, async (req, res, next) => {
 
 router.post('/chat_wsp', async (req, res, next) => {
   try {
-    const userMsg = req.body?.message || '';
-    const contextMessages = req.body?.context || []; // Array de mensajes del frontend
-    const MAX_CONTEXT_MESSAGES = 10; // Límite de mensajes que enviaremos
+    const userMsg = req.body?.message ?? '';
 
-    // Tomamos solo los últimos N mensajes del contexto
-    const limitedContext = contextMessages.slice(-MAX_CONTEXT_MESSAGES);
+    const ctx = await fetchContext(userMsg);
 
-    if (!limitedContext.length) {
+    //const ctx = "Cerveza"
+
+    if (!ctx?.context?.trim()) {
       return res.json({
         reply: "No encontré información suficiente en la base para responder con confianza. ¿Puedes ser más específico o cargar nuevas fuentes?",
-        sources: []
+        sources: ctx?.indexes_used || []
       });
     }
+
 
 
     const system = {
@@ -141,8 +141,7 @@ router.post('/chat_wsp', async (req, res, next) => {
 
 
     Contexto:
-      ${limitedContext.map(msg => `[${msg.role}]: ${msg.content}`).join('\n')}
-      `.trim()
+    ${ctx.context}`
     };
 
     const user = { role: 'user', content: userMsg };
