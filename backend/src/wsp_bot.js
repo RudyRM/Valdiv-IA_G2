@@ -2,8 +2,13 @@ import pkg from 'whatsapp-web.js';
 const { Client, LocalAuth } = pkg;
 
 import qrcode from 'qrcode-terminal';
-import FormData from 'form-data';
-import { Readable } from 'stream';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+// Para obtener __dirname en ES modules
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 async function chatgpt_response(message_in) {
     try {
@@ -28,9 +33,6 @@ async function transcribeAudio(media) {
         // Convertir base64 a Buffer
         const buffer = Buffer.from(media.data, 'base64');
         
-        // Crear FormData de node-fetch
-        const form = new FormData();
-        
         // Determinar extensión según mimetype
         let extension = '.ogg'; // default para WhatsApp PTT
         if (media.mimetype.includes('ogg')) {
@@ -43,23 +45,40 @@ async function transcribeAudio(media) {
             extension = '.webm';
         }
         
-        // Agregar el archivo al FormData
-        form.append('audio', buffer, {
-            filename: `audio_${Date.now()}${extension}`,
-            contentType: media.mimetype
-        });
+        // Crear directorio para audios si no existe
+        const audioDir = path.join(__dirname, 'audios');
+        if (!fs.existsSync(audioDir)) {
+            fs.mkdirSync(audioDir, { recursive: true });
+            console.log(`📁 Directorio de audios creado: ${audioDir}`);
+        }
         
-        console.log(`📤 Enviando audio a API de transcripción...`);
-        console.log(`   URL: http://localhost:3005/audio`);
-        console.log(`   Mimetype: ${media.mimetype}`);
+        // Generar nombre único para el archivo
+        const filename = `audio_${Date.now()}${extension}`;
+        const filepath = path.join(audioDir, filename);
+        
+        // Guardar el audio en el sistema de archivos
+        fs.writeFileSync(filepath, buffer);
+        console.log(`💾 Audio guardado en: ${filepath}`);
         console.log(`   Tamaño: ${buffer.length} bytes`);
         
-        // Enviar a la API usando node-fetch con FormData
-        const response = await fetch('http://localhost:3005/audio', {
+        // Enviar la ruta del archivo a la API
+        console.log(`📤 Enviando ruta del audio a API de transcripción...`);
+        console.log(`   URL: http://localhost:4005/api/audio`);
+        console.log(`   Path: ${filepath}`);
+        
+        const response = await fetch('http://localhost:4005/api/audio', {
             method: 'POST',
-            body: form,
-            headers: form.getHeaders()
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                audio: "${filepath} ",
+                file: filepath,
+                mimetype: media.mimetype
+            })
+            
         });
+        
         
         console.log(`📥 Respuesta recibida con status: ${response.status}`);
         
@@ -72,7 +91,11 @@ async function transcribeAudio(media) {
         const result = await response.json();
         console.log('✅ Transcripción recibida:', result);
         
-        return result.text || 'No se pudo transcribir el audio';
+        // Opcional: Eliminar el archivo después de transcribirlo
+        fs.unlinkSync(filepath);
+        console.log(`🗑️ Archivo temporal eliminado`);
+        
+        return result.text || result.transcription || 'No se pudo transcribir el audio';
         
     } catch (error) {
         console.error('❌ Error al transcribir audio:', error);
@@ -105,12 +128,6 @@ client.on('message',async message => {
         try {
             const media = await message.downloadMedia();
             if (media){
-                /*const response = await fetch('http://localhost:3005/audio', {
-                    method: 'POST',
-                    body: media
-                });
-
-                console.log(response);*/
                 const transcription = await transcribeAudio(media);
                 console.log(`📝 Transcripción: ${transcription}`);
             }
@@ -119,7 +136,7 @@ client.on('message',async message => {
             }
         }
         catch(err){
-            console.error('Error al descargar el audio:', err);
+            console.error(err);
         }
     }
     else if (message.type !== 'chat'){

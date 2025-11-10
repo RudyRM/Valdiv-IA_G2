@@ -83,9 +83,12 @@ router.post(
 
     try {
       const audioFiles = req.files?.audio || [];
+      console.log(audioFiles)
       const fileFiles  = req.files?.file  || [];
+      console.log(fileFiles)
       const f = audioFiles[0] || fileFiles[0];
       const tmp = f?.path;
+      console.log(tmp)
 
       L(reqId, 'Archivos recibidos:', {
         audioCount: audioFiles.length,
