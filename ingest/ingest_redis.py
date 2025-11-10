@@ -18,13 +18,11 @@ CHUNK_SIZE = 1000
 CHUNK_OVERLAP = 200
 
 
-def ingest_folder_as_collection(folder_name: str, folder_path: str, embeddings):
+def ingest_folder_as_collection(folder_name: str, folder_path: str, embeddings, store):
     print(f"\n==> Procesando carpeta: {folder_name}")
+    splitter = RecursiveCharacterTextSplitter(chunk_size=CHUNK_SIZE, chunk_overlap=CHUNK_OVERLAP)
 
     docs_texts, metadatas = [], []
-    splitter = RecursiveCharacterTextSplitter(
-        chunk_size=CHUNK_SIZE, chunk_overlap=CHUNK_OVERLAP
-    )
 
     for fp in iter_files_in_folder(folder_path):
         text = extract_text(fp)
@@ -35,50 +33,38 @@ def ingest_folder_as_collection(folder_name: str, folder_path: str, embeddings):
             docs_texts.append(ch)
             metadatas.append({
                 "source": fp,
-                "folder": folder_name,
+                "category": folder_name,
                 "chunk": i,
                 "doc_id": str(uuid.uuid4()),
             })
-        print(f"Archivo procesado: {fp}")
 
     if not docs_texts:
         print(f"[{folder_name}] No se extrajo texto válido.")
         return
 
-    print(f"[{folder_name}] Subiendo {len(docs_texts)} chunks...")
-    store = RedisVectorStore.from_texts(
-        texts=docs_texts,
-        metadatas=metadatas,
-        embedding=embeddings,
-        index_name=folder_name,
-        redis_url=REDIS_URL,
-    )
-
-    r = redis.Redis.from_url(REDIS_URL, decode_responses=True)
-    for i, doc in enumerate(docs_texts):
-        key = f"{folder_name}:{metadatas[i]['doc_id']}"
-        try:
-            r.hset(key, mapping={"content": doc})
-        except Exception as e:
-            print(f"⚠️ Error agregando campo content a {key}: {e}")
-
-    print(f"[{folder_name}] OK.")
+    store.add_texts(texts=docs_texts, metadatas=metadatas)
+    print(f"[{folder_name}] Subidos {len(docs_texts)} chunks.")
 
 
 def main():
     embeddings = OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY)
+    store = RedisVectorStore(
+        embedding=embeddings,
+        index_name="docs_idx",
+        redis_url=REDIS_URL,
+    )
+
     for name in sorted(os.listdir(RAW_ROOT)):
         folder_path = os.path.join(RAW_ROOT, name)
         if os.path.isdir(folder_path):
-            index_name = re.sub(r"[^a-zA-Z0-9:_-]", "_", name)
-            ingest_folder_as_collection(index_name, folder_path, embeddings)
+            ingest_folder_as_collection(name, folder_path, embeddings, store)
 
     try:
         r = redis.Redis.from_url(REDIS_URL, decode_responses=True)
         r.bgsave()
-        print("💾 Guardado automático iniciado en background (BGSAVE).")
+        print("Guardado automático iniciado en background (BGSAVE).")
     except Exception as e:
-        print(f"⚠️ No se pudo ejecutar BGSAVE: {e}")
+        print(f"No se pudo ejecutar BGSAVE: {e}")
 
 
 if __name__ == "__main__":
