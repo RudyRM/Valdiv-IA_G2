@@ -66,16 +66,19 @@ router.post('/login', async (req, res, next) => {
 router.post('/chat', authenticateToken, async (req, res, next) => {
   try {
     const userMsg = req.body?.message || '';
-    const contextMessages = req.body?.context || []; // Array de mensajes del frontend
-    const MAX_CONTEXT_MESSAGES = 10; // Límite de mensajes que enviaremos
 
-    // Tomamos solo los últimos N mensajes del contexto
-    const limitedContext = contextMessages.slice(-MAX_CONTEXT_MESSAGES);
+    const ctx = await fetchContext(userMsg, {
+      categories,          // <- nuevo
+      k_per_index: 5,
+      max_total: 10,
+      per_doc_limit: 1200,
+      max_chars: 6000,
+    });
 
-    if (!limitedContext.length) {
+    if (!ctx?.context?.trim()) {
       return res.json({
         reply: "No encontré información suficiente en la base para responder con confianza. ¿Puedes ser más específico o cargar nuevas fuentes?",
-        sources: []
+        sources: ctx?.indexes_used || []
       });
     }
 
@@ -88,8 +91,8 @@ router.post('/chat', authenticateToken, async (req, res, next) => {
       Usa SOLO el contexto provisto. Mantén nombres propios, códigos y unidades.
 
       Contexto:
-      ${limitedContext.map(msg => `[${msg.role}]: ${msg.content}`).join('\n')}
-      `.trim()
+      ${ctx.context}`
+
     };
 
     const user = { role: 'user', content: userMsg };

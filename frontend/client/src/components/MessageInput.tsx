@@ -1,6 +1,6 @@
-import { Box, Button, Text, Textarea, Flex } from "@chakra-ui/react";
+import { Box, Button, Text, Textarea, Flex,Spinner } from "@chakra-ui/react";
 import { ArrowUp } from "lucide-react";
-import { useRef, useEffect } from "react";
+import { useCallback, useRef, useEffect } from "react";
 import RecorderButton from "./recorder"; 
 
 interface MessageInputProps {
@@ -11,6 +11,8 @@ interface MessageInputProps {
   isSending: boolean;
   maxChars: number;
   onVoiceResult?: (r: { text: string; audioUrl?: string; durationSec?: number }) => void;
+  isAudioProcessing?: boolean;
+  onMicProcessingChange?: (busy: boolean) => void;
 }
 
 const MessageInput: React.FC<MessageInputProps> = ({
@@ -20,16 +22,32 @@ const MessageInput: React.FC<MessageInputProps> = ({
   handleKeyDown,
   isSending,
   maxChars,
-  onVoiceResult, 
+  onVoiceResult,
+  isAudioProcessing = false,
+  onMicProcessingChange,
 }) => {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-
+  const stableVoiceResult = useCallback(
+    (r: { text: string; audioUrl?: string; durationSec?: number }) => {
+      if (onVoiceResult) {
+        onVoiceResult(r);
+      } else {
+        // fallback: enviar texto al flujo normal
+        setInput(r.text);
+        handleSend(r.text);
+      }
+    },
+    [onVoiceResult, setInput, handleSend]
+  ); 
   useEffect(() => {
     if (input === '' && textareaRef.current) {
       textareaRef.current.style.height = '60px';
       textareaRef.current.style.borderRadius = '24px';
     }
   }, [input]);
+
+  const disabled = isSending || isAudioProcessing;
+  const rightPadding = isAudioProcessing ? "132px" : "108px"; // deja espacio extra si aparece el spinner
 
   return (
     <Box
@@ -50,7 +68,7 @@ const MessageInput: React.FC<MessageInputProps> = ({
         <Box position="relative" flex="1">
           <Textarea
             ref={textareaRef}
-            placeholder="Escribe tu mensaje..."
+            placeholder={isAudioProcessing ? "Transcribiendo audio…" : "Escribe tu mensaje..."}
             value={input}
             onChange={(e) => {
               setInput(e.target.value);
@@ -75,8 +93,8 @@ const MessageInput: React.FC<MessageInputProps> = ({
             borderRadius="24px"
             px={4}
             py={4}
-            /* deja espacio para 2 botones (44px c/u) + gap */
-            pr="108px"
+            /* deja espacio para spinner (24px aprox) + 2 botones (44px c/u) + gap */
+            pr={rightPadding}
             border="1px solid"
             borderColor="gray.300"
             _focus={{
@@ -84,8 +102,8 @@ const MessageInput: React.FC<MessageInputProps> = ({
               boxShadow: "0 0 0 2px rgba(76,224,126,0.25)",
             }}
             _hover={{ borderColor: "gray.400" }}
-            disabled={isSending}
-            aria-busy={isSending}
+            disabled={disabled}          // 👈 bloquea al enviar o procesar audio
+            aria-busy={disabled}
             fontSize="sm"
             transition="height 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease"
             overflowY={input.split("\n").length * 24 > 140 ? "auto" : "hidden"}
@@ -97,27 +115,23 @@ const MessageInput: React.FC<MessageInputProps> = ({
           <Flex
             position="absolute"
             right="8px"
-            bottom="14px"
+            bottom="14px"         // 👈 un poco más arriba para alinear con el padding vertical
             align="center"
             gap={2}
             zIndex={1}
           >
+            {isAudioProcessing && <Spinner size="sm" />}
             {/* 🎙️ Micrófono */}
             <RecorderButton
-              uploadUrl="http://localhost:4005/api/audio" //link del backend
-              onResult={(r) => {
-                if (r.audioUrl && onVoiceResult) {
-                  onVoiceResult(r);
-                } else {
-                  setInput(r.text);
-                  handleSend(r.text);
-                }
-              }}
+              uploadUrl="http://localhost:4005/api/audio" // link del backend
+              onResult={stableVoiceResult}
+              onProcessingChange={onMicProcessingChange}
+              disabled={isAudioProcessing || isSending}
             />
             {/* ➤ Enviar */}
             <Button
-              onClick={() => handleSend()}     // <- así está OK
-              disabled={isSending || !input.trim() || input.length > maxChars}
+              onClick={() => handleSend()}
+              disabled={disabled || !input.trim() || input.length > maxChars}  // 👈 bloquea al procesar audio
               borderRadius="full"
               size="md"
               bg="#4CE07E"

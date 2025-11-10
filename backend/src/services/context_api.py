@@ -5,7 +5,10 @@ from langchain_openai import OpenAIEmbeddings
 from langchain_redis import RedisVectorStore
 from redis import Redis
 from redis.commands.search.query import Query
+from redis.commands.search.field import TagField
+from redis.commands.search.indexDefinition import IndexDefinition
 from dotenv import load_dotenv
+import numpy as np
 import os, re, unicodedata
 
 load_dotenv()
@@ -14,6 +17,11 @@ REDIS_URL  = os.getenv("REDIS_URL", "redis://localhost:6379/0")
 API_KEY    = os.getenv("OPENAI_API_KEY")
 EMBED_MODEL = os.getenv("EMBED_MODEL", "text-embedding-3-small")
 ALLOW_ORIGINS = os.getenv("ALLOW_ORIGINS", "*").split(",")
+
+#---------------- Campos en el índice Redis ----------------
+VECTOR_FIELD = "content_vector"
+TEXT_FIELD = "text"
+CATEGORIES_FIELD = "categories"
 
 app = FastAPI(title="Valdiv-IA Context Service", version="1.0")
 
@@ -31,6 +39,7 @@ class ContextReq(BaseModel):
     max_total: int | None = 10
     per_doc_limit: int | None = 1200
     max_chars: int | None = 6000
+    categories: list[str] | None = [] 
 
 class ContextResp(BaseModel):
     context: str
@@ -44,6 +53,24 @@ def clean_text(s: str) -> str:
     s = unicodedata.normalize("NFC", s)
     s = re.sub(r"\s+", " ", s).strip()
     return s
+
+def slugify(s: str) -> str:
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii")
+    s = re.sub(r"[^a-zA-Z0-9]+", "_", s).strip("_").lower()
+    return s
+
+def build_where_from_categories(cats: list[str]) -> str:
+    """
+    Recibe categorías 'humanas' (no-slug) y las convierte a slugs
+    para comparar con lo que guardaste en Redis (TAG multi-valor).
+    """
+    if not cats or "Todo" in cats:
+        return "*"
+    slugs = [slugify(c) for c in cats if c and c.strip()]
+    if not slugs:
+        return "*"
+    # OR con pipes: @categories:{movilidad|servicios_publicos}
+    return f"@{CATEGORIES_FIELD}:{{{'|'.join(slugs)}}}"
 
 @app.get("/health")
 def health():
@@ -63,6 +90,8 @@ def context(req: ContextReq):
     q = (req.query or "").strip()
     if not q:
         raise HTTPException(400, "query vacío")
+    
+    categories = req.categories or []   # ← nuevas categorías recibidas
 
     emb = OpenAIEmbeddings(model=EMBED_MODEL, api_key=API_KEY)
 
@@ -78,39 +107,70 @@ def context(req: ContextReq):
 
     for idx in indexes:
         try:
-            vs = RedisVectorStore.from_existing_index(
-                embedding=emb,
-                index_name=idx,
-                redis_url=REDIS_URL
+            # 1) Filtro por categorías (recibidas no-slug → slug en la query)
+            where = build_where_from_categories(categories)
+
+            # 2) Embedding de la query -> bytes float32
+            query_vec = np.array(emb.embed_query(q), dtype=np.float32).tobytes()
+            k = req.k_per_index or 5
+
+            # 3) KNN con filtro server-side
+            query = (
+                Query(f"{where}=>[KNN {k} @{VECTOR_FIELD} $BLOB AS vector_score]")
+                .return_fields(TEXT_FIELD, "vector_score", "source", "folder", "chunk", CATEGORIES_FIELD)
+                .sort_by("vector_score")
+                .paging(0, k)
+                .dialect(2)
             )
 
-            # 🔹 Primero: búsqueda semántica
-            hits = vs.similarity_search_with_score(q, k=req.k_per_index or 5)
+            res = r.ft(idx).search(query, query_params={"BLOB": query_vec})
 
-            # 🔹 Si no hay resultados, intentar búsqueda textual directa
-            if not hits:
-                query = Query(f"@text:{q}").paging(0, req.k_per_index or 5)
-                raw = r.ft(idx).search(query)
+            # 4) Fallback textual (mismo filtro) si KNN no devuelve nada
+            if getattr(res, "total", 0) == 0:
+                txt_q = (
+                    Query(f"{where} @{TEXT_FIELD}:{q}")
+                    .return_fields(TEXT_FIELD, "source", "folder", "chunk", CATEGORIES_FIELD)
+                    .paging(0, k)
+                    .dialect(2)
+                )
+                raw = r.ft(idx).search(txt_q)
                 for doc in raw.docs:
+                    doc_text = getattr(doc, TEXT_FIELD, "")
+                    meta = {
+                        "source": getattr(doc, "source", None),
+                        "folder": getattr(doc, "folder", None),
+                        "chunk": getattr(doc, "chunk", None),
+                        CATEGORIES_FIELD: getattr(doc, CATEGORIES_FIELD, None),
+                    }
                     results.append({
                         "index": idx,
                         "score": 0.5,
-                        "text": getattr(doc, "text", ""),
-                        "metadata": {}
+                        "text": doc_text,
+                        "metadata": meta
                     })
+                continue
 
-            for doc, score in hits:
+            # 5) Mapear resultados KNN
+            for doc in res.docs:
+                doc_text = getattr(doc, TEXT_FIELD, "")
+                score = float(getattr(doc, "vector_score", 0.0))
+                meta = {
+                    "source": getattr(doc, "source", None),
+                    "folder": getattr(doc, "folder", None),
+                    "chunk": getattr(doc, "chunk", None),
+                    CATEGORIES_FIELD: getattr(doc, CATEGORIES_FIELD, None),
+                }
                 results.append({
                     "index": idx,
-                    "score": float(score),
-                    "text": doc.page_content or "",
-                    "metadata": doc.metadata or {}
+                    "score": score,
+                    "text": doc_text,
+                    "metadata": meta
                 })
 
         except Exception as e:
             print(f"⚠️ Error al buscar en {idx}: {e}")
             continue
-
+        
     if not results:
         return ContextResp(context="", chunks=[], indexes_used=indexes, total_chars=0)
 

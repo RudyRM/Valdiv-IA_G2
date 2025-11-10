@@ -22,6 +22,7 @@ from dotenv import load_dotenv
 from langchain_openai import OpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_redis import RedisVectorStore
+import unicodedata
 
 from utils_ingest import extract_text, iter_files_in_folder
 
@@ -49,6 +50,11 @@ CATEGORIES = [
 # ---------------- Utilidades ----------------
 
 FIELD_TIPO_RE = re.compile(r"^\s*Tipo\s*:\s*(.+)$", re.IGNORECASE)
+
+def slugify(s: str) -> str:
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii")
+    s = re.sub(r"[^a-zA-Z0-9]+", "_", s).strip("_").lower()
+    return s
 
 def parse_types_from_text(txt: str):
     """Extrae la lista de tipos desde la línea 'Tipo: ...' del .txt"""
@@ -130,10 +136,13 @@ def ingest_folder_as_collection(folder_name: str, folder_path: str, embeddings, 
 
         chunks = splitter.split_text(text)
         for i, ch in enumerate(chunks):
+            cats = categories or []
+            cats_slugs = [slugify(c) for c in cats if c and c.strip()]
+            cats_tag = ",".join(cats_slugs)  # <-- formato TAG multi-valor
             metadatas.append({
                 "source": fp,
                 "category_primary": category_primary,
-                "categories": categories,         # <- array con múltiples categorías
+                "categories": cats_tag,          # <--- GUARDA COMO STRING COMAS
                 "types": tipos_list,              # <- tipos detectados del .txt
                 "chunk": i,
                 "doc_id": str(uuid.uuid4()),
