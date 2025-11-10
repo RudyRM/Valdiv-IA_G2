@@ -120,7 +120,9 @@ const Chat: React.FC = () => {
     fetchSessions();
   }, [userEmail, token]); // Depende de userEmail y token
 
-  // --- 🔹 Enviar mensaje
+    // --- 🔹 Enviar mensaje
+  const MAX_CONTEXT_MESSAGES = 10; // Número máximo de mensajes a enviar como contexto
+
   const handleSend = async () => {
     if (!userEmail) {
       alert("Error: no se ha identificado el usuario.");
@@ -141,7 +143,7 @@ const Chat: React.FC = () => {
     setMessages((prev) => [...prev, userMessage]);
 
     try {
-      // 1. Guardar mensaje del usuario
+      // 1️⃣ Guardar mensaje del usuario en DB
       await fetch(`${API_URL}/api/chats`, {
         method: "POST",
         headers: {
@@ -154,19 +156,21 @@ const Chat: React.FC = () => {
           content: text,
         }),
       });
-    } catch (err) {
-      console.error("Error guardando mensaje de usuario:", err);
-    }
 
-    try {
-      // 2. Enviar al backend para obtener respuesta
+      // 2️⃣ Preparar contexto limitado
+      const contextMessages = [...messages, userMessage].slice(-MAX_CONTEXT_MESSAGES);
+
+      // 3️⃣ Enviar al backend incluyendo el contexto
       const res = await fetch(`${API_URL}/api/chat`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ message: text }),
+        body: JSON.stringify({ 
+          message: text, 
+          context: contextMessages // Aquí mandamos el contexto limitado
+        }),
       });
 
       const payloadText = await res.text();
@@ -182,7 +186,7 @@ const Chat: React.FC = () => {
 
       setMessages((prev) => [...prev, assistantMessage]);
 
-      // 3. Guardar respuesta del asistente
+      // 4️⃣ Guardar respuesta del asistente en DB
       await fetch(`${API_URL}/api/chats`, {
         method: "POST",
         headers: {
@@ -196,7 +200,7 @@ const Chat: React.FC = () => {
         }),
       });
 
-      // 4. Actualizar estado local de sesiones
+      // 5️⃣ Actualizar estado local de sesiones
       if (isNewSession) {
         const newSession: ChatSession = {
           session_id: sessionIdToUse,
@@ -208,19 +212,13 @@ const Chat: React.FC = () => {
         setCurrentSessionId(sessionIdToUse);
       } else {
         setSessions((prev) => {
-          const updatedSession = prev.find(
-            (s) => s.session_id === sessionIdToUse
-          );
+          const updatedSession = prev.find((s) => s.session_id === sessionIdToUse);
           if (updatedSession) {
             updatedSession.messages.push(userMessage, assistantMessage);
             updatedSession.updated_at = new Date().toISOString();
           }
-          const otherSessions = prev.filter(
-            (s) => s.session_id !== sessionIdToUse
-          );
-          return [updatedSession, ...otherSessions].filter(
-            Boolean
-          ) as ChatSession[];
+          const otherSessions = prev.filter((s) => s.session_id !== sessionIdToUse);
+          return [updatedSession, ...otherSessions].filter(Boolean) as ChatSession[];
         });
       }
     } catch (e) {
@@ -234,6 +232,7 @@ const Chat: React.FC = () => {
       setIsLoading(false);
     }
   };
+
 
   // --- 🔹 Enviar con Enter
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {

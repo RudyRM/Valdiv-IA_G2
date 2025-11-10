@@ -31,7 +31,7 @@ export default function HeroChatbot() {
               </Text>
             </Heading>
             <Text fontSize={{ base: 'md', md: 'lg' }} color={'gray.500'} mb={8}>
-              Tu asistente virtual para explorar la ciudad: eventos, clima, transporte y más.
+              Tu asistente virtual para obtener información sobre Valdivia al instante: trámites de la municipalidad, locales y más.
               Conoce a nuestra mascota y guía, el lobo marino, que hará tu experiencia más divertida.
             </Text>
             <Stack
@@ -50,7 +50,7 @@ export default function HeroChatbot() {
               >
                 Comenzar
               </Button>
-              <Button variant={'link'} colorScheme={'blue'}>
+              <Button as={Link} to='/us' variant={'link'} colorScheme={'blue'}>
                 Saber más
               </Button>
             </Stack>

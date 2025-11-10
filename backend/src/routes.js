@@ -59,38 +59,44 @@ router.post('/login', async (req, res, next) => {
 
 router.post('/chat', authenticateToken, async (req, res, next) => {
   try {
-    const userMsg = req.body?.message ?? '';
+    const userMsg = req.body?.message || '';
+    const contextMessages = req.body?.context || []; // Array de mensajes del frontend
+    const MAX_CONTEXT_MESSAGES = 10; // Límite de mensajes que enviaremos
 
-    //const ctx = await fetchContext(userMsg);
+    // Tomamos solo los últimos N mensajes del contexto
+    const limitedContext = contextMessages.slice(-MAX_CONTEXT_MESSAGES);
 
-    const ctx = "Cerveza"
-
-    if (!ctx?.context?.trim()) {
+    if (!limitedContext.length) {
       return res.json({
         reply: "No encontré información suficiente en la base para responder con confianza. ¿Puedes ser más específico o cargar nuevas fuentes?",
-        sources: ctx?.indexes_used || []
+        sources: []
       });
     }
 
+    // Construimos el mensaje del sistema con todo el contexto
     const system = {
       role: 'system',
-      content:
-    `Asistente RAG para Valdivia (CL).
-    Responde solo sobre Valdivia/entorno. No inventes; si falta info, dilo.
-    Usa SOLO el contexto provisto. Mantén nombres propios, códigos y unidades.
+      content: `
+      Asistente RAG para Valdivia (CL).
+      Responde solo sobre Valdivia/entorno. No inventes; si falta info, dilo.
+      Usa SOLO el contexto provisto. Mantén nombres propios, códigos y unidades.
 
-    Contexto:
-    ${ctx.context}`
+      Contexto:
+      ${limitedContext.map(msg => `[${msg.role}]: ${msg.content}`).join('\n')}
+      `.trim()
     };
 
     const user = { role: 'user', content: userMsg };
+
+    // Llamada al modelo con contexto
     const reply = await askChatGPT([system, user]);
 
-    res.json({ reply, sources: ctx.chunks });
+    res.json({ reply, sources: [] }); // Ajusta sources si quieres
   } catch (err) {
     next(err);
   }
 });
+
 
 router.post('/create_user', async (req, res, next) => {
   try {
@@ -100,6 +106,9 @@ router.post('/create_user', async (req, res, next) => {
     if (!name || !email || !password) {
       return res.status(400).json({ error: 'Faltan campos obligatorios' });
     }
+
+    // Normalización del email
+    email = email.trim().toLowerCase();
 
     // Hash de la contraseña
     const passwordHash = await bcrypt.hash(password, 10);
