@@ -2,9 +2,10 @@ import pkg from 'whatsapp-web.js';
 const { Client, LocalAuth } = pkg;
 
 import qrcode from 'qrcode-terminal';
+import FormData from 'form-data';
+import { Readable } from 'stream';
 
 async function chatgpt_response(message_in) {
-    console.log("response start")
     try {
         const res = await fetch(`http://localhost:4005/api/chat_wsp`, {
         method: "POST",
@@ -12,7 +13,6 @@ async function chatgpt_response(message_in) {
         body: JSON.stringify({ message: message_in}),
         });
         const data = await res.json();
-        console.log("response end")
         console.log(data)
         return data.reply; // Ajusta según tu API
         
@@ -22,6 +22,63 @@ async function chatgpt_response(message_in) {
         console.error(error)
     }
 };
+
+async function transcribeAudio(media) {
+    try {
+        // Convertir base64 a Buffer
+        const buffer = Buffer.from(media.data, 'base64');
+        
+        // Crear FormData de node-fetch
+        const form = new FormData();
+        
+        // Determinar extensión según mimetype
+        let extension = '.ogg'; // default para WhatsApp PTT
+        if (media.mimetype.includes('ogg')) {
+            extension = '.ogg';
+        } else if (media.mimetype.includes('mpeg')) {
+            extension = '.mp3';
+        } else if (media.mimetype.includes('mp4')) {
+            extension = '.mp4';
+        } else if (media.mimetype.includes('webm')) {
+            extension = '.webm';
+        }
+        
+        // Agregar el archivo al FormData
+        form.append('audio', buffer, {
+            filename: `audio_${Date.now()}${extension}`,
+            contentType: media.mimetype
+        });
+        
+        console.log(`📤 Enviando audio a API de transcripción...`);
+        console.log(`   URL: http://localhost:3005/audio`);
+        console.log(`   Mimetype: ${media.mimetype}`);
+        console.log(`   Tamaño: ${buffer.length} bytes`);
+        
+        // Enviar a la API usando node-fetch con FormData
+        const response = await fetch('http://localhost:3005/audio', {
+            method: 'POST',
+            body: form,
+            headers: form.getHeaders()
+        });
+        
+        console.log(`📥 Respuesta recibida con status: ${response.status}`);
+        
+        if (!response.ok) {
+            const errorText = await response.text();
+            console.error(`❌ Error de API: ${errorText}`);
+            throw new Error(`API respondió con status ${response.status}: ${errorText}`);
+        }
+        
+        const result = await response.json();
+        console.log('✅ Transcripción recibida:', result);
+        
+        return result.text || 'No se pudo transcribir el audio';
+        
+    } catch (error) {
+        console.error('❌ Error al transcribir audio:', error);
+        throw error;
+    }
+}
 
 // Crear cliente con almacenamiento local
 const client = new Client({
@@ -48,17 +105,21 @@ client.on('message',async message => {
         try {
             const media = await message.downloadMedia();
             if (media){
-                message.reply("Mensage recibido");
-                // Mandar mensaje de audio a transcribir
-                // Recibir el mensaje transcrito
-                //response_gpt = await chatgpt_response(message.body);
+                /*const response = await fetch('http://localhost:3005/audio', {
+                    method: 'POST',
+                    body: media
+                });
+
+                console.log(response);*/
+                const transcription = await transcribeAudio(media);
+                console.log(`📝 Transcripción: ${transcription}`);
             }
             else {
                 message.reply("No se pudo descargar mensaje");
             }
         }
-        catch{
-            console.error('Error al descargar el audio:', error);
+        catch(err){
+            console.error('Error al descargar el audio:', err);
         }
     }
     else if (message.type !== 'chat'){
@@ -70,8 +131,7 @@ client.on('message',async message => {
     }
     //Enviar y recibir respuesta de chatgpt
 
-    console.log("chat start")
-    const chat = await message.getChat()
+    /*const chat = await message.getChat()
     await chat.sendStateTyping()
     const keepTyping = setInterval(() => {
     chat.sendStateTyping();
@@ -79,8 +139,7 @@ client.on('message',async message => {
     response_gpt = await chatgpt_response(message.body)
     chat.sendMessage(`${response_gpt}`)
     clearInterval(keepTyping);
-    console.log("chat end")
-    console.log("✅ Respuesta enviada")
+    console.log("✅ Respuesta enviada")*/
 
 });
 
