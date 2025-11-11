@@ -5,6 +5,8 @@ import loboMarino from "../assets/lobo-marino-cara.png";
 import sealSound from "../assets/seal-sound.mp3";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { Link } from "@chakra-ui/react";
+
 
 type ChatMsg = {
   role: "user" | "assistant";
@@ -178,13 +180,33 @@ const MessageList: React.FC<MessageListProps> = ({
               },
             }}
           >
-            {msg.role === "assistant" ? (
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                {msg.content.replace(/\\n/g, "\n")}
-              </ReactMarkdown>
-            ) : (
-              <Text whiteSpace="pre-wrap">{msg.content}</Text>
-            )}
+          {msg.role === "assistant" ? (
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              components={{
+                a: ({ href, children }) => (
+                  <Link
+                    href={href}
+                    color="green.600"
+                    textDecoration="underline"
+                    fontWeight="medium"
+                    _hover={{
+                      color: "green.700",
+                      textDecoration: "underline",
+                      textDecorationThickness: "2px",
+                    }}
+                    isExternal
+                  >
+                    {children}
+                  </Link>
+                ),
+              }}
+            >
+              {msg.content.replace(/\\n/g, "\n")}
+            </ReactMarkdown>
+          ) : (
+            <Text whiteSpace="pre-wrap">{msg.content}</Text>
+          )}
           </Box>
 
           </MotionBox>
