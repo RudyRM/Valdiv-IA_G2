@@ -1,0 +1,7 @@
+Nombre: Panadería "El Mercadito"
+Dirección: Coronel Santiago Bueras 392, Valdivia, Los Ríos, Chile
+Tipo: bakery, establishment, food, point_of_interest, store
+Rating: 4.4
+Teléfono: (63) 221 0626
+Horario: lunes: 7:30–21:30 | martes: 7:30–21:30 | miércoles: 7:30–21:30 | jueves: 7:30–21:30 | viernes: 7:30–21:30 | sábado: 7:30–21:30 | domingo: 7:30–21:30
+Web: 

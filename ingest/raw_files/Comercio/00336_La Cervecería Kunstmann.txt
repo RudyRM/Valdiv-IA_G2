@@ -1,0 +1,7 @@
+Nombre: "La Cervecería" Kunstmann
+Dirección: Ruta T 350 950, Valdivia, Los Ríos, Chile
+Tipo: establishment, food, point_of_interest, restaurant
+Rating: 4.5
+Teléfono: 9 4242 7058
+Horario: lunes: 12:00–22:30 | martes: 12:00–22:30 | miércoles: 12:00–22:30 | jueves: 12:00–22:30 | viernes: 12:00–22:30 | sábado: 12:00–22:30 | domingo: 12:00–20:30
+Web: https://www.cerveza-kunstmann.cl/experiencia/
