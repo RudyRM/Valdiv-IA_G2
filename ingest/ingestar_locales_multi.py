@@ -22,6 +22,8 @@ from dotenv import load_dotenv
 from langchain_openai import OpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_redis import RedisVectorStore
+from redis.commands.search.field import TagField, TextField, NumericField, VectorField
+from redis.commands.search.index_definition import IndexDefinition, IndexType
 import unicodedata
 
 from utils_ingest import extract_text, iter_files_in_folder
@@ -118,6 +120,39 @@ def infer_categories(category_primary: str, tipos_list):
     cats_sorted = sorted(cats, key=lambda c: CATEGORIES.index(c))
     return cat_primary_out, cats_sorted
 
+def ensure_index(redis_url: str, index_name: str, dim: int = 1536):
+    r = redis.Redis.from_url(redis_url)
+    try:
+        info = r.ft(index_name).info()  # Si existe, no hacemos nada
+        return
+    except Exception:
+        pass
+
+    prefix = f"{index_name}:"
+    schema = [
+        TextField("content"),
+        TagField("categories"),           # <- imprescindible para @categories:{...}
+        TextField("source"),
+        TextField("category_primary"),
+        TextField("types"),
+        VectorField(
+            "content_vector",
+            "HNSW",
+            {
+                "TYPE": "FLOAT32",
+                "DIM": dim,
+                "DISTANCE_METRIC": "COSINE",
+                "M": 16,
+                "EF_CONSTRUCTION": 200,
+            },
+        ),
+    ]
+
+    r.ft(index_name).create_index(
+        fields=schema,
+        definition=IndexDefinition(prefix=[prefix], index_type=IndexType.HASH),
+    )
+
 # ---------------- Ingesta ----------------
 
 def ingest_folder_as_collection(folder_name: str, folder_path: str, embeddings, store):
@@ -160,10 +195,17 @@ def ingest_folder_as_collection(folder_name: str, folder_path: str, embeddings, 
 
 def main():
     embeddings = OpenAIEmbeddings(model="text-embedding-3-small", openai_api_key=OPENAI_API_KEY)
+
+    # Asegura el índice:
+    ensure_index(REDIS_URL, INDEX_NAME, dim=1536)
+
+    # Ahora crea el store SIN index_schema:
     store = RedisVectorStore(
         embeddings=embeddings,
         index_name=INDEX_NAME,
         redis_url=REDIS_URL,
+        content_key="content",          # debe coincidir con tu API
+        vector_key="content_vector",    # debe coincidir con tu API
     )
 
     for name in sorted(os.listdir(RAW_ROOT)):

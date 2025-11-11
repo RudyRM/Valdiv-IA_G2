@@ -4,6 +4,7 @@ const CONTEXT_URL = process.env.CONTEXT_SERVER_URL || 'http://context-server:800
 const TIMEOUT_MS = parseInt(process.env.CONTEXT_TIMEOUT_MS || '30000', 10);
 
 export async function fetchContext(query, opts = {}) {
+  console.log("fetchContext called with categories:", opts.categories);
   const payload = {
     query,
     k_per_index: opts.k_per_index ?? 5,
@@ -13,5 +14,6 @@ export async function fetchContext(query, opts = {}) {
     categories: Array.isArray(opts.categories) ? opts.categories : [], // <- nuevo
   };
   const res = await axios.post(CONTEXT_URL, payload, { timeout: TIMEOUT_MS });
+  console.log("Context API response:", res.data);
   return res.data; // { context, chunks, indexes_used, total_chars }
 }

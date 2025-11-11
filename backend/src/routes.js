@@ -83,18 +83,23 @@ router.post('/chat', authenticateToken, async (req, res, next) => {
       });
     }
 
+    console.log("Contexto usado:", ctx.indexes_used);
+
     // Construimos el mensaje del sistema con todo el contexto
     const system = {
       role: 'system',
       content: `
-      Asistente RAG para Valdivia (CL).
-      Responde solo sobre Valdivia/entorno. No inventes; si falta info, dilo.
-      Usa SOLO el contexto provisto. Mantén nombres propios, códigos y unidades.
-      
-      Si no encuentras la información en el contexto, intenta guiar al usuario para que haga una consulta más específica o le sugieres cargar nuevas fuentes segun lo que el usuario pregunte.
-      Contexto:
+        Asistente RAG para Valdivia (CL).
+        Usa un lenguaje AMIGABLE, CON EMOJIS y TEXTO ENRIQUECIDO CON MARKDOWN para comprender mejor la información (ej. negritas, enlaces, listas, títulos).
+        Responde solo sobre Valdivia/entorno. No inventes; si falta info, dilo.
+        Usa SOLO el contexto provisto. Mantén nombres propios, códigos y unidades.
+        Si te preguntan por un lugar en especifico y tienes la direccion del local o evento, TIENES que incluir un link a google maps con esa direccion.
+        No menciones las categorías "tipos". 
+        Usa un lenguaje AMIGABLE, CON EMOJIS y TEXTO ENRIQUECIDO CON MARKDOWN para comprender mejor la información (ej. negritas, enlaces, listas, títulos).
+        Si te preguntan por un lugar en especifico y tienes la direccion del local o evento, TIENES que incluir un link a google maps con esa direccion + la dirección en texto
+        Si no encuentras la información en el contexto, intenta guiar al usuario para que haga una consulta más específica o le sugieres cargar nuevas fuentes segun lo que el usuario pregunte.
+        Contexto:
       ${ctx.context}`
-
     };
 
     const user = { role: 'user', content: userMsg };
@@ -113,7 +118,13 @@ router.post('/chat_wsp', async (req, res, next) => {
   try {
     const userMsg = req.body?.message ?? '';
 
-    const ctx = await fetchContext(userMsg);
+    const ctx = await fetchContext(userMsg, {
+      categories: ["Todo"],         
+      k_per_index: 5,
+      max_total: 10,
+      per_doc_limit: 1200,
+      max_chars: 6000,
+    });
 
     //const ctx = "Cerveza"
 
