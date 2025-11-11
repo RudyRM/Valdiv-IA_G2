@@ -12,7 +12,7 @@ load_dotenv()
 
 REDIS_URL  = os.getenv("REDIS_URL", "redis://localhost:6379/0")
 API_KEY    = os.getenv("OPENAI_API_KEY")
-EMBED_MODEL = os.getenv("EMBED_MODEL", "text-embedding-3-small")
+EMBED_MODEL = os.getenv("EMBED_MODEL", "text-embedding-3-large")
 ALLOW_ORIGINS = os.getenv("ALLOW_ORIGINS", "*").split(",")
 
 CATEGORIES_FIELD = "categories"
