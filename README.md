@@ -105,9 +105,9 @@ http://localhost:4005
 
 ---
 
-## 🐳 Opción alternativa: Ejecución con Docker
+## 🐳 Ejecución con Docker
 
-Si prefieres levantar el entorno completo con contenedores:
+Para levantar el entorno completo con contenedores:
 
 ### 1. Desde la raíz del proyecto:
 ```bash
@@ -122,6 +122,26 @@ docker compose up -d
 Esto iniciará:
 - **valdiv-ia-frontend** → puerto 3005  
 - **valdiv-ia-backend** → puerto 4005  
+- **valdiv-ia-redis** → puerto 6379  
+- **valdiv-ia-mongo** → puerto 27017  
+- **valdiv-ia-postgres** → puerto 5432  
+- **valdiv-ia-context-server-1** → puerto 8001
+
+### 3. Iniciar whatsapp:
+
+```bash
+cd Valdiv-IA/whatsapp/
+docker compose up -d
+```
+
+Esto iniciará:
+- **valdiv-ia-whatsapp-bot**
+
+Ahora deberá escanear el qr que aparecerá en su terminal con la aplicación de whatsapp para servir de chatbot con su número telefónico.
+
+```bash
+docker logs valdiv-ia-whatsapp-bot
+```
 
 Verifica los contenedores en ejecución:
 ```bash
@@ -131,27 +151,4 @@ docker ps
 Para detenerlos:
 ```bash
 docker compose down -v
-```
-
----
-
-## 📂 Estructura del proyecto
-```
-Valdiv-IA/
-├── backend/           # Servidor Node.js (API REST)
-│   ├── .env.example
-│   ├── server.js
-│   ├── package.json
-│   └── ...
-│
-├── frontend/
-│   └── client/        # Aplicación web (React + Vite)
-│       ├── .env.example
-│       ├── src/
-│       ├── public/
-│       ├── vite.config.js
-│       └── ...
-│
-├── docker-compose.yml
-└── README.md          # Este documento
 ```
