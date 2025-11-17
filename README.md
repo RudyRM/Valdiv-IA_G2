@@ -15,8 +15,8 @@ Antes de comenzar, asegúrate de tener instalados los siguientes componentes:
 | **Node.js** | >= 18.x (LTS) | `node -v` | Entorno de ejecución JavaScript requerido por backend y herramientas del frontend. |
 | **npm** | >= 9.x | `npm -v` | Gestor de paquetes de Node.js usado para instalar dependencias y ejecutar scripts. |
 | **Git** | >= 2.x | `git --version` | Sistema de control de versiones necesario para clonar y administrar el repositorio. |
-| **Docker** *(opcional)* | Latest | `docker --version` | Permite crear contenedores aislados para ejecutar backend y frontend. |
-| **Docker Compose** *(opcional)* | Latest | `docker compose version` | Orquestador de contenedores que facilita la ejecución simultánea del backend y frontend. |
+| **Docker** | Latest | `docker --version` | Permite crear contenedores aislados para ejecutar backend y frontend. |
+| **Docker Compose** | Latest | `docker compose version` | Orquestador de contenedores que facilita la ejecución simultánea del backend y frontend. |
 
 
 ---
