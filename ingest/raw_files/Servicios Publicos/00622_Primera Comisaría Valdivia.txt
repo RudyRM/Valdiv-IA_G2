@@ -1,7 +1,0 @@
-Nombre: Primera Comisaría Valdivia
-Dirección: Beauchef 1025, Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, police
-Rating: 
-Teléfono: (63) 256 3085
-Horario: lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Abierto 24 horas | domingo: Abierto 24 horas
-Web: http://www.carabineros.cl/

@@ -1,7 +1,0 @@
-Nombre: Gimnasio Pacific Valdivia
-Dirección: Aníbal Pinto 1817, 5110986 Valdivia, Los Ríos, Chile
-Tipo: establishment, gym, health, point_of_interest
-Rating: 4
-Teléfono: 9 3191 2022
-Horario: lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: 0:00–17:00 | domingo: 9:00–17:00
-Web: http://www.gimnasiopacific.cl/

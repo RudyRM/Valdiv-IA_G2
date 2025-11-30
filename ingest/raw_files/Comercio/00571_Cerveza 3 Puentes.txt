@@ -1,7 +1,0 @@
-Nombre: Cerveza 3 Puentes
-Dirección: Martínez de Rozas 3311, 5101177 Valdivia, Los Ríos, Chile
-Tipo: bar, establishment, food, point_of_interest, restaurant
-Rating: 4.6
-Teléfono: 9 5718 9842
-Horario: 
-Web: 

@@ -1,7 +1,0 @@
-Nombre: Restobar y Cafe La Notaria
-Dirección: Independencia 648, 5110572 Valdivia, Los Ríos, Chile
-Tipo: establishment, food, point_of_interest, restaurant
-Rating: 4.5
-Teléfono: 9 8957 1677
-Horario: lunes: 8:00–21:00 | martes: 8:00–21:00 | miércoles: 8:00–21:00 | jueves: 8:00–21:00 | viernes: 8:00–21:00 | sábado: 10:00–18:00 | domingo: Cerrado
-Web: https://www.instagram.com/cafelanotariavaldivia/

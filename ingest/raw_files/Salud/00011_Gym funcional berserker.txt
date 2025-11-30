@@ -1,7 +1,0 @@
-Nombre: Gym funcional berserker
-Dirección: 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, gym, health, point_of_interest
-Rating: 5
-Teléfono: 9 5666 6194
-Horario: lunes: 7:00–22:00 | martes: 7:00–22:00 | miércoles: 7:00–22:00 | jueves: 7:00–22:00 | viernes: 7:00–22:00 | sábado: 10:00–14:00 | domingo: Cerrado
-Web: https://instagram.com/berserker_funcionalgym?igshid=YmMyMTA2M2Y=

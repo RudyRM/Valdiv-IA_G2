@@ -1,7 +1,0 @@
-Nombre: Farmacia Cruz Verde
-Dirección: Av. Alemania 901-1099, 5110507 Valdivia, Los Ríos, Chile
-Tipo: establishment, health, pharmacy, point_of_interest, store
-Rating: 2
-Teléfono: 800 802 800
-Horario: 
-Web: https://contenidos.cruzverde.cl/farmacias/

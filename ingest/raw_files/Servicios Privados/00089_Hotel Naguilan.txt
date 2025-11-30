@@ -1,7 +1,0 @@
-Nombre: Hotel Naguilan
-Dirección: Gral Lagos 1927, 5111742 Valdivia, Los Ríos, Chile
-Tipo: establishment, lodging, point_of_interest
-Rating: 4.3
-Teléfono: (63) 221 2851
-Horario: 
-Web: http://www.hotelnaguilan.com/

@@ -1,7 +1,0 @@
-Nombre: Consorcio
-Dirección: Maipú 150, Valdivia, Los Ríos, Chile
-Tipo: establishment, insurance_agency, point_of_interest
-Rating: 3.1
-Teléfono: 600 221 3000
-Horario: lunes: 9:00–14:00 | martes: 9:00–14:00 | miércoles: 9:00–14:00 | jueves: 9:00–14:00 | viernes: 9:00–14:00 | sábado: Cerrado | domingo: Cerrado
-Web: https://sitio.consorcio.cl/home

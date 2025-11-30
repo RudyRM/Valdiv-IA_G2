@@ -1,7 +1,0 @@
-Nombre: Carabineros de Chile
-Dirección: Av. Francia 2950, Subcomisaria Oscar Cristi Gallo, Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, police
-Rating: 
-Teléfono: (63) 221 3560
-Horario: 
-Web: 

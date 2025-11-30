@@ -1,7 +1,0 @@
-Nombre: Farmacia Los Ríos
-Dirección: Caupolicán 579, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, health, pharmacy, point_of_interest, store
-Rating: 5
-Teléfono: 
-Horario: lunes: 10:00–19:30 | martes: 10:00–19:30 | miércoles: 10:00–19:30 | jueves: 10:00–19:30 | viernes: 10:00–19:30 | sábado: 11:00–18:00 | domingo: Cerrado
-Web: https://www.facebook.com/profile.php?id=61578127796135

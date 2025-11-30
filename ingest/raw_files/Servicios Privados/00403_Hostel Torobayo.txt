@@ -1,7 +1,0 @@
-Nombre: Hostel Torobayo
-Dirección: Ruta T 340, 494, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, lodging, point_of_interest
-Rating: 4.7
-Teléfono: 9 7582 3095
-Horario: 
-Web: http://www.hosteltorobayo.cl/

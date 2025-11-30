@@ -1,7 +1,0 @@
-Nombre: Cajero Automático BancoEstado
-Dirección: 5101318 Valdivia, Los Ríos, Chile
-Tipo: atm, establishment, finance, point_of_interest
-Rating: 
-Teléfono: 
-Horario: 
-Web: 

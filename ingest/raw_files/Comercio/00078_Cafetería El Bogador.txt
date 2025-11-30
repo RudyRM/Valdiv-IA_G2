@@ -1,7 +1,0 @@
-Nombre: Cafetería El Bogador
-Dirección: Gral Lagos 1089, 5110693 Valdivia, Los Ríos, Chile
-Tipo: cafe, establishment, food, point_of_interest, store
-Rating: 4.8
-Teléfono: 9 7950 3557
-Horario: lunes: 7:30–19:30 | martes: 7:30–19:30 | miércoles: 7:30–19:30 | jueves: 7:30–19:30 | viernes: 7:30–18:30 | sábado: Cerrado | domingo: Cerrado
-Web: 

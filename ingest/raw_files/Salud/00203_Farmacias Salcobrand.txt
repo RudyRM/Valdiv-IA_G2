@@ -1,7 +1,0 @@
-Nombre: Farmacias Salcobrand
-Dirección: Avda. Circunvalación Sur S/N Esquina Sipson, Valdivia, Los Ríos, Chile
-Tipo: establishment, health, pharmacy, point_of_interest, store
-Rating: 4.3
-Teléfono: 600 360 6000
-Horario: lunes: 9:00–20:45 | martes: 9:00–20:45 | miércoles: 9:00–20:45 | jueves: 9:00–20:45 | viernes: 9:00–20:45 | sábado: 9:00–20:45 | domingo: 10:00–20:00
-Web: https://salcobrand.cl/?utm_campaign=ficha-google&utm_content=local-629&utm_medium=organic+search&utm_source=google-local

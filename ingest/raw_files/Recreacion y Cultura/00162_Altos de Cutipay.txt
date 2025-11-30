@@ -1,7 +1,0 @@
-Nombre: Altos de Cutipay
-Dirección: T-354, Km 3,7, Valdivia, Los Ríos, Chile
-Tipo: establishment, park, point_of_interest
-Rating: 5
-Teléfono: 9 9717 1251
-Horario: lunes: 9:00–20:00 | martes: 9:00–20:00 | miércoles: 9:00–20:00 | jueves: 9:00–20:00 | viernes: 9:00–20:00 | sábado: 9:00–20:00 | domingo: 9:00–20:00
-Web: 

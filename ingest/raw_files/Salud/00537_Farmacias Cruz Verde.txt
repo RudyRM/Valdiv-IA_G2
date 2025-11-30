@@ -1,7 +1,0 @@
-Nombre: Farmacias Cruz Verde
-Dirección: Av. Ramón Picarte 343, 5110498 Valdivia, Los Ríos, Chile
-Tipo: establishment, health, pharmacy, point_of_interest, store
-Rating: 4
-Teléfono: 800 802 800
-Horario: lunes: 10:00–23:00 | martes: 10:00–23:00 | miércoles: 10:00–23:00 | jueves: 10:00–23:00 | viernes: 10:00–23:00 | sábado: 10:00–23:00 | domingo: 10:00–22:00
-Web: https://www.cruzverde.cl/?utm_source=gbp&utm_medium=organic&utm_campaign=ficha_google&utm_content=977

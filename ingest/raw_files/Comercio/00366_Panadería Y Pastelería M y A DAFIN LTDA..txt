@@ -1,7 +1,0 @@
-Nombre: Panadería Y Pastelería M y A DAFIN LTDA.
-Dirección: San Luis 1010, 5090391 Valdivia, Los Ríos, Chile
-Tipo: bakery, establishment, food, point_of_interest, store
-Rating: 4.1
-Teléfono: (63) 220 2780
-Horario: lunes: 7:30–23:00 | martes: 7:30–23:00 | miércoles: 7:30–23:00 | jueves: 7:30–23:00 | viernes: 7:30–23:00 | sábado: 7:30–23:00 | domingo: 8:00–23:00
-Web: https://panaderia-y-pasteleria-m-y-a-dafin-ltda.negocio.site/?

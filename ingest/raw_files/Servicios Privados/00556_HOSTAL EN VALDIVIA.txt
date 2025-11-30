@@ -1,7 +1,0 @@
-Nombre: HOSTAL EN VALDIVIA
-Dirección: Cochrane 460, 5110707 Valdivia, Los Ríos, Chile
-Tipo: establishment, lodging, point_of_interest
-Rating: 3.7
-Teléfono: 9 7576 9474
-Horario: lunes: 17:00–21:00 | martes: 17:00–21:00 | miércoles: 17:00–21:00 | jueves: 17:00–21:00 | viernes: 17:00–20:00 | sábado: 17:00–21:00 | domingo: 17:00–21:00
-Web: http://www.hospedajevaldivia.cl/

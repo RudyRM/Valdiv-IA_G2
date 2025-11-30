@@ -1,7 +1,0 @@
-Nombre: Panaderia Lita
-Dirección: Av. Pedro Aguirre Cerda 244 A, 5110475 Valdivia, Los Ríos, Chile
-Tipo: bakery, establishment, food, point_of_interest, store
-Rating: 4.6
-Teléfono: 9 9307 1232
-Horario: lunes: 9:00–22:00 | martes: 9:00–22:00 | miércoles: 9:00–22:00 | jueves: 9:00–22:00 | viernes: 10:00–22:00 | sábado: 9:00–22:00 | domingo: 9:00–22:00
-Web: 

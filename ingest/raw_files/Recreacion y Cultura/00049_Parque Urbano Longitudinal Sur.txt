@@ -1,7 +1,0 @@
-Nombre: Parque Urbano Longitudinal Sur
-Dirección: Valdivia, Los Ríos, Chile
-Tipo: establishment, park, point_of_interest
-Rating: 
-Teléfono: 
-Horario: 
-Web: 

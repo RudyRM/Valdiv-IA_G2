@@ -1,7 +1,0 @@
-Nombre: Anwandter Y Nuss Ltda
-Dirección: Av. Ramón Picarte 519, Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, store
-Rating: 5
-Teléfono: (63) 221 1919
-Horario: lunes: 9:00–13:00, 15:00–18:45 | martes: 9:00–13:00, 15:00–18:45 | miércoles: 9:00–13:00, 15:00–18:45 | jueves: 9:00–13:00, 15:00–18:45 | viernes: 9:00–13:00, 15:00–18:45 | sábado: 9:00–13:45 | domingo: Cerrado
-Web: http://ferreteriasur.cl/

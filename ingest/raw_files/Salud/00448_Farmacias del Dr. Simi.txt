@@ -1,7 +1,0 @@
-Nombre: Farmacias del Dr. Simi
-Dirección: Caupolicán, 566 B, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, health, pharmacy, point_of_interest, store
-Rating: 4.7
-Teléfono: (2) 2871 7007
-Horario: lunes: 8:15–19:30 | martes: 8:30–19:30 | miércoles: 8:30–19:30 | jueves: 8:30–19:30 | viernes: 8:30–19:30 | sábado: 9:15–18:30 | domingo: 9:15–18:30
-Web: https://www.drsimi.cl/

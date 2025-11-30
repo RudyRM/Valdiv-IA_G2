@@ -1,7 +1,0 @@
-Nombre: Casa Chucao Valdivia
-Dirección: Rio Cruces 625, Villa, 5090000 Cayumapu, Valdivia, Los Ríos, Chile
-Tipo: bakery, cafe, establishment, food, lodging, meal_takeaway, point_of_interest, restaurant, store, travel_agency
-Rating: 5
-Teléfono: 9 9053 0662
-Horario: lunes: Cerrado | martes: 12:00–20:30 | miércoles: 12:00–20:30 | jueves: 12:00–20:30 | viernes: 12:00–20:30 | sábado: 12:00–20:30 | domingo: 12:00–20:30
-Web: 

@@ -1,9 +1,0 @@
-python-dotenv
-redis
-langchain
-langchain-openai
-langchain-redis
-langchain-text-splitters
-PyPDF2
-pytesseract
-Pillow

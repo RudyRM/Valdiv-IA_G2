@@ -1,7 +1,0 @@
-Nombre: Apart Hotel Terra Valdivia
-Dirección: Camilo Henríquez 716, 5110599 Valdivia, Los Ríos, Chile
-Tipo: establishment, lodging, point_of_interest
-Rating: 4.4
-Teléfono: 9 6159 4191
-Horario: 
-Web: https://www.booking.com/Share-hBmuph

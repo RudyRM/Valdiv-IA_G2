@@ -1,7 +1,0 @@
-Nombre: Valdivia
-Dirección: 5110424 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, transit_station
-Rating: 4.5
-Teléfono: 
-Horario: 
-Web: 

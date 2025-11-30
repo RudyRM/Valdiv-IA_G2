@@ -1,7 +1,0 @@
-Nombre: Hotel Nueve Ríos
-Dirección: Carlos Anwandter 619, 5110311 Valdivia, Los Ríos, Chile
-Tipo: establishment, lodging, point_of_interest
-Rating: 4.8
-Teléfono: 9 9224 5913
-Horario: lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Abierto 24 horas | domingo: Abierto 24 horas
-Web: http://www.hotelnueverios.cl/

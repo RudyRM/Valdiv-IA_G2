@@ -1,7 +1,0 @@
-Nombre: La Magnolia Dulceria
-Dirección: Ruta - T -350 n°1300, local 14, 5090000 Valdivia, Los Ríos, Chile
-Tipo: bakery, establishment, food, point_of_interest, store
-Rating: 5
-Teléfono: 9 8393 5209
-Horario: lunes: 11:00–8:00 | martes: 11:00–20:00 | miércoles: 11:00–20:00 | jueves: 11:00–20:00 | viernes: 11:00–20:00 | sábado: 11:00–20:00 | domingo: 11:00–16:00
-Web: https://www.lamagnoliadulceria.cl/

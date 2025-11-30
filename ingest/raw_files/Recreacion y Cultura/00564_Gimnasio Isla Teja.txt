@@ -1,7 +1,0 @@
-Nombre: Gimnasio Isla Teja
-Dirección: Los Laureles 339, 5110487 Valdivia, Los Ríos, Chile
-Tipo: establishment, gym, health, point_of_interest
-Rating: 5
-Teléfono: 9 6423 6676
-Horario: lunes: 6:30–22:00 | martes: 6:30–22:00 | miércoles: 6:30–22:00 | jueves: 6:30–22:00 | viernes: 6:30–22:00 | sábado: 9:00–17:00 | domingo: Cerrado
-Web: 

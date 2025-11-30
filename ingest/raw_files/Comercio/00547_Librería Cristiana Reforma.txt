@@ -1,7 +1,0 @@
-Nombre: Librería Cristiana Reforma
-Dirección: Puerto Aisén 222, 5090000 Valdivia, Los Ríos, Chile
-Tipo: book_store, establishment, point_of_interest, store
-Rating: 
-Teléfono: 9 4630 2341
-Horario: lunes: 9:00–17:00 | martes: 9:00–17:00 | miércoles: 9:00–17:00 | jueves: 9:00–17:00 | viernes: 9:00–17:00 | sábado: 9:00–17:00 | domingo: Cerrado
-Web: https://www.instagram.com/libreriareforma/

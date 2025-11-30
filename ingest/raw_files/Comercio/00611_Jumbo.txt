@@ -1,7 +1,0 @@
-Nombre: Jumbo
-Dirección: Errázuriz 1040, 5110671 Valdivia, Los Ríos, Chile
-Tipo: establishment, food, grocery_or_supermarket, point_of_interest, store, supermarket
-Rating: 4.4
-Teléfono: 600 400 3000
-Horario: lunes: 8:00–21:00 | martes: 8:00–21:00 | miércoles: 8:00–21:00 | jueves: 8:00–21:00 | viernes: 8:00–21:00 | sábado: 8:00–21:00 | domingo: 9:00–21:00
-Web: https://www.jumbo.cl/

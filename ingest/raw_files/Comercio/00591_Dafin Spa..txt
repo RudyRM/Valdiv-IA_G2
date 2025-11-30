@@ -1,7 +1,0 @@
-Nombre: Dafin Spa.
-Dirección: René Schneider 3131, 5090000 Valdivia, Los Ríos, Chile
-Tipo: bakery, establishment, food, point_of_interest, store
-Rating: 4.4
-Teléfono: 9 8639 7694
-Horario: lunes: 7:30–23:00 | martes: 7:30–23:00 | miércoles: 7:30–23:00 | jueves: 7:30–23:00 | viernes: 7:30–23:00 | sábado: 7:30–23:00 | domingo: 8:00–23:00
-Web: 

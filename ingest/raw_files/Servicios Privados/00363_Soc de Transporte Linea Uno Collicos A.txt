@@ -1,7 +1,0 @@
-Nombre: Soc de Transporte Linea Uno Collicos A
-Dirección: Calle Balmaceda, 5100045 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest
-Rating: 4.1
-Teléfono: (63) 221 1622
-Horario: 
-Web: 

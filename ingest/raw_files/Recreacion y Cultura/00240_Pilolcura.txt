@@ -1,7 +1,0 @@
-Nombre: Pilolcura
-Dirección: Pilolcura, Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, tourist_attraction
-Rating: 4.9
-Teléfono: 
-Horario: 
-Web: 

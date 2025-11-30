@@ -1,7 +1,0 @@
-Nombre: Estación Valdivia
-Dirección: Ecuador 2000, 5100288 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest
-Rating: 5
-Teléfono: 
-Horario: 
-Web: 

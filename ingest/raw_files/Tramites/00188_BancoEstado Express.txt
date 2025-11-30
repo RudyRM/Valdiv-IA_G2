@@ -1,7 +1,0 @@
-Nombre: BancoEstado Express
-Dirección: Av. Carlos Condell 301, 5111277 Valdivia, Los Ríos, Chile
-Tipo: bank, establishment, finance, point_of_interest
-Rating: 3.3
-Teléfono: 600 200 0011
-Horario: lunes: 8:00–19:00 | martes: 8:00–19:00 | miércoles: 8:00–19:00 | jueves: 8:00–19:00 | viernes: 8:00–19:00 | sábado: 9:00–14:00 | domingo: Cerrado
-Web: http://www.bancoestadoexpress.cl/

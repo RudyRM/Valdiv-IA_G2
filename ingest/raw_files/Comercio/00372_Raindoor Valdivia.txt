@@ -1,7 +1,0 @@
-Nombre: Raindoor Valdivia
-Dirección: Av. Ramón Picarte 422, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, shopping_mall
-Rating: 4.9
-Teléfono: 9 8547 8244
-Horario: lunes: 10:00–20:30 | martes: 10:00–20:30 | miércoles: 10:00–20:30 | jueves: 10:00–20:30 | viernes: 10:00–20:30 | sábado: 10:00–20:30 | domingo: 11:00–20:30
-Web: https://www.raindoor.cl/

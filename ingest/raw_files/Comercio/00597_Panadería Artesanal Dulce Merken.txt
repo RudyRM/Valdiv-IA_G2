@@ -1,7 +1,0 @@
-Nombre: Panadería Artesanal "Dulce Merken"
-Dirección: Phillipi 1024, 5110785 Valdivia, Los Ríos, Chile
-Tipo: bakery, establishment, food, point_of_interest, store
-Rating: 4.8
-Teléfono: 9 6824 3443
-Horario: lunes: 14:00–19:00 | martes: 14:00–19:00 | miércoles: 14:00–19:00 | jueves: 14:00–19:00 | viernes: 14:00–19:00 | sábado: Cerrado | domingo: Cerrado
-Web: 

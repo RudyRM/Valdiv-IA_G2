@@ -1,7 +1,0 @@
-Nombre: El Café Del Elfo
-Dirección: Pérez Rosales 651, Valdivia, Los Ríos, Chile
-Tipo: establishment, food, point_of_interest, restaurant
-Rating: 4.2
-Teléfono: 9 6762 6077
-Horario: lunes: 8:00–22:15 | martes: 8:00–22:15 | miércoles: 8:00–22:15 | jueves: 8:00–22:15 | viernes: 8:00–22:15 | sábado: 9:00–22:15 | domingo: 10:30–20:15
-Web: 

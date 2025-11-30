@@ -1,7 +1,0 @@
-Nombre: Cerveza Totem
-Dirección: EL RETIRO - Las Azaleas 2, LOTE 4, 5090000 Valdivia, Los Ríos, Chile
-Tipo: bar, establishment, food, point_of_interest, restaurant
-Rating: 4.7
-Teléfono: 9 9153 8589
-Horario: lunes: 14:00–21:00 | martes: 14:00–21:00 | miércoles: 14:00–21:00 | jueves: 14:00–21:00 | viernes: 14:00–21:00 | sábado: 14:00–21:00 | domingo: Cerrado
-Web: http://www.cervezatotem.cl/

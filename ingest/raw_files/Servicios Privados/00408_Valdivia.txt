@@ -1,7 +1,0 @@
-Nombre: Valdivia
-Dirección: Valdivia, Los Ríos, Chile
-Tipo: administrative_area_level_3, political
-Rating: 
-Teléfono: 
-Horario: 
-Web: 

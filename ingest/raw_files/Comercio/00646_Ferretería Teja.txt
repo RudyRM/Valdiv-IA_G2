@@ -1,7 +1,0 @@
-Nombre: Ferretería Teja
-Dirección: Los Laureles 355, 5110487 Valdivia, Los Ríos, Chile
-Tipo: establishment, hardware_store, point_of_interest, store
-Rating: 4.7
-Teléfono: 9 5964 9341
-Horario: lunes: 8:30–19:00 | martes: 8:30–19:00 | miércoles: 8:30–19:00 | jueves: 8:30–19:00 | viernes: 8:30–19:00 | sábado: 9:00–18:30 | domingo: Cerrado
-Web: https://www.ferreteriateja.cl/

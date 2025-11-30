@@ -1,7 +1,0 @@
-Nombre: Cafe Vienes
-Dirección: Av. Ramón Picarte # 2002, 5100353 Valdivia, Los Ríos, Chile
-Tipo: establishment, food, point_of_interest, restaurant
-Rating: 4.3
-Teléfono: (63) 238 5286
-Horario: lunes: 11:30–1:00 | martes: 11:30–1:00 | miércoles: 11:30–1:00 | jueves: 11:30–1:00 | viernes: 11:00–3:00 | sábado: 11:30–3:00 | domingo: 11:30–3:00
-Web: 

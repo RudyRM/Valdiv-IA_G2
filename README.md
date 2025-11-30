@@ -1,61 +1,154 @@
-# Valdiv_IA 🚀
+# 🧠 Proyecto: Valdiv-IA
 
-Este proyecto consta de **tres componentes principales**:  
-1. **Frontend** (`frontend/client`) - Construido con Vite + React.  
-2. **Backend** (`backend`) - Implementado en Node.js.  
-3. **Bases de Datos** (`databases`) - Orquestadas mediante Docker Compose.  
-
----
-
-## 📦 Prerrequisitos
-
-Asegúrate de tener instalados los siguientes recursos en tu máquina:  
-
-- [Node.js](https://nodejs.org/) v16+  
-- [npm](https://www.npmjs.com/) v8+  
-- [Docker](https://www.docker.com/) y [Docker Compose](https://docs.docker.com/compose/)  
+**Descripción:**  
+Valdiv-IA es un chatbot diseñado para la ciudad de **Valdivia, Chile**, que permite encontrar lugares, servicios y puntos de interés mediante lenguaje natural.  
+El sistema está compuesto por un **frontend (cliente web)** y un **backend (API REST)**, integrados para ofrecer una experiencia fluida y responsiva.  
 
 ---
 
-## ⚙️ Instalación y ejecución
+## ⚙️ Requisitos previos
 
-### 1. Frontend
+Antes de comenzar, asegúrate de tener instalados los siguientes componentes:
+
+| Herramienta | Versión recomendada | Comando para verificar | Descripción |
+|--------------|--------------------|-------------------------|--------------|
+| **Node.js** | >= 18.x (LTS) | `node -v` | Entorno de ejecución JavaScript requerido por backend y herramientas del frontend. |
+| **npm** | >= 9.x | `npm -v` | Gestor de paquetes de Node.js usado para instalar dependencias y ejecutar scripts. |
+| **Git** | >= 2.x | `git --version` | Sistema de control de versiones necesario para clonar y administrar el repositorio. |
+| **Docker** | Latest | `docker --version` | Permite crear contenedores aislados para ejecutar backend y frontend. |
+| **Docker Compose** | Latest | `docker compose version` | Orquestador de contenedores que facilita la ejecución simultánea del backend y frontend. |
+
+
+---
+
+## 🧩 Clonación del repositorio
+
+```bash
+git clone https://github.com/Valdiv-IA-UACH/Valdiv-IA
+cd Valdiv-IA
+```
+
+---
+
+## 🖥️ Frontend (Cliente)
+
+El frontend está construido con **Vite + React + TypeScript**.
+
+### 1. Ingresar al directorio del cliente
 ```bash
 cd frontend/client
-npm install
-npm run dev
-Por defecto corre en: http://localhost:5173/
 ```
 
-2. Backend
+### 2. Configurar variables de entorno
+Renombra el archivo de ejemplo:
 ```bash
-Copy code
-cd backend
+mv .env.example .env
+```
+
+### 3. Instalar dependencias
+```bash
 npm install
+```
+
+### 4. Iniciar el entorno de desarrollo
+```bash
+npm run dev
+```
+
+El servidor se levantará en:
+```
+http://localhost:5173/
+```
+
+Para exponerlo en red local:
+```bash
+npm run dev -- --host
+```
+
+---
+
+## ⚙️ Backend (Servidor)
+
+El backend es un **API REST** desarrollado en **Node.js + Express**, con configuración de entorno mediante `.env`.
+
+### 1. Volver al directorio raíz
+```bash
+cd ../..
+```
+
+### 2. Entrar al backend
+```bash
+cd backend
+```
+
+### 3. Configurar variables de entorno
+```bash
+mv .env.example .env
+```
+
+> ⚠️ Edita el archivo `.env` si tienes un token para utilizar la api de chatgpt.
+
+### 4. Instalar dependencias
+```bash
+npm install
+```
+
+### 5. Ejecutar el servidor
+```bash
 npm run start
 ```
-Por defecto corre en: http://localhost:3000/
 
-3. Base de Datos
-```bash
-Copy code
-cd databases
-docker-compose up -d --build
-Esto levantará los contenedores de las bases de datos necesarios para el proyecto.
+El backend quedará disponible en:
+```
+http://localhost:4005
 ```
 
-🛠️ Flujo de Desarrollo
-- Levantar la base de datos con Docker.
+---
 
-- Iniciar el backend.
+## 🐳 Ejecución con Docker
 
-- Ejecutar el frontend.
+Para levantar el entorno completo con contenedores:
 
-📂 Estructura del Proyecto
+### 1. Desde la raíz del proyecto:
 ```bash
-.
-├── frontend/
-│   └── client/        # Vite + React (interfaz de usuario)
-├── backend/           # Node.js (API REST/servicios)
-└── databases/         # Docker Compose (bases de datos)
+cd Valdiv-IA
+```
+
+### 2. Construir y ejecutar los servicios:
+```bash
+docker compose up -d
+```
+
+Esto iniciará:
+- **valdiv-ia-frontend** → puerto 3005  
+- **valdiv-ia-backend** → puerto 4005  
+- **valdiv-ia-redis** → puerto 6379  
+- **valdiv-ia-mongo** → puerto 27017  
+- **valdiv-ia-postgres** → puerto 5432  
+- **valdiv-ia-context-server-1** → puerto 8001
+
+### 3. Iniciar whatsapp:
+
+```bash
+cd Valdiv-IA/whatsapp/
+docker compose up -d
+```
+
+Esto iniciará:
+- **valdiv-ia-whatsapp-bot**
+
+Ahora deberá escanear el qr que aparecerá en su terminal con la aplicación de whatsapp para servir de chatbot con su número telefónico.
+
+```bash
+docker logs valdiv-ia-whatsapp-bot
+```
+
+Verifica los contenedores en ejecución:
+```bash
+docker ps
+```
+
+Para detenerlos:
+```bash
+docker compose down -v
 ```

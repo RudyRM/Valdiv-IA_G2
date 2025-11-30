@@ -1,7 +1,0 @@
-Nombre: CMR Falabella Valdivia
-Dirección: Arauco 561, Piso2, 5110640 Valdivia, Los Ríos, Chile
-Tipo: establishment, finance, point_of_interest
-Rating: 1.4
-Teléfono: 600 390 6000
-Horario: 
-Web: https://www.bancofalabella.cl/

@@ -1,7 +1,0 @@
-Nombre: El Growler
-Dirección: Saelzer 41, 5110208 Valdivia, Los Ríos, Chile
-Tipo: bar, establishment, food, point_of_interest, restaurant
-Rating: 4.6
-Teléfono: 
-Horario: lunes: 16:00–23:00 | martes: 16:00–23:00 | miércoles: 16:00–23:00 | jueves: 16:00–23:00 | viernes: 13:00–0:30 | sábado: 13:00–0:30 | domingo: 14:00–21:30
-Web: 

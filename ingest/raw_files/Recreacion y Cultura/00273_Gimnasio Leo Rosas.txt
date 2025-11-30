@@ -1,7 +1,0 @@
-Nombre: Gimnasio Leo Rosas
-Dirección: Av. Ramón Picarte 829, 5110605 Valdivia, Los Ríos, Chile
-Tipo: establishment, gym, health, point_of_interest
-Rating: 4.5
-Teléfono: 
-Horario: 
-Web: 

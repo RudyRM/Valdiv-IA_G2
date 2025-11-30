@@ -1,7 +1,0 @@
-Nombre: Puerto Canelos
-Dirección: O'Higgins 160, 5110225 Valdivia, Los Ríos, Chile
-Tipo: bar, establishment, food, point_of_interest, restaurant
-Rating: 4.3
-Teléfono: 9 6229 2119
-Horario: lunes: Cerrado | martes: Cerrado | miércoles: 12:30–15:30, 19:00–22:45 | jueves: 12:30–15:30, 19:00–22:45 | viernes: 12:30–15:30, 19:00–22:45 | sábado: 13:00–15:30, 19:00–22:45 | domingo: 13:00–16:30
-Web: 

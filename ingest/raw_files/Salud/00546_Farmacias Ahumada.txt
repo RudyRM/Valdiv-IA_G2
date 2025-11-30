@@ -1,7 +1,0 @@
-Nombre: Farmacias Ahumada
-Dirección: Av. Ramón Picarte 422, local 1, nivel -1, 5110501 Valdivia, Los Ríos, Chile
-Tipo: establishment, health, pharmacy, point_of_interest, store
-Rating: 3.7
-Teléfono: 600 222 4000
-Horario: lunes: 10:00–20:00 | martes: 10:00–20:00 | miércoles: 10:00–20:00 | jueves: 10:00–20:00 | viernes: 10:00–20:00 | sábado: 10:00–20:00 | domingo: 11:00–20:00
-Web: https://www.farmaciasahumada.cl/

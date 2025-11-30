@@ -1,7 +1,0 @@
-Nombre: Clínica Santa Marta
-Dirección: Av. Ramón Picarte 427, 5110501 Valdivia, Los Ríos, Chile
-Tipo: establishment, health, point_of_interest
-Rating: 3
-Teléfono: 9 9162 9294
-Horario: lunes: 10:00–19:00 | martes: 10:00–19:00 | miércoles: 10:00–19:00 | jueves: 10:00–19:00 | viernes: 10:00–19:00 | sábado: Cerrado | domingo: Cerrado
-Web: 

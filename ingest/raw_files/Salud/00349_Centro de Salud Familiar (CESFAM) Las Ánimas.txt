@@ -1,7 +1,0 @@
-Nombre: Centro de Salud Familiar (CESFAM) Las Ánimas
-Dirección: Sedeño 250, Valdivia, Los Ríos, Chile
-Tipo: establishment, health, hospital, point_of_interest
-Rating: 2.9
-Teléfono: (63) 246 5405
-Horario: lunes: 7:30–24:00 | martes: 7:30–24:00 | miércoles: 7:30–24:00 | jueves: 7:30–24:00 | viernes: 7:30–24:00 | sábado: 8:30–24:00 | domingo: 8:30–24:00
-Web: 

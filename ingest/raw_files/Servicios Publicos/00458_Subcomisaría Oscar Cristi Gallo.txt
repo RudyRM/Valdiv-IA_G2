@@ -1,7 +1,0 @@
-Nombre: Subcomisaría Oscar Cristi Gallo
-Dirección: Av. Francia 2950, Subcomisaria Oscar Cristi Gallo, Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, police
-Rating: 
-Teléfono: 
-Horario: lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Abierto 24 horas | domingo: Abierto 24 horas
-Web: http://www.carabineros.cl/

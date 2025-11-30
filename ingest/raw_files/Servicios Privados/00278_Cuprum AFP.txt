@@ -1,7 +1,0 @@
-Nombre: Cuprum AFP
-Dirección: Caupolicán 202, 5110280 Valdivia, Los Ríos, Chile
-Tipo: establishment, finance, local_government_office, point_of_interest
-Rating: 5
-Teléfono: 600 228 7786
-Horario: lunes: 9:00–18:00 | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 9:00–14:00 | sábado: Cerrado | domingo: Cerrado
-Web: https://www6.cuprum.cl/

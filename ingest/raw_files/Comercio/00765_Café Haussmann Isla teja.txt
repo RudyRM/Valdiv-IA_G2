@@ -1,7 +1,0 @@
-Nombre: Café Haussmann Isla teja
-Dirección: Av. Los Robles 202, 5110219 Valdivia, Los Ríos, Chile
-Tipo: establishment, food, point_of_interest, restaurant
-Rating: 4.2
-Teléfono: (63) 222 2100
-Horario: lunes: 12:00–24:00 | martes: 12:00–24:00 | miércoles: 12:00–24:00 | jueves: 12:00–24:00 | viernes: 12:00–24:00 | sábado: 11:00–24:00 | domingo: 13:00–19:00
-Web: 

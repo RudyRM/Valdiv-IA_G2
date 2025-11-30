@@ -1,7 +1,0 @@
-Nombre: Futbol 5 Indoor Valdivia
-Dirección: R Picarte 3594, 5101289 Valdivia, Los Ríos, Chile
-Tipo: establishment, gym, health, point_of_interest
-Rating: 3.7
-Teléfono: 9 9585 3647
-Horario: 
-Web: 

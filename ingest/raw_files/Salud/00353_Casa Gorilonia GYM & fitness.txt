@@ -1,7 +1,0 @@
-Nombre: Casa Gorilonia GYM & fitness
-Dirección: Pádel las Marías, 5110182 Valdivia, Los Ríos, Chile
-Tipo: establishment, gym, health, point_of_interest
-Rating: 5
-Teléfono: 9 3693 5570
-Horario: lunes: 7:00–10:00 | martes: 7:00–22:00 | miércoles: 7:00–22:00 | jueves: 7:00–22:00 | viernes: 7:00–21:00 | sábado: Cerrado | domingo: Cerrado
-Web: https://instagram.com/casa.gorilonia

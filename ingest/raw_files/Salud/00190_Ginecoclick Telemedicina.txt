@@ -1,7 +1,0 @@
-Nombre: Ginecoclick Telemedicina
-Dirección: Beauchef 683, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, health, point_of_interest
-Rating: 
-Teléfono: (63) 221 4778
-Horario: lunes: 9:00–20:00 | martes: 9:00–20:30 | miércoles: 9:00–20:30 | jueves: 9:00–20:30 | viernes: 9:00–20:30 | sábado: Cerrado | domingo: Cerrado
-Web: https://www.ginecoclick.cl/

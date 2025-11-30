@@ -1,7 +1,0 @@
-Nombre: MCT Valdivia
-Dirección: Av. Ramón Picarte 3981, 5101596 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest
-Rating: 4
-Teléfono: (63) 234 7373
-Horario: lunes: 8:15–18:00 | martes: 8:15–18:00 | miércoles: 8:15–18:00 | jueves: 8:15–18:00 | viernes: 8:15–18:00 | sábado: 8:15–13:00 | domingo: Cerrado
-Web: https://www.mct.cl/

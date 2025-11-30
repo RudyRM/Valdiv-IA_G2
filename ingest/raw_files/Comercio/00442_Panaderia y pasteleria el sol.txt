@@ -1,7 +1,0 @@
-Nombre: Panaderia y pasteleria el sol
-Dirección: Gabriela Mistral 571, 5101472 Valdivia, Los Ríos, Chile
-Tipo: bakery, establishment, food, point_of_interest, store
-Rating: 4.6
-Teléfono: 9 8864 0289
-Horario: lunes: 7:30–23:00 | martes: 7:00–23:00 | miércoles: 7:00–23:00 | jueves: 7:00–23:00 | viernes: 7:00–23:00 | sábado: 7:00–23:00 | domingo: 7:00–23:00
-Web: https://instagram.com/panaderiaelsol.valdivia?igshid=YmMyMTA2M2Y=

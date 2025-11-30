@@ -1,7 +1,0 @@
-Nombre: Bosque Humedal
-Dirección: Valdivia, Los Ríos, Chile
-Tipo: establishment, park, point_of_interest
-Rating: 4.1
-Teléfono: 
-Horario: 
-Web: 

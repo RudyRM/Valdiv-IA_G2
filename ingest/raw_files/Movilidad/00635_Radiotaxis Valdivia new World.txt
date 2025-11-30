@@ -1,7 +1,0 @@
-Nombre: Radiotaxis Valdivia new World
-Dirección: Amargos 108, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest
-Rating: 3.5
-Teléfono: (63) 223 0023
-Horario: 
-Web: 

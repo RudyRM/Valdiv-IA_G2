@@ -1,7 +1,0 @@
-Nombre: Bungeefit
-Dirección: Av. Pedro Aguirre Cerda 05, Valdivia, Los Ríos, Chile
-Tipo: establishment, gym, health, point_of_interest
-Rating: 5
-Teléfono: 9 8782 2647
-Horario: lunes: Cerrado | martes: Cerrado | miércoles: Cerrado | jueves: Cerrado | viernes: Cerrado | sábado: 16:00–19:00 | domingo: 16:00–19:00
-Web: https://www.instagram.com/bungeefitvaldivia?igsh=MWpqYmh1Ynd6anVjeg==

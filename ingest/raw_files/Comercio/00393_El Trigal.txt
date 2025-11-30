@@ -1,7 +1,0 @@
-Nombre: El Trigal
-Dirección: General Montecinos 2880-B, Valdivia, Los Ríos, Chile
-Tipo: bakery, establishment, food, point_of_interest, store
-Rating: 4.4
-Teléfono: 
-Horario: lunes: 8:00–22:00 | martes: 8:00–22:00 | miércoles: 8:00–22:00 | jueves: 8:00–22:00 | viernes: 8:00–22:00 | sábado: 8:00–22:00 | domingo: 8:00–22:00
-Web: 

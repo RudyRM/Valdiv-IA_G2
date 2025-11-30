@@ -1,7 +1,0 @@
-Nombre: Rent a Car - MITTA
-Dirección: Aeropuerto Valdivia, San José de Mariquina, Mariquina, Los Ríos, Chile
-Tipo: car_rental, establishment, point_of_interest
-Rating: 3.4
-Teléfono: (63) 227 2273
-Horario: lunes: 11:00–17:00 | martes: Cerrado | miércoles: Cerrado | jueves: Cerrado | viernes: 11:00–17:00 | sábado: 11:00–17:00 | domingo: 11:00–17:00
-Web: https://www.mitta.cl/sucursales/

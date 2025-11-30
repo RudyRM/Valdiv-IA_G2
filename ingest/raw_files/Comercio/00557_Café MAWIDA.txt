@@ -1,7 +1,0 @@
-Nombre: Café MAWIDA
-Dirección: Errázuriz 2169B, 5090000 Valdivia, Los Ríos, Chile
-Tipo: cafe, establishment, food, point_of_interest, store
-Rating: 5
-Teléfono: 
-Horario: lunes: 7:30–21:00 | martes: 7:30–21:00 | miércoles: 7:30–21:00 | jueves: 7:30–21:00 | viernes: 9:00–14:30 | sábado: Cerrado | domingo: 7:30–21:00
-Web: 

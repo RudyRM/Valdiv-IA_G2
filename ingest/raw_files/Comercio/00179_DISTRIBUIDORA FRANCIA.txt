@@ -1,7 +1,0 @@
-Nombre: DISTRIBUIDORA FRANCIA
-Dirección: Barros Arana 538, 5110885 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, store
-Rating: 4.6
-Teléfono: 9 9884 1184
-Horario: lunes: 9:00–13:00, 15:00–18:00 | martes: 9:00–13:00, 15:00–18:00 | miércoles: 9:00–13:00, 15:00–18:00 | jueves: 9:00–13:00, 15:00–18:00 | viernes: 9:00–13:00, 15:00–18:00 | sábado: 10:00–13:00 | domingo: Cerrado
-Web: http://www.franciavaldivia.cl/

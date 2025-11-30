@@ -1,7 +1,0 @@
-Nombre: La Casa Toesca Valdivia
-Dirección: Toesca 6, 5100358 Valdivia, Los Ríos, Chile
-Tipo: establishment, lodging, point_of_interest
-Rating: 4.7
-Teléfono: 9 6873 3414
-Horario: lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Abierto 24 horas | domingo: Abierto 24 horas
-Web: 

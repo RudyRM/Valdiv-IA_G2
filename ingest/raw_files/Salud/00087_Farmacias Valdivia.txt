@@ -1,7 +1,0 @@
-Nombre: Farmacias Valdivia
-Dirección: Av. Irarrázaval 70, Ñuñoa, Región Metropolitana, Chile
-Tipo: establishment, health, pharmacy, point_of_interest, store
-Rating: 4.2
-Teléfono: 9 3927 4477
-Horario: lunes: 8:00–22:00 | martes: 8:00–22:00 | miércoles: 8:00–22:00 | jueves: 8:00–22:00 | viernes: 8:00–22:00 | sábado: 9:00–22:00 | domingo: 9:00–19:00
-Web: https://www.farmaciasvaldivia.cl/

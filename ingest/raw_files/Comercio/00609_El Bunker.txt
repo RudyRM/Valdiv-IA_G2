@@ -1,7 +1,0 @@
-Nombre: El Bunker
-Dirección: Av. Los Robles 1345, 5090000 Valdivia, Los Ríos, Chile
-Tipo: bar, establishment, food, point_of_interest, restaurant
-Rating: 4.2
-Teléfono: 9 7868 5929
-Horario: lunes: 13:00–1:30 | martes: 13:00–1:30 | miércoles: 13:00–1:30 | jueves: 13:00–1:30 | viernes: 13:00–1:30 | sábado: 13:00–1:30 | domingo: 13:00–1:30
-Web: https://www.instagram.com/elbunkercl?igsh=MzlkZzlxdXhyYjZh

@@ -1,7 +1,0 @@
-Nombre: Magia mar
-Dirección: Yungay, Valdivia, Los Ríos, Chile
-Tipo: establishment, food, point_of_interest, restaurant
-Rating: 4.5
-Teléfono: 9 5637 5375
-Horario: lunes: 10:00–18:00 | martes: 10:00–18:00 | miércoles: 10:00–18:00 | jueves: 10:00–18:00 | viernes: 10:00–18:00 | sábado: 10:00–18:00 | domingo: 10:00–18:00
-Web: 

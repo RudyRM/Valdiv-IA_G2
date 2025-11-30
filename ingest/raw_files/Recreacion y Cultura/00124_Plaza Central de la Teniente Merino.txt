@@ -1,7 +1,0 @@
-Nombre: Plaza Central de la Teniente Merino
-Dirección: Valle Hondo 2831, 5101228 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, tourist_attraction
-Rating: 4.8
-Teléfono: 
-Horario: 
-Web: 

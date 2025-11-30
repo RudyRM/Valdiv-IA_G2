@@ -1,7 +1,0 @@
-Nombre: CLUB IBIZA VALDIVIA
-Dirección: Camilo Henríquez 372, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, night_club, point_of_interest
-Rating: 4.7
-Teléfono: 
-Horario: lunes: Cerrado | martes: Cerrado | miércoles: 23:00–4:30 | jueves: 23:00–4:00 | viernes: 23:00–5:00 | sábado: 23:00–5:00 | domingo: 23:00–4:00
-Web: 

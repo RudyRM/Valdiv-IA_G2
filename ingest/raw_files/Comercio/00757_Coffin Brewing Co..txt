@@ -1,7 +1,0 @@
-Nombre: Coffin Brewing Co.
-Dirección: Coronel Santiago Bueras 1090, 5111149 Valdivia, Los Ríos, Chile
-Tipo: bar, establishment, food, point_of_interest, restaurant
-Rating: 4.9
-Teléfono: 
-Horario: lunes: 10:00–22:00 | martes: 10:00–22:00 | miércoles: 10:00–22:00 | jueves: 10:00–22:00 | viernes: 10:00–22:00 | sábado: 10:00–22:00 | domingo: 10:00–22:00
-Web: 

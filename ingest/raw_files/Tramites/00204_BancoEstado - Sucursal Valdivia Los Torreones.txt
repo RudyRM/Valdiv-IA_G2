@@ -1,7 +1,0 @@
-Nombre: BancoEstado - Sucursal Valdivia Los Torreones
-Dirección: Av. Ramón Picarte 1920, 5100247 Valdivia, Los Ríos, Chile
-Tipo: bank, establishment, finance, point_of_interest
-Rating: 4
-Teléfono: 600 200 7000
-Horario: lunes: 9:00–14:00 | martes: 9:00–14:00 | miércoles: 9:00–14:00 | jueves: 9:00–14:00 | viernes: 9:00–14:00 | sábado: Cerrado | domingo: Cerrado
-Web: http://www.bancoestado.cl/

@@ -1,7 +1,0 @@
-Nombre: Café Palace
-Dirección: Pérez Rosales 580, Valdivia, Los Ríos, Chile
-Tipo: establishment, food, point_of_interest, restaurant
-Rating: 4
-Teléfono: (63) 221 3539
-Horario: lunes: 8:00–24:00 | martes: 8:00–1:00 | miércoles: 8:00–2:00 | jueves: 8:00–4:00 | viernes: 8:00–4:00 | sábado: 9:00–4:00 | domingo: 9:00–1:00
-Web: 

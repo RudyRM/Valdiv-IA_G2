@@ -1,7 +1,0 @@
-Nombre: Farmacia vecina
-Dirección: Av. Juan Mackenna 1247, 5310615 Osorno, Los Lagos, Chile
-Tipo: establishment, health, pharmacy, point_of_interest, store
-Rating: 4.3
-Teléfono: 
-Horario: lunes: 9:00–17:45 | martes: 9:00–17:45 | miércoles: 9:00–17:45 | jueves: 9:00–17:45 | viernes: 9:00–16:45 | sábado: 10:00–13:00 | domingo: Cerrado
-Web: http://www.imo.cl/sitios/cp/farmacia/

@@ -1,7 +1,0 @@
-Nombre: Ferretería Casa Blanca
-Dirección: Av. Pedro Aguirre Cerda 1261, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, hardware_store, point_of_interest, store
-Rating: 4.7
-Teléfono: 9 3694 6520
-Horario: lunes: 9:00–18:00 | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 9:00–18:00 | sábado: 9:00–14:00 | domingo: Cerrado
-Web: https://sites.google.com/view/ferreteriacasablanca/inicio

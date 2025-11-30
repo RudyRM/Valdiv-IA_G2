@@ -1,7 +1,0 @@
-Nombre: Cajero automático Banco BCI
-Dirección: Las Encinas 111, 5110238 Valdivia, Los Ríos, Chile
-Tipo: atm, establishment, finance, point_of_interest
-Rating: 1
-Teléfono: 
-Horario: 
-Web: 

@@ -1,7 +1,0 @@
-Nombre: Parque Saval
-Dirección: Parque Saval 1, Valdivia, Los Ríos, Chile
-Tipo: establishment, park, point_of_interest
-Rating: 4.7
-Teléfono: (63) 222 0460
-Horario: lunes: 8:00–18:00 | martes: 8:00–18:00 | miércoles: 8:00–18:00 | jueves: 8:00–18:00 | viernes: 8:00–18:00 | sábado: 8:00–18:00 | domingo: 8:00–18:00
-Web: 

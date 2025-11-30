@@ -1,7 +1,0 @@
-Nombre: Ferreteria Aysen
-Dirección: Av. Alemania 1, 5110507 Valdivia, Los Ríos, Chile
-Tipo: establishment, food, point_of_interest
-Rating: 5
-Teléfono: 9 9835 9091
-Horario: lunes: 9:00–17:00 | martes: 9:00–17:00 | miércoles: 9:00–17:00 | jueves: 9:00–17:00 | viernes: 9:00–17:00 | sábado: Cerrado | domingo: Cerrado
-Web: https://www.importacionesaysen.cl/

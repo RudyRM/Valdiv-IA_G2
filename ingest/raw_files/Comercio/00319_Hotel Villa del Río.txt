@@ -1,7 +1,0 @@
-Nombre: Hotel Villa del Río
-Dirección: Av. España 1025, 5110067 Valdivia, Los Ríos, Chile
-Tipo: bar, establishment, food, lodging, point_of_interest, restaurant
-Rating: 4.4
-Teléfono: (63) 221 6293
-Horario: lunes: 6:00–1:00 | martes: 6:00–1:00 | miércoles: 6:00–1:00 | jueves: 6:00–1:00 | viernes: 6:00–1:00 | sábado: 6:00–1:00 | domingo: 6:00–1:00
-Web: https://villadelrio.paxer.com/reservacion#property-information

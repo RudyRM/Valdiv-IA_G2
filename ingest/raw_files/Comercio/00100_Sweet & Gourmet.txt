@@ -1,7 +1,0 @@
-Nombre: Sweet & Gourmet
-Dirección: Los Laureles 80, Valdivia, Los Ríos, Chile
-Tipo: cafe, establishment, food, point_of_interest
-Rating: 4.5
-Teléfono: (63) 262 4788
-Horario: lunes: 10:00–20:00 | martes: 10:00–20:00 | miércoles: 10:00–20:00 | jueves: 10:00–20:00 | viernes: 10:00–20:00 | sábado: 10:30–19:30 | domingo: 10:30–19:30
-Web: https://www.sweetandgourmet.cl/

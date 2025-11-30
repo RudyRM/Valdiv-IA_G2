@@ -1,7 +1,0 @@
-Nombre: La Mechada Real
-Dirección: Esquina, Yerbas Buenas - Pérez Rosales 207, 5110696 Valdivia, Los Ríos, Chile
-Tipo: establishment, food, point_of_interest, restaurant
-Rating: 4.6
-Teléfono: 9 2090 0014
-Horario: lunes: 9:00–22:00 | martes: 9:00–22:00 | miércoles: 9:00–22:00 | jueves: 9:00–22:00 | viernes: 9:00–22:00 | sábado: 12:30–22:00 | domingo: 12:30–22:00
-Web: http://www.lamechadareal.cl/

@@ -1,7 +1,0 @@
-Nombre: Chevrolet Salfa Sur Valdivia
-Dirección: Av. Ramón Picarte 2225, 5090049 Valdivia, Los Ríos, Chile
-Tipo: car_rental, establishment, point_of_interest, store
-Rating: 4.2
-Teléfono: (63) 223 0301
-Horario: lunes: 8:30–13:30, 15:30–18:30 | martes: 8:30–13:30, 15:30–18:30 | miércoles: 8:30–13:30, 15:30–18:30 | jueves: 8:30–13:30, 15:30–18:30 | viernes: 8:30–13:30, 15:30–18:30 | sábado: 9:15–13:00 | domingo: Cerrado
-Web: http://www.salfasur.cl/

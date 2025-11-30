@@ -1,7 +1,0 @@
-Nombre: Radio Taxis
-Dirección: Paula Jaraquemada, Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest
-Rating: 2.4
-Teléfono: (63) 221 3000
-Horario: 
-Web: 

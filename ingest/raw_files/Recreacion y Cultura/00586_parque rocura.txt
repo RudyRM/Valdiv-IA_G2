@@ -1,7 +1,0 @@
-Nombre: parque rocura
-Dirección: Cayumapu 700, 5110137 Valdivia, Los Ríos, Chile
-Tipo: establishment, park, point_of_interest
-Rating: 5
-Teléfono: 
-Horario: lunes: 8:30–21:00 | martes: 8:30–21:00 | miércoles: 8:30–21:00 | jueves: 8:30–21:00 | viernes: 8:30–21:00 | sábado: 8:30–21:00 | domingo: 8:30–21:00
-Web: https://www.instagram.com/amigosdelparquerocuramasisa/

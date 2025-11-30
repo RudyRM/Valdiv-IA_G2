@@ -4,12 +4,8 @@ services:
     container_name: valdiv-ia-backend
     ports:
       - "4005:4005"
-    env_file:
-      - ./backend/.env
-    depends_on:
-      - mongo
-      - redis
-      - context-server
+    environment:
+      - NODE_ENV=production
     restart: always
     networks:
       - red_taller_software
@@ -19,86 +15,11 @@ services:
     container_name: valdiv-ia-frontend
     ports:
       - "3005:80"
-    depends_on:
-      - backend
-    env_file:
-      - ./frontend/client/.env
+    environment:
+      - NODE_ENV=production
     restart: always
     networks:
       - red_taller_software
-
-  mongo:
-    image: mongo:6
-    container_name: valdiv-ia-mongo
-    ports:
-      - "27017:27017"
-    env_file:
-      - ./databases/historial/.env
-    volumes:
-      - mongo_data:/data/db
-      - ./databases/historial/mongo-init/init.sql:/docker-entrypoint-initdb.d/init.sql
-    restart: always
-    networks:
-      - red_taller_software
-
-  postgres:
-    image: postgres:15
-    container_name: valdiv-ia-postgres
-    env_file:
-      - ./databases/historial/.env
-    ports:
-      - "5432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-      - ./databases/historial/postgres-init/init.sql:/docker-entrypoint-initdb.d/init.sql
-    restart: always
-    networks:
-      - red_taller_software
-
-  redis:
-    image: redis/redis-stack:latest
-    container_name: valdiv-ia-redis
-    ports:
-      - "6379:6379"
-      - "8002:8001"   # ← Redis Insight ahora accesible en localhost:8002
-    volumes:
-      - ./databases/redis_data:/data
-    restart: unless-stopped
-    networks:
-      - red_taller_software
-
-  context-server:
-    build:
-      context: ./backend/src/services/
-    ports:
-      - "8001:8001"
-    env_file:
-      - ./backend/.env
-    depends_on:
-      - redis
-    networks:
-      - red_taller_software
-
-  ingest_redis:
-    build: ./ingest
-    container_name: ingest_redis
-    working_dir: /app
-    volumes:
-      - ./ingest:/app
-    env_file:
-      - ./ingest/.env 
-    networks:
-      - red_taller_software
-    command: ["sleep", "infinity"]
-    restart: "no"
-    profiles: ["manual"]
-
-volumes:
-  mongo_data:
-  postgres_data:
-  redis_data:
-    external: true  # 🔹 evita que se borre con `down -v`
-
 
 networks:
   red_taller_software:

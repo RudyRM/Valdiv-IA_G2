@@ -1,7 +1,0 @@
-Nombre: Cafe Cotidiano
-Dirección: Arauco 280, 5110538 Valdivia, Los Ríos, Chile
-Tipo: cafe, establishment, food, meal_delivery, meal_takeaway, point_of_interest, restaurant, store
-Rating: 4.6
-Teléfono: (63) 220 0697
-Horario: lunes: 8:30–21:30 | martes: 8:30–21:30 | miércoles: 8:30–21:30 | jueves: 8:30–21:30 | viernes: 8:30–21:30 | sábado: 10:30–15:00 | domingo: Cerrado
-Web: http://www.facebook.com/coffeehousevaldivia

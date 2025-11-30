@@ -1,31 +1,20 @@
-# backend/Dockerfile
-FROM node:20-bullseye
+# 1. Usa una imagen base ligera
+FROM node:20-alpine AS build
 
-# SO deps: ffmpeg + python + libsndfile para soundfile
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    ffmpeg python3 python3-pip libsndfile1 ca-certificates \
- && rm -rf /var/lib/apt/lists/*
-
+# 2. Crea el directorio de trabajo
 WORKDIR /app
 
-# Dependencias Node
+# 3. Copia solo los archivos necesarios para instalar dependencias
 COPY package*.json ./
+
+# 4. Instala dependencias de producción
 RUN npm ci --omit=dev
 
-# Código
+# 5. Copia el resto del proyecto
 COPY . .
 
-# (Opcional pero recomendado) deps Python si tu transcriptor real las usa
-# Si por ahora quieres solo probar el "dummy", puedes omitir esto.
-RUN python3 -m pip install --no-cache-dir --upgrade pip \
- && python3 -m pip install --no-cache-dir faster-whisper==1.* soundfile numpy
-
-# Asegurar carpeta tmp para uploads
-RUN mkdir -p /tmp/uploads && chmod -R 777 /tmp/uploads
-
-# Rutas útiles para tu código
-ENV FFMPEG_BIN=/usr/bin/ffmpeg \
-    PYTHON_BIN=python3
-
+# 6. Exponer el puerto (ajusta si es necesario)
 EXPOSE 4005
+
+# 7. Comando para iniciar la aplicación
 CMD ["npm", "run", "start"]

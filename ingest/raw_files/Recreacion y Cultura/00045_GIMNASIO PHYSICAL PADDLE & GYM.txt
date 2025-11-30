@@ -1,7 +1,0 @@
-Nombre: GIMNASIO PHYSICAL PADDLE & GYM
-Dirección: Sotomayor 1175, 5110813 Valdivia, Los Ríos, Chile
-Tipo: establishment, gym, health, point_of_interest, school
-Rating: 4.7
-Teléfono: 9 9527 9477
-Horario: 
-Web: 

@@ -1,7 +1,0 @@
-Nombre: Cajero Automático Banco Santander
-Dirección: René Schneider, 5091121 Valdivia, Los Ríos, Chile
-Tipo: atm, establishment, finance, point_of_interest
-Rating: 3.7
-Teléfono: 
-Horario: lunes: 9:00–21:00 | martes: 9:00–21:00 | miércoles: 9:00–21:00 | jueves: 9:00–21:00 | viernes: 9:00–21:00 | sábado: 9:00–21:00 | domingo: 9:00–21:00
-Web: 

@@ -1,7 +1,0 @@
-Nombre: Phi_fitnessstudio
-Dirección: Errázuriz 3605, 5101524 Valdivia, Los Ríos, Chile
-Tipo: establishment, gym, health, point_of_interest
-Rating: 5
-Teléfono: 9 8215 0374
-Horario: lunes: 8:00–24:00 | martes: 8:00–24:00 | miércoles: 8:00–24:00 | jueves: 8:00–24:00 | viernes: 8:00–24:00 | sábado: 9:00–24:00 | domingo: 9:00–24:00
-Web: 

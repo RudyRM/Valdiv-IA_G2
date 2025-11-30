@@ -1,7 +1,0 @@
-Nombre: Explosive Center
-Dirección: Aníbal Pinto #1107, 5110781 Valdivia, Los Ríos, Chile
-Tipo: establishment, gym, health, point_of_interest
-Rating: 4.8
-Teléfono: 9 7557 1845
-Horario: 
-Web: 

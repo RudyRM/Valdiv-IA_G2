@@ -1,7 +1,0 @@
-Nombre: Cafe Das Haus
-Dirección: Original 394, 5110361 Valdivia, Los Ríos, Chile
-Tipo: cafe, establishment, food, point_of_interest, store
-Rating: 4.1
-Teléfono: 
-Horario: 
-Web: 

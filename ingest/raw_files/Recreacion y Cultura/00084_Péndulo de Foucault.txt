@@ -1,7 +1,0 @@
-Nombre: Péndulo de Foucault
-Dirección: Av. Costanera Arturo Prat,, Valdivia, Los Ríos, Chile
-Tipo: establishment, museum, point_of_interest, tourist_attraction
-Rating: 4.5
-Teléfono: 
-Horario: lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Abierto 24 horas | domingo: Abierto 24 horas
-Web: http://cecs.cl/pendulo/

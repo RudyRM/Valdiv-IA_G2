@@ -1,7 +1,0 @@
-Nombre: Itaú
-Dirección: Av. Ramón Picarte 370, 5110435 Valdivia, Los Ríos, Chile
-Tipo: bank, establishment, finance, point_of_interest
-Rating: 2.2
-Teléfono: 600 686 0888
-Horario: lunes: 9:00–14:00 | martes: 9:00–14:00 | miércoles: 9:00–14:00 | jueves: 9:00–14:00 | viernes: 9:00–14:00 | sábado: Cerrado | domingo: Cerrado
-Web: 

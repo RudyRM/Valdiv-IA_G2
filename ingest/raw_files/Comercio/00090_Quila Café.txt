@@ -1,7 +1,0 @@
-Nombre: Quila Café
-Dirección: Beauchef 658, 5110639 Valdivia, Los Ríos, Chile
-Tipo: cafe, establishment, food, point_of_interest, store
-Rating: 4.7
-Teléfono: 9 9476 6736
-Horario: lunes: Cerrado | martes: 9:00–20:00 | miércoles: 9:00–20:00 | jueves: 9:00–20:00 | viernes: 9:00–20:00 | sábado: 9:00–20:00 | domingo: Cerrado
-Web: 

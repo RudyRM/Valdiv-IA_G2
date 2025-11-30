@@ -1,7 +1,0 @@
-Nombre: Morro Aguas del Obispo
-Dirección: 4JPX+VJ, Valdivia, Chile
-Tipo: establishment, point_of_interest, tourist_attraction
-Rating: 4
-Teléfono: 
-Horario: 
-Web: 

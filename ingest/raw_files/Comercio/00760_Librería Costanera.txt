@@ -1,7 +1,0 @@
-Nombre: Librería Costanera
-Dirección: Arauco 132, Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, shopping_mall, store
-Rating: 4
-Teléfono: (63) 229 4743
-Horario: lunes: 9:00–18:00 | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 9:00–18:00 | sábado: Cerrado | domingo: Cerrado
-Web: 

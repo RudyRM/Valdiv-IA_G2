@@ -1,7 +1,0 @@
-Nombre: Ferreteria Yáñez Zavala
-Dirección: Pje. 1-f 3043, Valdivia, Los Ríos, Chile
-Tipo: establishment, hardware_store, point_of_interest, store
-Rating: 5
-Teléfono: 9 6522 6464
-Horario: lunes: 8:30–21:00 | martes: 8:30–21:00 | miércoles: 8:30–21:00 | jueves: 8:30–21:00 | viernes: 8:30–21:00 | sábado: 8:30–21:00 | domingo: 8:30–14:00
-Web: 

@@ -1,7 +1,0 @@
-Nombre: Super Mateo
-Dirección: 000, 5090000 Valdivia, Los Ríos, Chile
-Tipo: book_store, establishment, point_of_interest, store
-Rating: 3.8
-Teléfono: (63) 220 9800
-Horario: lunes: 10:00–20:00 | martes: 10:00–20:00 | miércoles: 10:00–20:00 | jueves: 10:00–20:00 | viernes: 10:00–20:00 | sábado: 10:00–20:00 | domingo: 10:00–20:00
-Web: https://www.facebook.com/LSUPERMATEO/

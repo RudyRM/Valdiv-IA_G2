@@ -1,7 +1,0 @@
-Nombre: Tecnobox
-Dirección: 5110507 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, shopping_mall
-Rating: 4.1
-Teléfono: 9 3009 2815
-Horario: lunes: 9:00–20:30 | martes: 7:30–20:30 | miércoles: 7:30–20:30 | jueves: 7:30–20:30 | viernes: 7:30–20:30 | sábado: 7:30–20:30 | domingo: 9:00–20:00
-Web: http://www.tiotecnobox.cl/

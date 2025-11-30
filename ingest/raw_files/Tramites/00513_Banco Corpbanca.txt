@@ -1,7 +1,0 @@
-Nombre: Banco Corpbanca
-Dirección: Av. Ramón Picarte, 5110435 Valdivia, Los Ríos, Chile
-Tipo: bank, establishment, finance, point_of_interest
-Rating: 4
-Teléfono: (63) 253 4656
-Horario: lunes: 9:00–14:00 | martes: 9:00–14:00 | miércoles: 9:00–14:00 | jueves: 9:00–14:00 | viernes: 9:00–14:00 | sábado: Cerrado | domingo: Cerrado
-Web: 

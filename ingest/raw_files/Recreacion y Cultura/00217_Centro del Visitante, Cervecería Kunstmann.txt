@@ -1,7 +1,0 @@
-Nombre: Centro del Visitante, Cervecería Kunstmann
-Dirección: Valdivia, Los Ríos, Chile
-Tipo: establishment, museum, point_of_interest
-Rating: 4.4
-Teléfono: 
-Horario: lunes: 11:30–17:00 | martes: 11:30–17:00 | miércoles: 11:30–17:00 | jueves: 11:30–17:00 | viernes: 11:30–17:00 | sábado: 11:30–17:00 | domingo: 11:30–17:00
-Web: https://experiencia-kunstmann.cl/

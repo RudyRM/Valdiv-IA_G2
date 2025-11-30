@@ -1,7 +1,0 @@
-Nombre: Botánica Bar & Restaurant
-Dirección: Los Lingues 950, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, food, point_of_interest, restaurant
-Rating: 4.7
-Teléfono: 9 3001 0887
-Horario: lunes: 12:00–24:00 | martes: 12:00–24:00 | miércoles: 12:00–24:00 | jueves: 12:00–24:00 | viernes: 12:00–24:00 | sábado: 12:00–24:00 | domingo: 12:00–24:00
-Web: https://puertadelsur.cl/botanica

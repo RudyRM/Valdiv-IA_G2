@@ -1,7 +1,0 @@
-Nombre: Los Arrayanes Isla Teja
-Dirección: Los Arrayanes 445, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, lodging, point_of_interest
-Rating: 4.4
-Teléfono: 9 9618 2431
-Horario: 
-Web: 

@@ -1,7 +1,0 @@
-Nombre: EspacioBayo Valdivia
-Dirección: Avenida Torobayo, Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, shopping_mall
-Rating: 5
-Teléfono: 9 9324 8540
-Horario: 
-Web: http://www.espaciobayo.cl/

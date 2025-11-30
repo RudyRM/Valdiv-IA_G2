@@ -1,7 +1,0 @@
-Nombre: La Empanadissima Valdivia - Fabricación y venta de empanadas
-Dirección: Caupolicán 588 - Chacabuco 483, 5090000 Valdivia, Los Ríos, Chile
-Tipo: bakery, establishment, food, point_of_interest, restaurant, store
-Rating: 5
-Teléfono: 9 4209 4943
-Horario: lunes: 8:30–19:30 | martes: 8:30–19:30 | miércoles: 8:30–19:30 | jueves: 8:30–19:30 | viernes: 8:30–19:30 | sábado: 11:00–19:30 | domingo: 11:00–19:30
-Web: 

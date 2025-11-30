@@ -1,7 +1,0 @@
-Nombre: Farmacia PICARTE
-Dirección: Av. Ramón Picarte 493, Valdivia, Los Ríos, Chile
-Tipo: establishment, health, pharmacy, point_of_interest, store
-Rating: 5
-Teléfono: 9 4806 2003
-Horario: lunes: 9:00–20:00 | martes: 9:00–20:00 | miércoles: 9:00–20:00 | jueves: 9:00–20:00 | viernes: 9:00–20:00 | sábado: 9:00–18:00 | domingo: Cerrado
-Web: 

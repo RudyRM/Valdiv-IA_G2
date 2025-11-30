@@ -1,7 +1,0 @@
-Nombre: Hotel Valdivia
-Dirección: Beauchef 662, 5110639 Valdivia, Los Ríos, Chile
-Tipo: establishment, lodging, point_of_interest
-Rating: 
-Teléfono: 
-Horario: 
-Web: 

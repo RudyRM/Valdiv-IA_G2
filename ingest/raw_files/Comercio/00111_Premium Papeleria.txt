@@ -1,7 +1,0 @@
-Nombre: Premium Papeleria
-Dirección: Camilo Henríquez 466, local 140, 5110436 Valdivia, Los Ríos, Chile
-Tipo: book_store, establishment, point_of_interest, store
-Rating: 5
-Teléfono: 
-Horario: lunes: 10:00–19:45 | martes: 10:00–19:45 | miércoles: 10:00–19:45 | jueves: 10:00–19:45 | viernes: 10:00–19:45 | sábado: 10:00–19:45 | domingo: 11:00–17:45
-Web: http://www.premiumpaper.cl/

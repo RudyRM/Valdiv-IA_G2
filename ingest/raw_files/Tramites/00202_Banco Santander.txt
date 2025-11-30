@@ -1,7 +1,0 @@
-Nombre: Banco Santander
-Dirección: Isla Teja - Av. Presidente Ibañez s/n, 5110237 Valdivia, Los Ríos, Chile
-Tipo: atm, bank, establishment, finance, point_of_interest
-Rating: 3.2
-Teléfono: 600 320 3000
-Horario: lunes: 9:00–14:00, 15:30–17:00 | martes: 9:00–14:00, 15:30–17:00 | miércoles: 9:00–14:00, 15:30–17:00 | jueves: 9:00–14:00, 15:30–17:00 | viernes: 9:00–14:00 | sábado: Cerrado | domingo: Cerrado
-Web: http://www.santander.cl/

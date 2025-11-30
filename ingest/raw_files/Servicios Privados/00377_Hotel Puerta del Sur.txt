@@ -1,7 +1,0 @@
-Nombre: Hotel Puerta del Sur
-Dirección: Los Lingues 950, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, lodging, point_of_interest
-Rating: 4.5
-Teléfono: (63) 222 4500
-Horario: 
-Web: https://puertadelsur.cl/

@@ -1,7 +1,0 @@
-Nombre: Cervecería Calle Calle
-Dirección: Llancahue s/n, 5090000 Valdivia, Los Ríos, Chile
-Tipo: bar, establishment, food, point_of_interest, restaurant
-Rating: 4.6
-Teléfono: (63) 222 6925
-Horario: lunes: Cerrado | martes: 15:00–24:00 | miércoles: 15:00–24:00 | jueves: 14:30–24:00 | viernes: 14:30–24:00 | sábado: 14:30–24:00 | domingo: Cerrado
-Web: http://cervezacallecalle.cl/

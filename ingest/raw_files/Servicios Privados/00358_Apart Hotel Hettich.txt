@@ -1,7 +1,0 @@
-Nombre: Apart Hotel Hettich
-Dirección: Federico Hettich 325, 5100291 Valdivia, Los Ríos, Chile
-Tipo: establishment, lodging, point_of_interest
-Rating: 4.4
-Teléfono: (63) 221 4734
-Horario: 
-Web: 

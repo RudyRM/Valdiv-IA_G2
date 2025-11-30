@@ -1,7 +1,0 @@
-Nombre: Discoteca Jota Tres
-Dirección: Gral Lagos 1083, 5110773 Valdivia, Los Ríos, Chile
-Tipo: bar, establishment, point_of_interest
-Rating: 5
-Teléfono: (63) 221 6969
-Horario: 
-Web: 

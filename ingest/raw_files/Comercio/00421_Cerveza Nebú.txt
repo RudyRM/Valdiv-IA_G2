@@ -1,7 +1,0 @@
-Nombre: Cerveza Nebú
-Dirección: Tornagaleones 1128, 5090175 Valdivia, Los Ríos, Chile
-Tipo: bar, establishment, food, point_of_interest, restaurant
-Rating: 4.8
-Teléfono: 9 9688 9724
-Horario: lunes: 17:30–23:00 | martes: 17:30–23:00 | miércoles: 17:30–23:00 | jueves: 17:30–23:00 | viernes: 17:30–23:30 | sábado: 18:00–23:30 | domingo: Cerrado
-Web: 

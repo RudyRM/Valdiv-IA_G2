@@ -1,7 +1,0 @@
-Nombre: Mall Chino Mazzivo
-Dirección: Caupolicán 550, Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, shopping_mall
-Rating: 5
-Teléfono: 
-Horario: 
-Web: 

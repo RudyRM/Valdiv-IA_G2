@@ -1,7 +1,0 @@
-Nombre: Casa del Perno Valdivia
-Dirección: Av. Ramón Picarte 732, 5110543 Valdivia, Los Ríos, Chile
-Tipo: establishment, hardware_store, point_of_interest, store
-Rating: 3.8
-Teléfono: (63) 221 3822
-Horario: lunes: 9:00–13:00, 15:00–18:30 | martes: 9:00–13:00, 15:00–18:30 | miércoles: 9:00–13:00, 15:00–18:30 | jueves: 9:00–13:00, 15:00–18:30 | viernes: 9:00–13:00, 15:00–18:00 | sábado: 9:30–13:00 | domingo: Cerrado
-Web: 

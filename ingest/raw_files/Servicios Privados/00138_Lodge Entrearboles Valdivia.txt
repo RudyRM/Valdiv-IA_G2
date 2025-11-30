@@ -1,7 +1,0 @@
-Nombre: Lodge Entrearboles Valdivia
-Dirección: Unnamed Road, Valdivia, Los Ríos, Chile
-Tipo: establishment, lodging, point_of_interest
-Rating: 4.8
-Teléfono: 
-Horario: 
-Web: 

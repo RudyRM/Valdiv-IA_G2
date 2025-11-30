@@ -1,7 +1,0 @@
-Nombre: Islote Navarrete
-Dirección: Valdivia, Los Ríos, Chile
-Tipo: establishment, park, point_of_interest, zoo
-Rating: 3.8
-Teléfono: 
-Horario: 
-Web: 

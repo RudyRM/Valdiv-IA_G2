@@ -1,7 +1,0 @@
-Nombre: Aprendiz panadería @aprendiz_panaderia
-Dirección: Aníbal Pinto 1965, 5090000 Valdivia, Los Ríos, Chile
-Tipo: bakery, establishment, food, point_of_interest, store
-Rating: 4.8
-Teléfono: 9 7371 9582
-Horario: 
-Web: https://www.instagram.com/aprendiz_panaderia/

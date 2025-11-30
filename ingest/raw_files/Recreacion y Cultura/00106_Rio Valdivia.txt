@@ -1,7 +1,0 @@
-Nombre: Rio Valdivia
-Dirección: 4JJH+2J, Valdivia, Chile
-Tipo: establishment, point_of_interest, tourist_attraction
-Rating: 5
-Teléfono: 
-Horario: 
-Web: 

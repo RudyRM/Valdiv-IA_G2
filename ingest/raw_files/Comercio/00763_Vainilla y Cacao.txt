@@ -1,7 +1,0 @@
-Nombre: Vainilla y Cacao
-Dirección: Av. Circunvalación Sur 2115, 5090785 Valdivia, Los Ríos, Chile
-Tipo: bakery, establishment, food, point_of_interest, store
-Rating: 4.9
-Teléfono: 9 6608 4411
-Horario: lunes: 11:00–19:00 | martes: 11:00–19:00 | miércoles: 11:00–19:00 | jueves: 11:00–19:00 | viernes: 11:00–19:00 | sábado: Cerrado | domingo: Cerrado
-Web: https://www.facebook.com/vainillaycacaovaldivia?fref=ts

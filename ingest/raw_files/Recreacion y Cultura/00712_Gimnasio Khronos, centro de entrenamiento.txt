@@ -1,7 +1,0 @@
-Nombre: Gimnasio Khronos, centro de entrenamiento
-Dirección: Vicente Pérez Rosales 1077, 5110771 Valdivia, Los Ríos, Chile
-Tipo: establishment, gym, health, point_of_interest
-Rating: 3
-Teléfono: 
-Horario: lunes: 8:00–21:00 | martes: 8:00–21:00 | miércoles: 8:00–21:00 | jueves: 8:00–21:00 | viernes: 8:00–21:00 | sábado: Cerrado | domingo: Cerrado
-Web: 

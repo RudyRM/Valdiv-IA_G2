@@ -1,7 +1,0 @@
-Nombre: Refugio
-Dirección: Coronel Santiago Bueras 560, 5090000 Valdivia, Los Ríos, Chile
-Tipo: bar, establishment, food, point_of_interest, restaurant
-Rating: 4.6
-Teléfono: 9 5111 8792
-Horario: lunes: 12:00–17:00 | martes: 12:00–17:00 | miércoles: 12:00–17:00 | jueves: 12:00–17:00 | viernes: 12:00–17:00 | sábado: Cerrado | domingo: Cerrado
-Web: http://www.refugiovaldilluvia.cl/

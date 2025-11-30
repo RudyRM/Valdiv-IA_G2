@@ -1,7 +1,0 @@
-Nombre: Ferreteria Baquedano
-Dirección: Baquedano 451, 5110830 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, store
-Rating: 4.8
-Teléfono: 9 8522 0850
-Horario: lunes: 8:30–19:00 | martes: 8:30–19:00 | miércoles: 8:30–19:00 | jueves: 8:30–19:00 | viernes: 8:30–19:00 | sábado: 9:00–17:00 | domingo: 9:00–14:00
-Web: 

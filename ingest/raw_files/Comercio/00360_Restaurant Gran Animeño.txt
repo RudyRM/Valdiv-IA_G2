@@ -1,7 +1,0 @@
-Nombre: Restaurant Gran Animeño
-Dirección: Av. Pedro Aguirre Cerda 219, 5110450 Valdivia, Los Ríos, Chile
-Tipo: establishment, food, point_of_interest, restaurant
-Rating: 4.1
-Teléfono: 9 5690 5439
-Horario: lunes: 11:00–2:00 | martes: 11:00–2:00 | miércoles: 11:00–2:00 | jueves: 11:00–2:00 | viernes: 11:00–2:00 | sábado: 11:00–2:00 | domingo: 17:00–1:00
-Web: http://www.facebook.com/El-Gran-Anime%C3%B1o-Restaurant-270151153805011

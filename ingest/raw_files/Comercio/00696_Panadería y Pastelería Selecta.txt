@@ -1,7 +1,0 @@
-Nombre: Panadería y Pastelería Selecta
-Dirección: Av. Ramón Picarte 1701, 5090002 Valdivia, Los Ríos, Chile
-Tipo: bakery, establishment, food, point_of_interest, store
-Rating: 4.1
-Teléfono: (63) 221 4588
-Horario: lunes: 7:30–21:00 | martes: 7:30–21:00 | miércoles: 7:30–21:00 | jueves: 7:30–21:00 | viernes: 7:30–21:00 | sábado: 8:00–21:00 | domingo: 8:00–21:00
-Web: 

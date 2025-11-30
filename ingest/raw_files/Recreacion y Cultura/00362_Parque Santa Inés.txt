@@ -1,7 +1,0 @@
-Nombre: Parque Santa Inés
-Dirección: Los Lingues 601-679, Valdivia, Los Ríos, Chile
-Tipo: establishment, park, point_of_interest, tourist_attraction
-Rating: 4.5
-Teléfono: (63) 228 8657
-Horario: lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Abierto 24 horas | domingo: Abierto 24 horas
-Web: 

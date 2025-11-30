@@ -1,7 +1,0 @@
-Nombre: Comite Ecologico Lemu Lahuen
-Dirección: Av. Simpson 301, 5100406 Valdivia, Los Ríos, Chile
-Tipo: establishment, park, point_of_interest
-Rating: 
-Teléfono: (63) 220 4563
-Horario: 
-Web: 

@@ -1,7 +1,0 @@
-Nombre: Prosegur
-Dirección: Av. Pedro Aguirre Cerda 220, 5110475 Valdivia, Los Ríos, Chile
-Tipo: bank, establishment, finance, point_of_interest
-Rating: 
-Teléfono: 
-Horario: 
-Web: 

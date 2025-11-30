@@ -1,7 +1,0 @@
-Nombre: Farmacia Las Animas
-Dirección: Av. Pedro Aguirre Cerda 398, 5110382 Valdivia, Los Ríos, Chile
-Tipo: establishment, health, pharmacy, point_of_interest, store
-Rating: 4.3
-Teléfono: (63) 238 6127
-Horario: lunes: 10:00–19:20 | martes: 10:00–19:20 | miércoles: 10:00–19:20 | jueves: 10:00–19:20 | viernes: 10:00–19:20 | sábado: 10:00–15:00 | domingo: 10:00–14:00
-Web: 

@@ -1,7 +1,0 @@
-Nombre: Panadería y Pastelería Delicias Porteñas
-Dirección: Coronel Santiago Bueras 1822, 5090000 Valdivia, Los Ríos, Chile
-Tipo: bakery, establishment, food, point_of_interest, store
-Rating: 4.4
-Teléfono: 9 3705 7680
-Horario: lunes: 7:00–21:00 | martes: 7:00–21:00 | miércoles: 7:00–21:00 | jueves: 7:00–21:00 | viernes: 7:00–21:00 | sábado: 7:00–21:00 | domingo: 8:00–21:00
-Web: https://www.deliciasporteñas.cl/

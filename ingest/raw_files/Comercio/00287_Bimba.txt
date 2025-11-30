@@ -1,7 +1,0 @@
-Nombre: Bimba
-Dirección: Independencia 543, 5110467 Valdivia, Los Ríos, Chile
-Tipo: bar, establishment, night_club, point_of_interest
-Rating: 4.4
-Teléfono: 
-Horario: lunes: Cerrado | martes: Cerrado | miércoles: Cerrado | jueves: 11:00–4:30 | viernes: 23:00–4:30 | sábado: 23:00–4:30 | domingo: Cerrado
-Web: http://www.valdiviaesbimba.cl/

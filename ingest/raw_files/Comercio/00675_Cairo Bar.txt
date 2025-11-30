@@ -1,7 +1,0 @@
-Nombre: Cairo Bar
-Dirección: Avenida Diego Portales, 5290000 Osorno, Los Lagos, Chile
-Tipo: establishment, night_club, point_of_interest
-Rating: 3.9
-Teléfono: 9 6865 6310
-Horario: lunes: 16:00–4:35 | martes: 16:00–4:35 | miércoles: 16:00–4:35 | jueves: 16:00–4:35 | viernes: 16:00–5:00 | sábado: 16:00–5:00 | domingo: Cerrado
-Web: 

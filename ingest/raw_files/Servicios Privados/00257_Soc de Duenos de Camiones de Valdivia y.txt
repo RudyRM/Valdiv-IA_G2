@@ -1,7 +1,0 @@
-Nombre: Soc de Duenos de Camiones de Valdivia y
-Dirección: Av. España 414, 5110162 Valdivia, Los Ríos, Chile
-Tipo: establishment, moving_company, point_of_interest
-Rating: 4.7
-Teléfono: (63) 220 0559
-Horario: 
-Web: http://www.asoducamvaldivia.cl/

@@ -1,7 +1,0 @@
-Nombre: Parque Borde Río - Camping, cabañas, Piscinas y centro de eventos
-Dirección: 5090000 Valdivia, 5090000 Valdivia, Los Ríos, Chile
-Tipo: campground, establishment, lodging, park, point_of_interest, rv_park
-Rating: 4.5
-Teléfono: 9 6209 4364
-Horario: 
-Web: https://www.instagram.com/parqueborderio

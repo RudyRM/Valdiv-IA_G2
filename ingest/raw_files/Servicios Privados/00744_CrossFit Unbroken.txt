@@ -1,7 +1,0 @@
-Nombre: CrossFit Unbroken
-Dirección: Av. Circunvalación Sur 4960, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest
-Rating: 5
-Teléfono: 9 8144 8995
-Horario: lunes: 8:00–12:00, 16:00–21:00 | martes: 8:00–12:00, 16:00–21:00 | miércoles: 8:00–12:00, 16:00–21:00 | jueves: 8:00–12:00, 16:00–21:00 | viernes: 8:00–12:00, 16:00–21:00 | sábado: 10:00–13:00 | domingo: Cerrado
-Web: https://unbroken.wodbuster.com/

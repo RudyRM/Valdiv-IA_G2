@@ -1,7 +1,0 @@
-Nombre: Espacio Muévete
-Dirección: Ecuador 2155, 5100274 Valdivia, Los Ríos, Chile
-Tipo: establishment, gym, health, point_of_interest
-Rating: 4.1
-Teléfono: 
-Horario: 
-Web: 

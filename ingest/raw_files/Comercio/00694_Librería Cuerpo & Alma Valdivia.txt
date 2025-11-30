@@ -1,7 +1,0 @@
-Nombre: Librería Cuerpo & Alma Valdivia
-Dirección: Caupolicán 360, Local 1, Valdivia, Los Ríos, Chile
-Tipo: book_store, establishment, home_goods_store, point_of_interest, store
-Rating: 4.8
-Teléfono: 9 6364 8365
-Horario: lunes: 10:00–19:00 | martes: 10:00–19:00 | miércoles: 10:00–19:00 | jueves: 10:00–19:00 | viernes: 10:00–19:00 | sábado: 11:00–14:00 | domingo: Cerrado
-Web: https://www.cuerpoyalmalibreria.cl/

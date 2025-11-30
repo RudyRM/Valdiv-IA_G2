@@ -1,7 +1,0 @@
-Nombre: Club K.O
-Dirección: cod.postal - Av. Francia 2651, S-4, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, gym, health, point_of_interest
-Rating: 5
-Teléfono: 9 5026 9448
-Horario: lunes: 8:00–11:00, 16:00–22:00 | martes: 9:00–11:00, 17:00–22:00 | miércoles: 8:00–23:00 | jueves: 9:00–23:00 | viernes: 16:00–22:00 | sábado: 10:00–12:00 | domingo: Cerrado
-Web: 

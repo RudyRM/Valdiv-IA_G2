@@ -1,7 +1,0 @@
-Nombre: Placa Centro - MCT Valdivia
-Dirección: Av. Ramón Picarte 2669, 5100923 Valdivia, Los Ríos, Chile
-Tipo: establishment, general_contractor, point_of_interest, roofing_contractor
-Rating: 4.2
-Teléfono: (63) 234 7575
-Horario: lunes: 8:30–18:15 | martes: 8:30–18:15 | miércoles: 8:30–18:15 | jueves: 8:30–18:15 | viernes: 8:30–18:15 | sábado: 9:00–12:30 | domingo: Cerrado
-Web: https://www.mct.cl/

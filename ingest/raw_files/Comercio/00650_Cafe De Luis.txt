@@ -1,7 +1,0 @@
-Nombre: Cafe De Luis
-Dirección: Maipú 183-199, Valdivia, Los Ríos, Chile
-Tipo: cafe, establishment, food, point_of_interest, store
-Rating: 4.4
-Teléfono: (63) 223 4323
-Horario: lunes: 8:00–22:00 | martes: 8:00–22:00 | miércoles: 8:00–22:00 | jueves: 8:00–22:00 | viernes: 8:00–22:00 | sábado: 9:00–22:00 | domingo: 9:00–22:00
-Web: 

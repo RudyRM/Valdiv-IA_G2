@@ -1,7 +1,0 @@
-Nombre: Playa San Ignacio
-Dirección: T-352, Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, tourist_attraction
-Rating: 4.6
-Teléfono: 
-Horario: 
-Web: 

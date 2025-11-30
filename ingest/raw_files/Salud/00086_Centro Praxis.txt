@@ -1,7 +1,0 @@
-Nombre: Centro Praxis
-Dirección: Alvaro Covarrubias, Valdivia, Los Ríos, Chile
-Tipo: establishment, gym, health, point_of_interest
-Rating: 4.9
-Teléfono: (63) 221 1644
-Horario: lunes: 8:30–21:00 | martes: 8:30–21:00 | miércoles: 8:30–21:00 | jueves: 8:30–21:00 | viernes: 8:30–21:00 | sábado: 9:30–14:00 | domingo: Cerrado
-Web: 

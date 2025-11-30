@@ -1,7 +1,0 @@
-Nombre: Café La Última Frontera
-Dirección: Los Tilos 91, 5110176 Valdivia, Los Ríos, Chile
-Tipo: establishment, food, point_of_interest, restaurant
-Rating: 4.3
-Teléfono: (63) 220 0225
-Horario: lunes: Cerrado | martes: 11:00–1:00 | miércoles: 11:00–1:00 | jueves: 11:00–1:00 | viernes: 11:00–1:00 | sábado: 11:00–1:00 | domingo: Cerrado
-Web: 

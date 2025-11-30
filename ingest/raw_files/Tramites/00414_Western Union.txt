@@ -1,7 +1,0 @@
-Nombre: Western Union
-Dirección: Errázuriz 1040, Valdivia, Los Ríos, Chile
-Tipo: establishment, finance, point_of_interest
-Rating: 1
-Teléfono: (2) 3214 9898
-Horario: lunes: 8:00–21:00 | martes: 8:00–21:00 | miércoles: 8:00–21:00 | jueves: 8:00–21:00 | viernes: 8:00–21:00 | sábado: 8:00–21:00 | domingo: 9:00–21:00
-Web: 

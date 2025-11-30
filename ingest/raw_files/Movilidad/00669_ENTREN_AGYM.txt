@@ -1,7 +1,0 @@
-Nombre: ENTREN_AGYM
-Dirección: Av. Francia 327, 5100939 Valdivia, Los Ríos, Chile
-Tipo: establishment, gym, health, point_of_interest
-Rating: 5
-Teléfono: 
-Horario: 
-Web: 
