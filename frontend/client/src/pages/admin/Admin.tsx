@@ -1,10 +1,11 @@
 import { Code, SegmentGroup,AbsoluteCenter, Grid, GridItem, HStack, Box} from "@chakra-ui/react"
 import { useState } from "react"
 import Header from "../../components/Header"
+import UserTable from "../../components/UserTable";
 import { FiUser, FiFilePlus, FiFileMinus, FiFileText, FiCheckCircle, FiAlertTriangle} from "react-icons/fi";
 
 
-const Demo = () => {
+const Admin = () => {
   const [value, setValue] = useState<string|null>("React")
 
   return (
@@ -65,11 +66,11 @@ const frameworks =
   ]
 
 const components = {
-  user: () => <Box h="100px" w="300px" background="gray.100" shadow="md" borderRadius="md"><AbsoluteCenter><FiAlertTriangle/>Usuarios en construccion</AbsoluteCenter></Box>,
+  user: () => <UserTable/>,
   add: () => <Box h="100px" w="300px" background="gray.100" shadow="md" borderRadius="md"><AbsoluteCenter><FiAlertTriangle/>Agregar en construccion</AbsoluteCenter></Box>,
   mod: () => <Box h="100px" w="300px" background="gray.100" shadow="md" borderRadius="md"><AbsoluteCenter><FiAlertTriangle/>Modificar en construccion</AbsoluteCenter></Box>,
   del: () => <Box h="100px" w="300px" background="gray.100" shadow="md" borderRadius="md"><AbsoluteCenter><FiAlertTriangle/>Eliminar en construccion</AbsoluteCenter></Box>,
   ver: () => <Box h="100px" w="300px" background="gray.100" shadow="md" borderRadius="md"><AbsoluteCenter><FiAlertTriangle/>Verificacion en construccion</AbsoluteCenter></Box>
 }
 
-export default Demo;
+export default Admin;
