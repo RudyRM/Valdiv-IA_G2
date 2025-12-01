@@ -246,10 +246,25 @@ const Sidebar: React.FC<SidebarProps> = ({
                   {userInitial}
                 </Box>
                 {isOpen && (
-                  <Text fontSize="sm" noOfLines={1}>
-                    {userEmail}
-                  </Text>
+                  <HStack spacing={1}>
+                    <Text fontSize="sm" noOfLines={1}>
+                      {userEmail}
+                    </Text>
+
+                    {user?.colaborador && (
+                      <Box
+                        as="span"
+                        fontSize="xs"
+                        color="green.500"
+                        fontWeight="bold"
+                        ml={1}
+                      >
+                        ✔
+                      </Box>
+                    )}
+                  </HStack>
                 )}
+
               </HStack>
             </Button>
 

@@ -18,7 +18,7 @@ router.post('/login', async (req, res, next) => {
 
     // 1. Buscar usuario
     const result = await user_db.query(
-      'SELECT id, email, password_hash, role, is_active FROM users WHERE email=$1',
+      'SELECT id, email, password_hash, colaborador, is_active FROM users WHERE email=$1',
       [email]
     );
     if (result.rowCount === 0)
@@ -35,7 +35,7 @@ router.post('/login', async (req, res, next) => {
 
     // 3. Generar JWT
     const token = jwt.sign(
-      { user_id: user.id, email: user.email, role: user.role },
+      { user_id: user.id, email: user.email, colaborador: user.colaborador },
       process.env.JWT_SECRET,
       { expiresIn: '1h' } // ajusta la expiración
     );
@@ -48,7 +48,7 @@ router.post('/login', async (req, res, next) => {
       user: {
         id: user.id,
         email: user.email,
-        role: user.role,
+        colaborador: user.colaborador
       },
     });
   } catch (err) {
