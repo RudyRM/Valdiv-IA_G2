@@ -1,33 +1,34 @@
-import {Grid, Button, FileUpload, GridItem, Box, Center, Flex} from "@chakra-ui/react"
+import { Button, FileUpload, Box} from "@chakra-ui/react"
 import { useState, useEffect, useMemo } from "react"
-import { FiFilePlus, FiUpload } from "react-icons/fi"
+import { FiUpload , FiUploadCloud } from "react-icons/fi"
 
 const LocalUpload = () => {
     return (
-        <Flex backgroundColor="gray.100" 
-        direction="column"
-        borderRadius="md"
-        h="80vh"
-        w="100vh">
-            <Box flexBasis="75%" flexGrow="3">
-                <Center>
-                    <FiFilePlus size="160" color="gray.100"/>
-                </Center>
-            </Box>
-            <Box flexBasis="25%" flexGrow="1">
-                <Center>
+        <FileUpload.Root w="120vh" alignItems="stretch" maxFiles={1} borderRadius="md" >
+            <FileUpload.HiddenInput />
+            <FileUpload.Dropzone
+            h="70vh"
+            backgroundColor="gray.100"
+            borderStyle="solid"
+            shadow="md">
+                <FiUploadCloud size="100px"color="gray"/>
+                <FileUpload.DropzoneContent>
+                <Box paddingBottom="20px">Arrastra y suelta tu archivo del local aquí</Box>
+                <Box color="fg.muted">
                     <FileUpload.Root>
                         <FileUpload.HiddenInput />
                         <FileUpload.Trigger asChild>
-                                <Button backgroundColor="green.400">
-                                    <FiUpload/>Subir archivo
-                                </Button>
+                            <Button variant="outline" backgroundColor="green.400" color="white">
+                            <FiUpload/>Sube desde tu ordenador    
+                            </Button>
                         </FileUpload.Trigger>
                         <FileUpload.List />
                     </FileUpload.Root>
-                </Center>
-            </Box>
-        </Flex>
+                </Box>
+                </FileUpload.DropzoneContent>
+            </FileUpload.Dropzone>
+            <FileUpload.List />
+        </FileUpload.Root>
     )
 
 }

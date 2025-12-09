@@ -75,9 +75,9 @@ const components = {
   mod_user: () => <UserTableMod/>,
   del_user: () => <UserTableDel/>,
   add_local: () => <LocalUpload/>,
-  mod: () => <Box h="100px" w="300px" background="gray.100" shadow="md" borderRadius="md"><AbsoluteCenter><FiAlertTriangle/>Modificar en construccion</AbsoluteCenter></Box>,
-  del: () => <Box h="100px" w="300px" background="gray.100" shadow="md" borderRadius="md"><AbsoluteCenter><FiAlertTriangle/>Eliminar en construccion</AbsoluteCenter></Box>,
-  ver: () => <Box h="100px" w="300px" background="gray.100" shadow="md" borderRadius="md"><AbsoluteCenter><FiAlertTriangle/>Verificacion en construccion</AbsoluteCenter></Box>
+  mod: () => <Box h="100px" w="300px" background="gray.100" shadow="md" borderRadius="md"><AbsoluteCenter><FiAlertTriangle size="lg"/>Modificar en construccion</AbsoluteCenter></Box>,
+  del: () => <Box h="100px" w="300px" background="gray.100" shadow="md" borderRadius="md"><AbsoluteCenter><FiAlertTriangle size="lg"/>Eliminar en construccion</AbsoluteCenter></Box>,
+  ver: () => <Box h="100px" w="300px" background="gray.100" shadow="md" borderRadius="md"><AbsoluteCenter><FiAlertTriangle size="lg"/>Verificacion en construccion</AbsoluteCenter></Box>
 }
 
 export default Admin;
