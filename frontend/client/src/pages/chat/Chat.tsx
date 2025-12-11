@@ -50,6 +50,8 @@ const Chat: React.FC = () => {
   const [isSending, setIsSending] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [userEmail, setUserEmail] = useState<string | null>(null);
+  const [isColaborador, setIsColaborador] = useState<boolean | null>(null);
+
 
   // Estado del Sidebar (inicia abierto en desktop)
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
@@ -104,6 +106,9 @@ const Chat: React.FC = () => {
       try {
         const user = JSON.parse(userData);
         setUserEmail(user?.email || null);
+        setIsColaborador(user?.colaborador ?? false);
+
+
       } catch (error) {
         console.error("Error parseando 'user' de localStorage:", error);
       }

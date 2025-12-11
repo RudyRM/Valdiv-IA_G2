@@ -7,8 +7,13 @@
   import { authenticateToken } from './middleware/auth.js';
   import jwt from 'jsonwebtoken';
   import multer from 'multer';
-  import fs from 'fs';
   import audioRoutes from './audio.js';
+  import Redis from "ioredis";
+  import { flujoColaborador } from './chatFlow.js'; // flujo separado
+
+  export const redis = new Redis({
+    host: "redis" // nombre del servicio en docker-compose
+  });
 
 
   const router = Router();
@@ -24,7 +29,7 @@
 
       // 1. Buscar usuario
       const result = await user_db.query(
-        'SELECT id, email, password_hash, role, is_active FROM users WHERE email=$1',
+        'SELECT id, email, password_hash, colaborador, is_active FROM users WHERE email=$1',
         [email]
       );
       if (result.rowCount === 0)
@@ -41,7 +46,7 @@
 
       // 3. Generar JWT
       const token = jwt.sign(
-        { user_id: user.id, email: user.email, role: user.role },
+        { user_id: user.id, email: user.email, colaborador: user.colaborador },
         process.env.JWT_SECRET,
         { expiresIn: '1h' } // ajusta la expiración
       );
@@ -54,7 +59,7 @@
         user: {
           id: user.id,
           email: user.email,
-          role: user.role,
+          colaborador: user.colaborador,
         },
       });
     } catch (err) {
@@ -68,50 +73,137 @@
     try {
       const userMsg = req.body?.message || '';
       const categories = req.body?.categories || [];
+      const userId = req.user.id;
+      const sessionId = req.body.session_id || "default";
 
-      const ctx = await fetchContext(userMsg, {
-        categories,         
-        k_per_index: 5,
-        max_total: 10,
-        per_doc_limit: 1200,
-        max_chars: 6000,
-      });
+      const redisKey = `state:${userId}:${sessionId}`;
 
-    if (!ctx?.context?.trim()) {
-      return res.json({
-        reply: "No encontré información suficiente en la base para responder con confianza. ¿Puedes ser más específico o cargar nuevas fuentes?",
-        sources: ctx?.indexes_used || []
-      });
-    }
+      //revisamos el estado del flujo en redis
+      const stateRaw = await redis.get(redisKey);
+      const state = stateRaw ? JSON.parse(stateRaw) : null;
+      console.log ("Estado actual: ",state)
 
-    console.log("Contexto usado:", ctx.indexes_used);
+      if(state) {
+        // si hay un flujo en progreso, delegamos a flujoColaborador 
+        const result = await flujoColaborador(req.user, sessionId, userMsg, categories);
+        return res.json(result);
+      } 
 
-    // Construimos el mensaje del sistema con todo el contexto
-    const system = {
-      role: 'system',
-      content: `
-        Asistente RAG para Valdivia (CL).
-        Usa un lenguaje AMIGABLE, CON EMOJIS y TEXTO ENRIQUECIDO CON MARKDOWN para comprender mejor la información (ej. negritas, enlaces, listas, títulos).
-        Responde solo sobre Valdivia/entorno. No inventes; si falta info, dilo.
-        Usa SOLO el contexto provisto. Mantén nombres propios, códigos y unidades.
-        Si te preguntan por un lugar en especifico y tienes la direccion del local o evento, TIENES que incluir un link a google maps con esa direccion.
-        No menciones las categorías "tipos". 
-        Usa un lenguaje AMIGABLE, CON EMOJIS y TEXTO ENRIQUECIDO CON MARKDOWN para comprender mejor la información (ej. negritas, enlaces, listas, títulos).
-        Si te preguntan por un lugar en especifico y tienes la direccion del local o evento, TIENES que incluir un link a google maps con esa direccion + la dirección en texto
-        Si no encuentras la información en el contexto, intenta guiar al usuario para que haga una consulta más específica o le sugieres cargar nuevas fuentes segun lo que el usuario pregunte.
-        Contexto:
-      ${ctx.context}`
-    };
 
-      const user = { role: 'user', content: userMsg };
+      const classificationPrompt = [
+      {
+        role: "system",
+        content: `
+        Clasifica el prompt del usuario en UNA de las siguientes categorías:
+        - "consulta"
+        - "agregar"
+        - "eliminar"
+        - "editar"
+        Responde SOLO con una palabra, sin comillas, sin espacios ni ningún caracter extra.
+        `.trim()
+      },
+      
+      {
+        role: "user",
+        content: userMsg
+      }
+      ];
 
-      // Llamada al modelo con contexto
-      const reply = await askChatGPT([system, user]);
+      const classificationResponse = await askChatGPT(
+        classificationPrompt,
+        "gpt-4o-mini" // o el modelo que quieras
+      );
+      console.log("Clasificación del modelo:", classificationResponse);
+      const classification = classificationResponse.trim().toLowerCase();
 
-      res.json({ reply, sources: [] }); // Ajusta sources si quieres
-    } catch (err) {
-      next(err);
-    }
+      if (classification === "consulta") {
+
+        const ctx = await fetchContext(userMsg, {
+          categories,         
+          k_per_index: 5,
+          max_total: 10,
+          per_doc_limit: 1200,
+          max_chars: 6000,
+        });
+
+        if (!ctx?.context?.trim()) {
+          return res.json({
+            reply: "No encontré información suficiente en la base para responder con confianza. ¿Puedes ser más específico o cargar nuevas fuentes?",
+            sources: ctx?.indexes_used || []
+          });
+        }
+
+        console.log("Contexto usado:", ctx.indexes_used);
+
+        // Construimos el mensaje del sistema con todo el contexto
+        const system = {
+          role: 'system',
+          content: `
+            Asistente RAG para Valdivia (CL).
+            Usa un lenguaje AMIGABLE, CON EMOJIS y TEXTO ENRIQUECIDO CON MARKDOWN para comprender mejor la información (ej. negritas, enlaces, listas, títulos).
+            Responde solo sobre Valdivia/entorno. No inventes; si falta info, dilo.
+            Usa SOLO el contexto provisto. Mantén nombres propios, códigos y unidades.
+            Si te preguntan por un lugar en especifico y tienes la direccion del local o evento, TIENES que incluir un link a google maps con esa direccion.
+            No menciones las categorías "tipos". 
+            Usa un lenguaje AMIGABLE, CON EMOJIS y TEXTO ENRIQUECIDO CON MARKDOWN para comprender mejor la información (ej. negritas, enlaces, listas, títulos).
+            Si te preguntan por un lugar en especifico y tienes la direccion del local o evento, TIENES que incluir un link a google maps con esa direccion + la dirección en texto
+            Si no encuentras la información en el contexto, intenta guiar al usuario para que haga una consulta más específica o le sugieres cargar nuevas fuentes segun lo que el usuario pregunte.
+            Contexto:
+          ${ctx.context}`
+        };
+
+        const user = { role: 'user', content: userMsg };
+
+        // Llamada al modelo con contexto
+        const reply = await askChatGPT([system, user]);
+
+        res.json({ reply, sources: [] }); // Ajusta sources si quieres
+          
+      //OPCIÓN PARA AGREGAR INFORMACIÓN
+      } else if (classification === "agregar") {
+          console.log("Es una solicitud de agregar información");
+                  
+        const redisKey = `state:${req.user.id}:${sessionId}`;  // incluir sessionId
+        await redis.set(redisKey, JSON.stringify({
+            mode: "agregar",
+            step: "esperando_formulario"
+        }));
+        
+        return res.json({
+          reply: `¡Claro! Para agregar información, envíamela en este formato:
+
+                  Nombre empresa:
+                  Dirección:
+                  Horario:
+                  Teléfono:
+                  Sitio web:`
+        });
+
+
+      } else if (classification === "eliminar") {
+          console.log("Es una solicitud de eliminar información");
+          return res.json({
+            reply: "Solicitud para eliminar información"
+        });
+
+      } else if (classification === "editar") {
+          console.log("Es una solicitud de editar información");
+          return res.json({
+            reply: "Solicitud para editar información"
+        });
+
+      } else {
+          console.log("Problemas con la categorización de la consulta");
+          return res.json({
+            reply: "Estoy teniendo problemas con la conexión."
+        });
+
+      }
+
+
+      } catch (err) {
+        next(err);
+      }
   });
 
 
