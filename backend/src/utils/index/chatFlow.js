@@ -1,4 +1,4 @@
-    import { redis } from './routes.js'; // cliente Redis compartido
+    import { redis } from '../../config/redis.js'; // cliente Redis compartido
     import { v4 as uuidv4 } from 'uuid';
     import { generateEmbedding } from './embeddingService.js'; // tu función de embeddings
 
