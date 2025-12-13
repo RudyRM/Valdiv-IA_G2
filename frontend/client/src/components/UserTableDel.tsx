@@ -180,7 +180,7 @@ const UserTable = () => {
           {selectedUser ? (
             <VStack align="stretch" spacing={3}>
               <Text fontWeight="bold" fontSize="lg">
-                Editar rol
+                ¿Desea eliminar usuario?
               </Text>
               <Text fontSize="sm" color="gray.600">
                 {selectedUser.name} <br />
@@ -189,35 +189,21 @@ const UserTable = () => {
                 </Box>
               </Text>
 
-              <Text fontSize="sm" mt={2}>
-                Estado actual:{" "}
-                <Box
-                  as="span"
-                  fontWeight="bold"
-                  color={selectedUser.colaborador ? "green.500" : "gray.600"}
-                >
-                  {selectedUser.colaborador ? "Colaborador" : "Usuario"}
-                </Box>
-              </Text>
-
               <HStack spacing={3} mt={2}>
                 <Button
                   leftIcon={<FiCheck />}
-                  colorScheme="green"
-                  variant={selectedUser.colaborador ? "solid" : "outline"}
-                  isDisabled={selectedUser.colaborador}   // deshabilitar si ya es colaborador
-                  onClick={() => setAsColaborador(selectedUser.id)}
+                  backgroundColor="#4ade80"
+                  
                 >
-                  Colaborador
-                </Button>
-                <Button
+                  {/*onClick={() => /*Eliminar usuario*/}
+                  Si
+                </Button><Button
                   leftIcon={<FiX />}
-                  colorScheme="red"
-                  variant={!selectedUser.colaborador ? "solid" : "outline"}
-                  isDisabled={!selectedUser.colaborador}  // deshabilitar si ya es usuario
-                  onClick={() => setAsUsuario(selectedUser.id)}
+                  backgroundColor="gray.100"
+                  color="black"
                 >
-                  Usuario
+                  {/*onClick={() => /*Quitar selecion*/}
+                  No
                 </Button>
               </HStack>
 

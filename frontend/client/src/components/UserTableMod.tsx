@@ -5,7 +5,9 @@ import {
   Box, 
   HStack, 
   VStack, 
-  Text 
+  Text,
+  Field,
+  Input
 } from "@chakra-ui/react";
 import { useState, useEffect, useMemo } from "react";
 import { FiCheck, FiX } from "react-icons/fi";
@@ -177,10 +179,10 @@ const UserTable = () => {
           p={4}
           bg="gray.50"
         >
-          {selectedUser ? (
+         {selectedUser ? (
             <VStack align="stretch" spacing={3}>
               <Text fontWeight="bold" fontSize="lg">
-                Editar rol
+                Editar Usuario
               </Text>
               <Text fontSize="sm" color="gray.600">
                 {selectedUser.name} <br />
@@ -189,37 +191,19 @@ const UserTable = () => {
                 </Box>
               </Text>
 
-              <Text fontSize="sm" mt={2}>
-                Estado actual:{" "}
-                <Box
-                  as="span"
-                  fontWeight="bold"
-                  color={selectedUser.colaborador ? "green.500" : "gray.600"}
-                >
-                  {selectedUser.colaborador ? "Colaborador" : "Usuario"}
-                </Box>
-              </Text>
+              <Field.Root>
+                <Field.Label>Nombre de usuario</Field.Label>
+                <Input placeholder="UsuarioEjemplo" />
+              </Field.Root>
+              <Field.Root>
+                <Field.Label>Correo de Usuario</Field.Label>
+                <Input placeholder="yo@ejemplo.cl" />
+              </Field.Root>
+              <Field.Root>
+                <Field.Label>Contraseña de usuario</Field.Label>
+                <Input placeholder="contraseña123" />
+              </Field.Root>
 
-              <HStack spacing={3} mt={2}>
-                <Button
-                  leftIcon={<FiCheck />}
-                  colorScheme="green"
-                  variant={selectedUser.colaborador ? "solid" : "outline"}
-                  isDisabled={selectedUser.colaborador}   // deshabilitar si ya es colaborador
-                  onClick={() => setAsColaborador(selectedUser.id)}
-                >
-                  Colaborador
-                </Button>
-                <Button
-                  leftIcon={<FiX />}
-                  colorScheme="red"
-                  variant={!selectedUser.colaborador ? "solid" : "outline"}
-                  isDisabled={!selectedUser.colaborador}  // deshabilitar si ya es usuario
-                  onClick={() => setAsUsuario(selectedUser.id)}
-                >
-                  Usuario
-                </Button>
-              </HStack>
 
               {pendingChanges[selectedUser.id] !== undefined && (
                 <Text fontSize="xs" color="orange.500">
