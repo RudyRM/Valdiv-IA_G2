@@ -53,9 +53,6 @@ export default function HeroChatbot() {
               <Button as={Link} to='/us' variant={'link'} colorScheme={'blue'}>
                 Saber más
               </Button>
-              <Button as={Link} to='/admin' variant={'link'} colorScheme={'blue'}>
-                Admin
-              </Button>
             </Stack>
           </Box>
 

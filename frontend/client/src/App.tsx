@@ -7,7 +7,8 @@ import Register from "./pages/register/Register";
 import Login from "./pages/login/Login";
 import Us from "./pages/Us/Us";
 import ProtectedRoute from "./auth/ProtectedRoute";
-import Admin from "./pages/admin/Admin";
+import Admin from "./pages/Admin/admin";
+import Admin_page from "./pages/Admin_page/Admin_page";
 
 const App: React.FC = () => {
   return (
@@ -18,6 +19,7 @@ const App: React.FC = () => {
       <Route path="/us" element={<Us />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+      <Route path="/admin_page" element={<Admin_page />} />
 
 
       {/* Rutas protegidas */}
@@ -38,7 +40,6 @@ const App: React.FC = () => {
           </ProtectedRoute>
         }
       />
-
 
     </Routes> 
   );

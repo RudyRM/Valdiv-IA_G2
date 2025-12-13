@@ -11,7 +11,7 @@ import LocalTableVer from "../../components/LocalTableVer";
 import { FiUserCheck, FiUserX, FiUsers, FiFilePlus, FiFileMinus, FiFileText, FiCheckCircle, FiTool} from "react-icons/fi";
 
 
-const Admin = () => {
+const Admin_page = () => {
   const [value, setValue] = useState<string|null>("React")
 
   return (
@@ -86,4 +86,4 @@ const components = {
   local_ver: () => <LocalTableVer/>
 }
 
-export default Admin;
+export default Admin_page;
