@@ -13,4 +13,4 @@ COPY . .
 EXPOSE 8089
 
 # Script de arranque
-CMD bash -c "ollama pull $MODEL && uvicorn app:app --host 0.0.0.0 --port 8089"
+CMD bash -c "uvicorn app:app --host 0.0.0.0 --port 8089"

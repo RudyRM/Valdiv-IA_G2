@@ -162,12 +162,6 @@ const Sidebar: React.FC<SidebarProps> = ({
               <Text fontSize="sm" fontWeight="bold">Categorías</Text>
             </HStack>
 
-            <CategorySelector
-              categories={categories}
-              selectedCategories={selectedCategories}
-              onChangeCategories={onChangeCategories}
-              isOpen={true}
-            />
           </Box>
         ) : (
           <Button
