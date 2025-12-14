@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const CONTEXT_URL = process.env.CONTEXT_URL || 'http://localhost:8001/context';
+const CONTEXT_URL = process.env.CONTEXT_URL || 'http://context-server:8001/context';
 const TIMEOUT_MS = parseInt(process.env.CONTEXT_TIMEOUT_MS || '30000', 10);
 
 export async function fetchContext(query, opts = {}) {
