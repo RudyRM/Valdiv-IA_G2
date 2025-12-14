@@ -64,7 +64,7 @@ services:
       - ./databases/historial/.env
     volumes:
       - mongo_data:/data/db
-      - ./databases/historial/mongo-init/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./databases/historial/mongo-init/init.js:/docker-entrypoint-initdb.d/init.js
     restart: always
     networks:
       - red_taller_software
@@ -134,7 +134,7 @@ services:
 
   context-server:
     build:
-      context: ./backend/src/utils/context/
+      context: ./context/
     container_name: ${GROUP}_${PROJECT}_context
     ports:
       - "8001:8001"
