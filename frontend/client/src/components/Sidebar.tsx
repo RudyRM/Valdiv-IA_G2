@@ -58,7 +58,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   // El "Nuevo Chat" está activo si currentSessionId es null
   const isNewChatActive = currentSessionId === null;
 
-  // --- Información del usuario (sin cambios) ---
+  // --- Información del usuario ---
   const userData = localStorage.getItem("user");
   const user = userData ? JSON.parse(userData) : null;
   const userEmail = user?.email || "user@example.com";
@@ -74,19 +74,15 @@ const Sidebar: React.FC<SidebarProps> = ({
   return (
     <Box
       as="nav"
-      // --- Lógica Responsiva ---
       position={isMobile ? "absolute" : "static"} // Posición absoluta en móvil
-      // Ancho: 285px en móvil (si está abierto), responsivo en desktop
-      w={isMobile ? "285px" : isOpen ? "285px" : "72px"}
+      w={isMobile ? "285px" : isOpen ? "285px" : "72px"} // Ancho responsivo
       h="100vh"
-      // Animación: Deslizamiento (transform) en móvil, cambio de ancho (width) en desktop
       transform={
         isMobile ? (isOpen ? "translateX(0)" : "translateX(-100%)") : "none"
       }
       transition={isMobile ? "transform 0.3s ease" : "width 0.3s ease"}
-      zIndex={isMobile ? 1000 : 1} // z-index alto para estar sobre el overlay
-      boxShadow={isMobile && isOpen ? "xl" : "none"} // Sombra en móvil
-      // --- Fin Lógica Responsiva ---
+      zIndex={isMobile ? 1000 : 1}
+      boxShadow={isMobile && isOpen ? "xl" : "none"}
       bg={bg}
       color={textColor}
       overflow="hidden"
@@ -94,7 +90,6 @@ const Sidebar: React.FC<SidebarProps> = ({
       borderRight="1px solid"
       borderColor={borderColor}
     >
-      {/* Usamos Flex con direction column para que el footer se pegue abajo */}
       <Flex direction="column" h="100%">
         {/* --- Header del Sidebar --- */}
         <Box
@@ -127,8 +122,6 @@ const Sidebar: React.FC<SidebarProps> = ({
             justifyContent="center"
             _hover={{ bg: hoverBg }}
           >
-            {/* Este botón ahora sirve para cerrar en móvil (FiX) 
-                o abrir/cerrar en desktop (FiX / FiMenu) */}
             <Box as={isOpen ? FiX : FiMenu} w={6} h={6} color={textColor} />
           </Button>
         </Box>
@@ -137,18 +130,18 @@ const Sidebar: React.FC<SidebarProps> = ({
         <Button
           size="sm"
           variant="ghost"
-          bg={isNewChatActive ? selectedBg : "transparent"} // Resaltar si está activo
+          bg={isNewChatActive ? selectedBg : "transparent"}
           _hover={{ bg: hoverBg }}
           display="flex"
           alignItems="center"
           justifyContent={isOpen ? "flex-start" : "center"}
-          onClick={onNewChat} // Usa el handler del padre
+          onClick={onNewChat}
         >
           <Box as={FiMessageSquare} w={4} h={4} mr={isOpen ? 2 : 0} />
           {isOpen && "Nueva conversación"}
         </Button>
 
-        {/* --- Botón Buscar (funcionalidad no implementada) --- */}
+        {/* --- Botón Buscar --- */}
         <Button
           size="sm"
           variant="ghost"
@@ -160,6 +153,36 @@ const Sidebar: React.FC<SidebarProps> = ({
           <Box as={FiSearch} w={4} h={4} mr={isOpen ? 2 : 0} />
           {isOpen ? "Buscar conversación" : null}
         </Button>
+
+        {/* --- Filtros/Categorías --- */}
+        {isOpen ? (
+          <Box mt={3} mb={2} p={2} border="1px solid" borderColor={borderColor} borderRadius="md">
+            <HStack mb={2} color="gray.600">
+              <Box as={FiHash} />
+              <Text fontSize="sm" fontWeight="bold">Categorías</Text>
+            </HStack>
+
+            <CategorySelector
+              categories={categories}
+              selectedCategories={selectedCategories}
+              onChangeCategories={onChangeCategories}
+              isOpen={true}
+            />
+          </Box>
+        ) : (
+          <Button
+            size="sm"
+            variant="ghost"
+            _hover={{ bg: hoverBg }}
+            display="flex"
+            alignItems="center"
+            justifyContent="center"
+            onClick={toggleSidebar}
+            mt={2}
+          >
+            <Box as={FiHash} w={4} h={4} />
+          </Button>
+        )}
 
         {/* --- Título de la Lista de Chats --- */}
         {isOpen && (
@@ -177,13 +200,12 @@ const Sidebar: React.FC<SidebarProps> = ({
 
         {/* --- Lista de Sesiones (Contenedor con Scroll) --- */}
         <VStack
-          flex="1" // Ocupa el espacio restante
-          overflowY="auto" // Permite scroll
+          flex="1"
+          overflowY="auto"
           align="stretch"
           spacing={1}
         >
           {sessions.map((session) => {
-            // Usamos el primer mensaje como título, o el ID si no hay mensajes
             const title = session.messages[0]?.content || session.session_id;
             const isActive = session.session_id === currentSessionId;
 
@@ -192,15 +214,14 @@ const Sidebar: React.FC<SidebarProps> = ({
                 key={session.session_id}
                 size="sm"
                 variant="ghost"
-                bg={isActive ? selectedBg : "transparent"} // Resaltar si está activo
+                bg={isActive ? selectedBg : "transparent"}
                 _hover={{ bg: hoverBg }}
                 display="flex"
                 alignItems="center"
                 justifyContent={isOpen ? "flex-start" : "center"}
-                onClick={() => onSelectSession(session.session_id)} // Usa el handler del padre
-                pl={isOpen ? 4 : 0} // Indentación
+                onClick={() => onSelectSession(session.session_id)}
+                pl={isOpen ? 4 : 0}
               >
-                {/* Usamos un ícono diferente para distinguirlo del "nuevo chat" */}
                 {isOpen && (
                   <Text
                     noOfLines={1}
@@ -218,7 +239,6 @@ const Sidebar: React.FC<SidebarProps> = ({
 
         {/* --- Footer (Menú de Usuario) --- */}
         <Box mt="auto" pt={3} borderTop="1px solid" borderColor={borderColor}>
-          {/* ... (El código del footer con el menú de usuario no necesita cambios) ... */}
           <Box>
             <Button
               variant="ghost"
@@ -250,7 +270,6 @@ const Sidebar: React.FC<SidebarProps> = ({
                     <Text fontSize="sm" noOfLines={1}>
                       {userEmail}
                     </Text>
-
                     {user?.colaborador && (
                       <Box
                         as="span"

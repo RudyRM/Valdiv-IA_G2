@@ -29,7 +29,7 @@ const UserTable = () => {
   useEffect(() => {
     const fetchUsers = async () => {
       try {
-        const res = await fetch(`${API_URL}/api/users`, {
+        const res = await fetch(`${API_URL}/api/users_admin`, {
           headers: {
             "Content-Type": "application/json",
           },
@@ -87,7 +87,7 @@ const UserTable = () => {
     try {
       setSaving(true);
 
-      const res = await fetch(`${API_URL}/api/users/colaborador-batch`, {
+      const res = await fetch(`${API_URL}/api/users_admin/colaborador-batch`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

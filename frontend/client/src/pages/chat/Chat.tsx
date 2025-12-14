@@ -68,7 +68,8 @@ const Chat: React.FC = () => {
       try {
         const user = JSON.parse(userData);
         setUserEmail(user?.email || null);
-        setIsColaborador(user?.colaborador ?? false);  // ← AQUÍ
+        setIsColaborador(user?.colaborador ?? false);
+
 
       } catch (error) {
         console.error("Error parseando 'user' de localStorage:", error);

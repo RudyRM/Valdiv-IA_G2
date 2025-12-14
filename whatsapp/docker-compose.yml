@@ -3,7 +3,7 @@ volumes:
 
 services:
   whatsapp-bot:
-    container_name: valdiv-ia-whatsapp-bot
+    container_name: ${GROUP}_${PROJECT}_whatsapp
     env_file:
       - ./.env
     build:
@@ -19,6 +19,11 @@ services:
     cap_add:
       - SYS_ADMIN
     shm_size: "1gb"
+    labels:
+      - "org.uach.group=${GROUP}"
+      - "org.uach.project=${PROJECT}"
+      - "org.uach.service=whatsapp"
+      - "logging=promtail"
 
 
 networks:
