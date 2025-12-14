@@ -1,7 +1,0 @@
-Nombre: Plaza de Los Ríos Mall
-Dirección: Arauco 561, 5110640 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, shopping_mall
-Rating: 4.1
-Teléfono: (63) 224 0000
-Horario: lunes: 10:00–20:00 | martes: 10:00–20:00 | miércoles: 10:00–20:00 | jueves: 10:00–20:00 | viernes: 10:00–20:30 | sábado: 10:00–20:30 | domingo: 11:00–20:00
-Web: http://www.plazadelosrios.cl/

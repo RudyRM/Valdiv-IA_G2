@@ -1,7 +1,0 @@
-Nombre: Meson Bravo
-Dirección: Camilo Henríquez 906, 5110756 Valdivia, Los Ríos, Chile
-Tipo: establishment, food, point_of_interest, restaurant
-Rating: 3.7
-Teléfono: 9 5789 4449
-Horario: lunes: 18:00–24:00 | martes: 16:00–24:00 | miércoles: 12:30–24:00 | jueves: 12:30–24:00 | viernes: 12:30–1:00 | sábado: 12:30–1:00 | domingo: 12:30–24:00
-Web: http://instagram.com/mesonbravo

@@ -1,7 +1,0 @@
-Nombre: La Pizzeria de Renzo
-Dirección: Saelzer 40, 5110221 Valdivia, Los Ríos, Chile
-Tipo: establishment, food, point_of_interest, restaurant, store
-Rating: 4.6
-Teléfono: (63) 234 7400
-Horario: lunes: Cerrado | martes: 13:00–20:50 | miércoles: 13:00–20:50 | jueves: 13:00–21:20 | viernes: 13:00–21:20 | sábado: 13:00–21:20 | domingo: 13:00–15:30
-Web: http://www.lapizzeriaderenzo.cl/

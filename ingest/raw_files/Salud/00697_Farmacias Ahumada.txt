@@ -1,7 +1,0 @@
-Nombre: Farmacias Ahumada
-Dirección: Arauco 561, local 144, 5110640 Valdivia, Los Ríos, Chile
-Tipo: establishment, health, pharmacy, point_of_interest, store
-Rating: 3.7
-Teléfono: 
-Horario: lunes: 10:00–20:30 | martes: 10:00–20:30 | miércoles: 10:00–20:30 | jueves: 10:00–20:30 | viernes: 10:00–20:30 | sábado: 10:00–20:30 | domingo: 11:00–21:00
-Web: https://www.farmaciasahumada.cl/

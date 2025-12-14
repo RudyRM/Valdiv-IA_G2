@@ -1,7 +1,0 @@
-Nombre: Chocolatería y Pastelería Peumayen
-Dirección: Arauco 241, 5110613 Valdivia, Los Ríos, Chile
-Tipo: bakery, establishment, food, point_of_interest, store
-Rating: 4.4
-Teléfono: 2241051
-Horario: lunes: 9:00–19:10 | martes: 9:00–19:10 | miércoles: 9:00–19:10 | jueves: 9:00–19:10 | viernes: 9:00–19:10 | sábado: 10:00–19:00 | domingo: Cerrado
-Web: https://www.facebook.com/peumayenchocolateria

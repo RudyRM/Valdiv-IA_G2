@@ -1,7 +1,0 @@
-Nombre: Unimarc
-Dirección: Bombero Classing 204, Valdivia, Los Ríos, Chile
-Tipo: establishment, food, grocery_or_supermarket, point_of_interest, store, supermarket
-Rating: 3.8
-Teléfono: 600 600 0025
-Horario: lunes: 8:30–21:30 | martes: 8:30–21:30 | miércoles: 8:30–21:30 | jueves: 8:30–21:30 | viernes: 8:30–21:30 | sábado: 8:30–21:30 | domingo: 8:30–20:30
-Web: https://www.unimarc.cl/

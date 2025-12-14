@@ -1,7 +1,0 @@
-Nombre: Deptos EL TORREON DEL CALLE CALLE
-Dirección: 5900000 Valdivia, Los Ríos, Chile
-Tipo: establishment, lodging, point_of_interest
-Rating: 5
-Teléfono: 9 8159 2427
-Horario: lunes: 12:00–22:00 | martes: 12:00–22:00 | miércoles: 12:00–22:00 | jueves: 12:00–22:00 | viernes: 12:00–22:00 | sábado: 12:00–22:00 | domingo: 12:00–22:00
-Web: 

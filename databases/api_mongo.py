@@ -61,7 +61,7 @@ def eliminar_todo():
 ## Elimina todos los locales
 @app.post("/eliminar/locales")
 def eliminar_todos_locales():
-    check = delete_all_places
+    check = delete_all_places()
     return {"estado" : check}
 
 ## Elimina todas las instancias de local que tengan el mismo nombre
@@ -79,7 +79,7 @@ def eliminar_todos_locales():
 ## Elimina todas las instancias de eventos que compartan el mismo nombre
 @app.post("/eliminar/eventos/{nombre_evento}")
 def eliminat_evento(nombre_evento:str):
-    check = delete_event()
+    check = delete_event(nombre_evento)
     return {"estado" : check}
 
 ### Modificar elemento

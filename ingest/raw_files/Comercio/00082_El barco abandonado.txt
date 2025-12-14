@@ -1,7 +1,0 @@
-Nombre: El barco abandonado
-Dirección: Arica 2233, 5111193 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, tourist_attraction
-Rating: 4.4
-Teléfono: 
-Horario: 
-Web: 

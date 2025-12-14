@@ -1,7 +1,0 @@
-Nombre: El Club Resto-Bar
-Dirección: Baquedano 669, 5110709 Valdivia, Los Ríos, Chile
-Tipo: bar, establishment, food, point_of_interest, restaurant
-Rating: 4.9
-Teléfono: 9 7665 6436
-Horario: lunes: Cerrado | martes: 19:30–24:00 | miércoles: 19:30–24:00 | jueves: 19:30–24:00 | viernes: 19:30–24:00 | sábado: 19:30–24:00 | domingo: Cerrado
-Web: https://www.cervezamarabunta.cl/

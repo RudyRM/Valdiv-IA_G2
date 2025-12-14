@@ -1,7 +1,0 @@
-Nombre: Clinica Advance Dental Valdivia
-Dirección: Carampangue 455, 5110333 Valdivia, Los Ríos, Chile
-Tipo: establishment, health, point_of_interest
-Rating: 4.8
-Teléfono: (63) 254 0837
-Horario: lunes: 9:00–18:30 | martes: 9:00–18:30 | miércoles: 9:00–18:30 | jueves: 9:00–18:30 | viernes: 9:00–18:30 | sábado: 10:00–13:00 | domingo: Cerrado
-Web: 

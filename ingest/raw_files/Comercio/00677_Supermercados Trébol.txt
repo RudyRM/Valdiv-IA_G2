@@ -1,7 +1,0 @@
-Nombre: Supermercados Trébol
-Dirección: René Schneider, 5091121 Valdivia, Los Ríos, Chile
-Tipo: establishment, food, grocery_or_supermarket, point_of_interest, store, supermarket
-Rating: 4.1
-Teléfono: 
-Horario: lunes: 8:30–20:30 | martes: 8:30–20:30 | miércoles: 8:30–20:30 | jueves: 8:30–20:30 | viernes: 8:30–21:00 | sábado: 8:30–21:00 | domingo: 9:00–20:00
-Web: http://supertrebol.cl/

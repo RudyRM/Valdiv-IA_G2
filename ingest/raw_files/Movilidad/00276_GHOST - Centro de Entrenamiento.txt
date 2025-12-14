@@ -1,7 +1,0 @@
-Nombre: GHOST - Centro de Entrenamiento
-Dirección: Av. Pedro Montt 4035, 5091069 Valdivia, Los Ríos, Chile
-Tipo: establishment, gym, health, point_of_interest
-Rating: 5
-Teléfono: 
-Horario: 
-Web: 

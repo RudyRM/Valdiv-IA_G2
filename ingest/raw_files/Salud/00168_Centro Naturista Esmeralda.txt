@@ -1,7 +1,0 @@
-Nombre: Centro Naturista Esmeralda
-Dirección: Galeria Santiago - Arauco 384, L. 11, Valdivia, Los Ríos, Chile
-Tipo: establishment, health, pharmacy, point_of_interest, store
-Rating: 5
-Teléfono: (63) 229 8838
-Horario: lunes: 9:30–18:00 | martes: 9:30–18:00 | miércoles: 9:30–18:00 | jueves: 9:30–18:00 | viernes: 9:30–18:00 | sábado: 10:00–14:00 | domingo: Cerrado
-Web: 

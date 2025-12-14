@@ -1,7 +1,0 @@
-Nombre: Copiaysen
-Dirección: Camilo Henríquez 637, 5110613 Valdivia, Los Ríos, Chile
-Tipo: book_store, establishment, point_of_interest, store
-Rating: 4.4
-Teléfono: (63) 243 0252
-Horario: lunes: 8:30–19:00 | martes: 8:30–19:00 | miércoles: 8:30–19:00 | jueves: 8:30–19:00 | viernes: 8:30–19:00 | sábado: 9:00–14:00 | domingo: Cerrado
-Web: https://www.facebook.com/Copiaysen/

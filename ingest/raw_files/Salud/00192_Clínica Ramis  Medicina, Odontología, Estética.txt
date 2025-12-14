@@ -1,7 +1,0 @@
-Nombre: Clínica Ramis | Medicina, Odontología, Estética
-Dirección: Beauchef 683, Valdivia, Los Ríos, Chile
-Tipo: dentist, doctor, establishment, health, hospital, point_of_interest
-Rating: 3.9
-Teléfono: (63) 221 4778
-Horario: lunes: 8:30–21:00 | martes: 8:30–21:00 | miércoles: 8:30–21:00 | jueves: 8:30–21:00 | viernes: 8:30–21:00 | sábado: 9:30–17:00 | domingo: Cerrado
-Web: https://www.clinicaramis.cl/

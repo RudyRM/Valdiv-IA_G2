@@ -1,7 +1,0 @@
-Nombre: Coopeuch
-Dirección: San Carlos N° 195, Local 8, 5110572 Valdivia, Los Ríos, Chile
-Tipo: bank, establishment, finance, insurance_agency, point_of_interest
-Rating: 2.2
-Teléfono: 600 200 1200
-Horario: lunes: 9:00–17:00 | martes: 9:00–17:00 | miércoles: 9:00–17:00 | jueves: 9:00–17:00 | viernes: 9:00–16:00 | sábado: Cerrado | domingo: Cerrado
-Web: https://www.coopeuch.cl/

@@ -1,7 +1,0 @@
-Nombre: Bazar y Ferretería "Donde Luchito"
-Dirección: Av. Circunvalación Sur 2645, 5090943 Valdivia, Los Ríos, Chile
-Tipo: establishment, home_goods_store, point_of_interest, store
-Rating: 4.6
-Teléfono: 9 7649 5732
-Horario: lunes: 9:00–20:00 | martes: 9:00–19:00 | miércoles: 10:00–20:00 | jueves: 9:00–20:00 | viernes: 9:00–20:00 | sábado: 10:00–18:00 | domingo: Cerrado
-Web: 

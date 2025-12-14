@@ -1,7 +1,0 @@
-Nombre: Hotel Terrapuerto, Valdivia
-Dirección: Anfión Muñoz 360, 5110509 Valdivia, Los Ríos, Chile
-Tipo: establishment, lodging, point_of_interest
-Rating: 4.3
-Teléfono: (63) 227 6350
-Horario: lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Abierto 24 horas | domingo: Abierto 24 horas
-Web: 

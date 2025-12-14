@@ -1,7 +1,0 @@
-Nombre: Génesis
-Dirección: T-352, Valdivia, Los Ríos, Chile
-Tipo: establishment, food, point_of_interest, store
-Rating: 4.8
-Teléfono: 9 8282 9490
-Horario: lunes: 9:30–20:00 | martes: 9:30–20:00 | miércoles: 9:30–20:00 | jueves: 9:30–20:00 | viernes: 9:30–20:00 | sábado: 9:30–19:00 | domingo: 9:30–19:00
-Web: 

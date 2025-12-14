@@ -1,7 +1,0 @@
-Nombre: Casino Bar Y Pool
-Dirección: Arauco 128, 5111618 Valdivia, Los Ríos, Chile
-Tipo: bar, establishment, point_of_interest
-Rating: 4.4
-Teléfono: 9 6845 0629
-Horario: lunes: 10:30–2:00 | martes: 10:30–2:00 | miércoles: 10:30–2:00 | jueves: 10:30–2:00 | viernes: 10:30–2:00 | sábado: 11:00–2:00 | domingo: Cerrado
-Web: 

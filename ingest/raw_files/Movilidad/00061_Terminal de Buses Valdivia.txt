@@ -1,7 +1,0 @@
-Nombre: Terminal de Buses Valdivia
-Dirección: 5110509 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest
-Rating: 4.4
-Teléfono: (63) 222 0498
-Horario: lunes: 6:00–24:00 | martes: 6:00–24:00 | miércoles: 6:00–24:00 | jueves: 6:00–24:00 | viernes: 6:00–24:00 | sábado: 6:00–24:00 | domingo: 6:00–24:00
-Web: http://www.terminalvaldivia.cl/

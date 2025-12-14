@@ -1,7 +1,0 @@
-Nombre: Coop de Ahorro y Credito Union y Patria
-Dirección: Pedro de Valdivia 516, Dp 22, 5110753 Valdivia, Los Ríos, Chile
-Tipo: bank, establishment, finance, point_of_interest
-Rating: 3
-Teléfono: (63) 228 7555
-Horario: 
-Web: 

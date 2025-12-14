@@ -1,7 +1,0 @@
-Nombre: BAR VALDIVIA
-Dirección: Pl. Pedro de Valdivia 1764, 7501047 Providencia, Región Metropolitana, Chile
-Tipo: bar, establishment, point_of_interest
-Rating: 4.3
-Teléfono: (2) 2419 2966
-Horario: lunes: 13:00–1:00 | martes: 13:00–1:00 | miércoles: 13:00–2:00 | jueves: 13:00–2:00 | viernes: 13:00–2:00 | sábado: 13:00–2:00 | domingo: 13:00–24:00
-Web: http://www.barvaldivia.cl/

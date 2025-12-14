@@ -1,7 +1,0 @@
-Nombre: Centro Comercial Santiago
-Dirección: Arauco 384, local 20, 5110500 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, shopping_mall
-Rating: 
-Teléfono: 
-Horario: 
-Web: 

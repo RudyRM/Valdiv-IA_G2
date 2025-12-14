@@ -1,7 +1,0 @@
-Nombre: Farmacias Salcobrand
-Dirección: Arauco N° 697, Valdivia, Los Ríos, Chile
-Tipo: establishment, health, pharmacy, point_of_interest, store
-Rating: 3
-Teléfono: 600 360 6000
-Horario: lunes: 9:00–21:00 | martes: 9:00–21:00 | miércoles: 9:00–21:00 | jueves: 9:00–21:00 | viernes: 9:00–21:00 | sábado: 9:00–21:00 | domingo: 10:00–21:00
-Web: https://salcobrand.cl/?utm_campaign=ficha-google&utm_content=local-74&utm_medium=organic+search&utm_source=google-local

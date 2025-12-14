@@ -1,7 +1,0 @@
-Nombre: Santuario de la Naturaleza humedal Cutipay
-Dirección: 5MH4+M2, Valdivia, Los Ríos, Chile
-Tipo: establishment, park, point_of_interest
-Rating: 3.7
-Teléfono: 
-Horario: 
-Web: 

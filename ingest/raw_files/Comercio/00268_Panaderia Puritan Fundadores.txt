@@ -1,7 +1,0 @@
-Nombre: Panaderia Puritan Fundadores
-Dirección: Intendente Luis Damann Asenjo 963, 5090000 Valdivia, Los Ríos, Chile
-Tipo: bakery, establishment, food, point_of_interest, store
-Rating: 4.5
-Teléfono: 9 9642 3070
-Horario: lunes: 7:30–22:00 | martes: 7:30–22:00 | miércoles: 7:30–22:00 | jueves: 7:30–22:00 | viernes: 7:30–22:00 | sábado: 7:30–22:00 | domingo: 7:30–22:00
-Web: http://www.puritanfundadores.cl/

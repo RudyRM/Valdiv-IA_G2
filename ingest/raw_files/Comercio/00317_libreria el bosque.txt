@@ -1,7 +1,0 @@
-Nombre: libreria el bosque
-Dirección: Av. Circunvalación Sur 2302, 5090927 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, store
-Rating: 5
-Teléfono: 9 3191 2181
-Horario: lunes: 8:30–21:00 | martes: 8:30–21:00 | miércoles: 8:30–21:00 | jueves: 8:30–21:00 | viernes: 8:30–21:00 | sábado: 8:30–21:00 | domingo: 10:00–20:00
-Web: https://libreriaelbosque.cl/

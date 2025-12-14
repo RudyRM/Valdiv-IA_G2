@@ -1,7 +1,0 @@
-Nombre: JOTA Restaurant
-Dirección: Oettinger 40, 5110237 Valdivia, Los Ríos, Chile
-Tipo: establishment, food, point_of_interest, restaurant
-Rating: 4.2
-Teléfono: (63) 229 9990
-Horario: lunes: 12:00–1:00 | martes: 12:00–1:00 | miércoles: 12:00–1:00 | jueves: 12:00–1:00 | viernes: 12:00–1:00 | sábado: 12:00–1:00 | domingo: 12:00–1:00
-Web: https://www.instagram.com/eljotavaldivia?igsh=OHJ0eTlqa2VlNjUx

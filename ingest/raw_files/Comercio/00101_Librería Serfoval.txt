@@ -1,7 +1,0 @@
-Nombre: Librería Serfoval
-Dirección: Camilo Henríquez 622, Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, store
-Rating: 4.5
-Teléfono: (63) 222 2628
-Horario: 
-Web: 

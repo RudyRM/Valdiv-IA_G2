@@ -3,17 +3,8 @@ import { motion } from "framer-motion";
 import { MutableRefObject } from "react";
 import loboMarino from "../assets/lobo-marino-cara.png";
 import sealSound from "../assets/seal-sound.mp3";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import { Link } from "@chakra-ui/react";
 
-
-type ChatMsg = {
-  role: "user" | "assistant";
-  content: string;
-  audioUrl?: string;
-  durationSec?: number; 
-};
+type ChatMsg = { role: "user" | "assistant"; content: string };
 
 interface MessageListProps {
   messages: ChatMsg[];
@@ -119,96 +110,14 @@ const MessageList: React.FC<MessageListProps> = ({
               transition: "all 0.15s ease",
             }}
           >
-          {msg.audioUrl && (
-            <Box mb={2}>
-              <audio
-                controls
-                src={msg.audioUrl}
-                preload="metadata"
-                style={{ width: "100%" }}
-              />
-              {typeof msg.durationSec === "number" && msg.durationSec > 0 && (
-                <Text fontSize="xs" color="gray.500" mt={1}>
-                  {Math.round(msg.durationSec)} s
-                </Text>
-              )}
-            </Box>
-          )}
-
-          {/* 👇 Aquí va el contenido Markdown o texto del usuario */}
-          <Box
-            fontSize="15px"
-            lineHeight="1.6"
-            wordBreak="break-word"
-            color={msg.role === "user" ? "white" : "gray.800"}
-            sx={{
-              "& h1, & h2, & h3": {
-                fontWeight: "bold",
-                mt: 2,
-                mb: 1,
-              },
-              "& h1": { fontSize: "lg" },
-              "& h2": { fontSize: "md" },
-              "& h3": { fontSize: "sm" },
-              "& p": { mb: 2 },
-              "& ul, & ol": { pl: 5, mb: 2 },
-              "& li": { mb: 1 },
-              "& blockquote": {
-                borderLeft: "3px solid #38A169",
-                pl: 3,
-                color: "gray.600",
-                fontStyle: "italic",
-                mb: 2,
-              },
-              "& code": {
-                background: "rgba(0,0,0,0.05)",
-                px: 1,
-                borderRadius: "md",
-                fontFamily: "monospace",
-                fontSize: "0.9em",
-              },
-              "& pre": {
-                background: "rgba(0,0,0,0.07)",
-                p: 3,
-                borderRadius: "md",
-                overflowX: "auto",
-                mb: 2,
-              },
-              "& a": {
-                color: "green.500",
-                textDecoration: "underline",
-              },
-            }}
-          >
-          {msg.role === "assistant" ? (
-            <ReactMarkdown
-              remarkPlugins={[remarkGfm]}
-              components={{
-                a: ({ href, children }) => (
-                  <Link
-                    href={href}
-                    color="green.600"
-                    textDecoration="underline"
-                    fontWeight="medium"
-                    _hover={{
-                      color: "green.700",
-                      textDecoration: "underline",
-                      textDecorationThickness: "2px",
-                    }}
-                    isExternal
-                  >
-                    {children}
-                  </Link>
-                ),
-              }}
+            <Text
+              whiteSpace="pre-wrap"
+              fontSize="15px"
+              lineHeight="1.6"
+              wordBreak="break-word"
             >
-              {msg.content.replace(/\\n/g, "\n")}
-            </ReactMarkdown>
-          ) : (
-            <Text whiteSpace="pre-wrap">{msg.content}</Text>
-          )}
-          </Box>
-
+              {msg.content}
+            </Text>
           </MotionBox>
         </Flex>
       ))}

@@ -1,7 +1,0 @@
-Nombre: Centro de Salud Mental Comunitario Las Animas
-Dirección: Av. Pedro Aguirre Cerda 231, 5110450 Valdivia, Los Ríos, Chile
-Tipo: establishment, health, point_of_interest
-Rating: 3.2
-Teléfono: (63) 268 3079
-Horario: lunes: 8:00–17:30 | martes: 8:00–17:30 | miércoles: 8:00–17:30 | jueves: 8:00–17:30 | viernes: 8:00–16:30 | sábado: Cerrado | domingo: Cerrado
-Web: https://www.facebook.com/Cesamco-Las-%C3%81nimas-Valdivia-1886551834989253/?fb_dtsg_ag=AdyV_h8pFivqyDQQ4W12p6rHuVpl00vgIPo7hhJxsYAfAA%3AAdz18lcFTaz3ZpqhW1mMW3-juOPZvR2Q-MmJSRxuZJwPKw

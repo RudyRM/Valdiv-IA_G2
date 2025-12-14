@@ -1,7 +1,0 @@
-Nombre: Panadería El Barrio
-Dirección: Ernesto Riquelme 201, 5110775 Valdivia, Los Ríos, Chile
-Tipo: bakery, establishment, food, point_of_interest, store
-Rating: 
-Teléfono: 
-Horario: 
-Web: 

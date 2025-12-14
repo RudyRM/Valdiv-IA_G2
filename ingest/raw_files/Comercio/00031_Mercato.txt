@@ -1,7 +1,0 @@
-Nombre: Mercato
-Dirección: Av. Los Robles 100, 5110236 Valdivia, Los Ríos, Chile
-Tipo: establishment, food, point_of_interest, restaurant
-Rating: 4.7
-Teléfono: (63) 262 5346
-Horario: lunes: Cerrado | martes: 12:50–22:30 | miércoles: 12:50–22:30 | jueves: 12:50–23:00 | viernes: 12:50–23:00 | sábado: 12:50–23:00 | domingo: 12:50–21:30
-Web: http://www.mercato.cl/

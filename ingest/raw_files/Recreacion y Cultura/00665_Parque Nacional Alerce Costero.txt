@@ -1,7 +1,0 @@
-Nombre: Parque Nacional Alerce Costero
-Dirección: La Unión, Los Ríos, Chile
-Tipo: establishment, park, point_of_interest, tourist_attraction
-Rating: 4.6
-Teléfono: (64) 222 1320
-Horario: lunes: Cerrado | martes: Cerrado | miércoles: Cerrado | jueves: 10:30–13:00, 14:30–17:30 | viernes: 10:30–13:00, 14:30–17:30 | sábado: 10:30–13:00, 14:30–17:30 | domingo: 10:30–13:00, 14:30–17:30
-Web: https://www.conaf.cl/parques/parque-nacional-alerce-costero/

@@ -1,7 +1,0 @@
-Nombre: Aroma Verde Hotel Boutique
-Dirección: Pedro de Valdivia 579, 5110544 Valdivia, Los Ríos, Chile
-Tipo: establishment, lodging, point_of_interest
-Rating: 4.5
-Teléfono: 9 8197 6213
-Horario: 
-Web: 

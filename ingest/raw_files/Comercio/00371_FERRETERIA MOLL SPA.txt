@@ -1,7 +1,0 @@
-Nombre: FERRETERIA MOLL SPA
-Dirección: AV. PICARTE 758 AV. PICARTE 752 AV. PICARTE 760 - Chacabuco 755, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, hardware_store, point_of_interest, store
-Rating: 5
-Teléfono: (63) 255 6248
-Horario: lunes: 8:30–18:30 | martes: 8:30–18:30 | miércoles: 8:30–18:30 | jueves: 8:30–18:30 | viernes: 8:30–18:30 | sábado: 9:00–15:00 | domingo: Cerrado
-Web: 

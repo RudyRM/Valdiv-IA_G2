@@ -1,7 +1,0 @@
-Nombre: Disco Vogue Panguipulli
-Dirección: PALGUIN HJ - 2 LT A 2 #2 COMUNA, Panguipulli, Los Ríos, Chile
-Tipo: bar, establishment, night_club, point_of_interest
-Rating: 4.1
-Teléfono: 
-Horario: lunes: Cerrado | martes: Cerrado | miércoles: Cerrado | jueves: Cerrado | viernes: 0:00–4:30 | sábado: 0:00–4:30 | domingo: Cerrado
-Web: http://www.vogue.cl/

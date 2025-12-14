@@ -1,7 +1,0 @@
-Nombre: Primera Notaría de Valdivia, Notaría Pablo Valenzuela
-Dirección: Independencia 625, 5110566 Valdivia, Los Ríos, Chile
-Tipo: establishment, finance, point_of_interest
-Rating: 3.2
-Teléfono: (63) 224 9099
-Horario: lunes: 9:00–14:00, 15:00–17:00 | martes: 9:00–14:00, 15:00–17:00 | miércoles: 9:00–14:00, 15:00–17:00 | jueves: 9:00–14:00, 15:00–17:00 | viernes: 9:00–14:00, 15:00–17:00 | sábado: 10:00–14:30 | domingo: Cerrado
-Web: https://notariapvp.cl/

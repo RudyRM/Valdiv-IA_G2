@@ -1,7 +1,0 @@
-Nombre: PANICO
-Dirección: Los Laureles 075, piso 2, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest
-Rating: 4.9
-Teléfono: 9 8409 5683
-Horario: lunes: 8:30–18:30 | martes: 8:30–18:30 | miércoles: 8:30–18:30 | jueves: 8:30–18:30 | viernes: 8:30–18:30 | sábado: Cerrado | domingo: Cerrado
-Web: https://www.somospanico.cl/

@@ -1,6 +1,5 @@
 .env
-node_modules
+node_modules/
 __pycache__
-databases/redis_data/dump.rdb
 .venv
-databases/redis_data/
+backend/node_modules/

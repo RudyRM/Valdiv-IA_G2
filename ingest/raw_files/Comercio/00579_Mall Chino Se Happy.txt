@@ -1,7 +1,0 @@
-Nombre: Mall Chino Se Happy
-Dirección: Av. Ramón Picarte 720, 5110471 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, shopping_mall
-Rating: 4.4
-Teléfono: 
-Horario: 
-Web: 

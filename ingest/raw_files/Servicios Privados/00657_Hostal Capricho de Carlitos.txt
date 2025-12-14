@@ -1,7 +1,0 @@
-Nombre: Hostal Capricho de Carlitos
-Dirección: Lado terminal de buses - Av. Ramón Picarte 1022, 5110547 Valdivia, Los Ríos, Chile
-Tipo: establishment, lodging, point_of_interest
-Rating: 3.5
-Teléfono: 9 3294 1001
-Horario: 
-Web: 

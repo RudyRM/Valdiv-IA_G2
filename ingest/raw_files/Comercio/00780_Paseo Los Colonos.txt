@@ -1,7 +1,0 @@
-Nombre: Paseo Los Colonos
-Dirección: Av. Los Robles 140, Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, shopping_mall
-Rating: 4.5
-Teléfono: 
-Horario: lunes: 9:00–22:00 | martes: 9:00–22:00 | miércoles: 9:00–22:00 | jueves: 9:00–22:00 | viernes: 9:00–22:00 | sábado: 9:00–22:00 | domingo: 9:00–20:00
-Web: http://www.propiedadesenvaldivia.com/

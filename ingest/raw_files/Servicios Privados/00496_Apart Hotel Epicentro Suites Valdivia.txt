@@ -1,7 +1,0 @@
-Nombre: Apart Hotel Epicentro Suites Valdivia
-Dirección: Carampangue 500, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, lodging, point_of_interest
-Rating: 4.8
-Teléfono: 9 8978 4477
-Horario: 
-Web: http://www.epicentrosuites.cl/

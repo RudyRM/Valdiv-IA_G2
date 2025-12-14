@@ -1,7 +1,0 @@
-Nombre: UP_Osorno
-Dirección: Bernardo O'Higgins 615, Local 10, 5312351 Osorno, Los Lagos, Chile
-Tipo: establishment, night_club, point_of_interest
-Rating: 4.3
-Teléfono: 9 9477 8810
-Horario: lunes: Cerrado | martes: Cerrado | miércoles: Cerrado | jueves: Cerrado | viernes: 23:30–5:00 | sábado: 23:30–5:00 | domingo: Cerrado
-Web: 

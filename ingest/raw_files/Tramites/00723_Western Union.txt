@@ -1,7 +1,0 @@
-Nombre: Western Union
-Dirección: Av. Ramón Picarte 1702, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, finance, point_of_interest
-Rating: 3
-Teléfono: 9 5783 2060
-Horario: lunes: 9:00–18:00 | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 9:00–18:00 | sábado: 10:00–13:00 | domingo: Cerrado
-Web: 

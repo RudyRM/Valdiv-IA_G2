@@ -1,7 +1,0 @@
-Nombre: Transfer Valdivia
-Dirección: Carelmapu 2477, 5091071 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest
-Rating: 4.8
-Teléfono: (63) 222 5533
-Horario: lunes: 8:00–20:00 | martes: 8:00–20:00 | miércoles: 8:00–20:00 | jueves: 8:00–20:00 | viernes: 8:00–20:00 | sábado: 8:00–20:00 | domingo: 8:00–20:00
-Web: http://www.transfervaldivia.cl/

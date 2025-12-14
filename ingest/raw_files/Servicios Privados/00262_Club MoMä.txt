@@ -1,7 +1,0 @@
-Nombre: Club MoMä
-Dirección: Beauchef 629, 5110620 Valdivia, Los Ríos, Chile
-Tipo: establishment, night_club, point_of_interest
-Rating: 5
-Teléfono: 
-Horario: 
-Web: 

@@ -1,7 +1,0 @@
-Nombre: Centro Comunitario de Salud Familiar Barrios Bajos
-Dirección: Camilo Henríquez 969, 5110534 Valdivia, Los Ríos, Chile
-Tipo: doctor, establishment, health, point_of_interest
-Rating: 2.5
-Teléfono: (63) 226 5311
-Horario: lunes: 8:00–12:00, 14:00–15:45 | martes: 8:00–12:00, 14:00–15:45 | miércoles: 8:00–12:00, 14:00–15:45 | jueves: 8:00–12:00, 14:00–15:45 | viernes: 8:00–12:00, 14:00–15:45 | sábado: 8:00–15:00 | domingo: 8:00–16:00
-Web: 

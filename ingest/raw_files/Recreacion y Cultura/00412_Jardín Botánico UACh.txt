@@ -1,7 +1,0 @@
-Nombre: Jardín Botánico UACh
-Dirección: Campus Isla Teja Uach, Valdivia, Los Ríos, Chile
-Tipo: establishment, park, point_of_interest, tourist_attraction
-Rating: 4.8
-Teléfono: 9 7108 2350
-Horario: lunes: 9:00–18:00 | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 9:00–18:00 | sábado: 9:00–18:00 | domingo: 9:00–18:00
-Web: https://es-la.facebook.com/JardinBotanicoUaChOficial/

@@ -1,7 +1,0 @@
-Nombre: Gym Santo Tomás
-Dirección: Av. Balmaceda 4001-4499, 5111840 Valdivia, Los Ríos, Chile
-Tipo: establishment, gym, health, point_of_interest
-Rating: 4.3
-Teléfono: 
-Horario: lunes: 8:00–22:00 | martes: 8:00–22:00 | miércoles: 8:00–22:00 | jueves: 8:00–22:00 | viernes: 8:00–22:00 | sábado: 9:00–17:30 | domingo: Cerrado
-Web: 

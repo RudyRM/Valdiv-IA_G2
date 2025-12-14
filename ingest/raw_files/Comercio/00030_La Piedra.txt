@@ -1,7 +1,0 @@
-Nombre: La Piedra
-Dirección: Av. Ramón Picarte 813, Valdivia, Los Ríos, Chile
-Tipo: cafe, establishment, food, point_of_interest, store
-Rating: 4.9
-Teléfono: 
-Horario: 
-Web: 

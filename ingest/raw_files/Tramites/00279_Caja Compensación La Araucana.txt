@@ -1,7 +1,0 @@
-Nombre: Caja Compensación La Araucana
-Dirección: Carampangue 368, Valdivia, Los Ríos, Chile
-Tipo: establishment, finance, point_of_interest
-Rating: 2.4
-Teléfono: 600 422 8100
-Horario: lunes: 9:00–14:00, 15:00–17:00 | martes: 9:00–14:00, 15:00–17:00 | miércoles: 9:00–14:00, 15:00–17:00 | jueves: 9:00–14:00, 15:00–17:00 | viernes: 9:00–15:00 | sábado: Cerrado | domingo: Cerrado
-Web: 

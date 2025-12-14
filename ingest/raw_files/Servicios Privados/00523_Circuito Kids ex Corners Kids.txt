@@ -1,7 +1,0 @@
-Nombre: Circuito Kids ex Corners Kids
-Dirección: 39.84437393123881 73, 31136117659123, Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest
-Rating: 4.6
-Teléfono: 9 2386 5241
-Horario: lunes: Cerrado | martes: Cerrado | miércoles: 14:00–20:30 | jueves: 14:00–20:30 | viernes: 14:00–20:30 | sábado: 14:00–20:30 | domingo: 14:00–20:30
-Web: https://www.facebook.com/CornersKidsValdivia/

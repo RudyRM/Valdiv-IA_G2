@@ -1,7 +1,0 @@
-Nombre: Patio Bar
-Dirección: Esmeralda 686, 5110619 Valdivia, Los Ríos, Chile
-Tipo: establishment, night_club, point_of_interest
-Rating: 3.6
-Teléfono: 
-Horario: lunes: Cerrado | martes: Cerrado | miércoles: 19:00–2:00 | jueves: 19:00–2:00 | viernes: 19:00–2:00 | sábado: 19:00–2:00 | domingo: Cerrado
-Web: 

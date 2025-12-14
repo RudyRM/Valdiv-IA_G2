@@ -1,7 +1,0 @@
-Nombre: Cajero Automatico Banco Estado
-Dirección: Coronel Santiago Bueras 1400, 5111057 Valdivia, Los Ríos, Chile
-Tipo: atm, establishment, finance, point_of_interest
-Rating: 4.7
-Teléfono: 
-Horario: lunes: 9:00–22:00 | martes: 9:00–22:00 | miércoles: 9:00–22:00 | jueves: 9:00–22:00 | viernes: 9:00–22:00 | sábado: 9:00–22:00 | domingo: 9:00–22:00
-Web: http://www.bancoestado.cl/

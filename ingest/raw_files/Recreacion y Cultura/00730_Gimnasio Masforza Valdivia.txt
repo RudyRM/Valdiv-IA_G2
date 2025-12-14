@@ -1,7 +1,0 @@
-Nombre: Gimnasio Masforza Valdivia
-Dirección: Arauco 881, 5110661 Valdivia, Los Ríos, Chile
-Tipo: establishment, gym, health, point_of_interest
-Rating: 3
-Teléfono: 
-Horario: 
-Web: 

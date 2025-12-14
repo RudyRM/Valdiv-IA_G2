@@ -1,7 +1,0 @@
-Nombre: Dulce Valdivia Pasteleria
-Dirección: Don Bosco 2, C, 5100536 Valdivia, Los Ríos, Chile
-Tipo: bakery, establishment, food, point_of_interest, store
-Rating: 4.7
-Teléfono: 9 8695 3653
-Horario: lunes: 10:30–20:00 | martes: 10:30–20:00 | miércoles: 10:30–20:00 | jueves: 10:30–20:00 | viernes: 10:30–20:00 | sábado: 10:30–20:00 | domingo: 12:00–19:30
-Web: https://www.instagram.com/dulcevaldiviap/

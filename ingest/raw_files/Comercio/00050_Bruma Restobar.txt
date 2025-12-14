@@ -1,7 +1,0 @@
-Nombre: Bruma Restobar
-Dirección: Villa Paraíso - Los Molinos s/n, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, food, point_of_interest, restaurant
-Rating: 4.3
-Teléfono: 9 4498 9141
-Horario: lunes: Cerrado | martes: Cerrado | miércoles: Cerrado | jueves: Cerrado | viernes: Cerrado | sábado: 13:00–20:00 | domingo: 13:00–20:00
-Web: http://www.siguelabruma.cl/

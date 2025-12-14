@@ -1,7 +1,0 @@
-Nombre: Café Cosas Ricas
-Dirección: Pérez Rosales 644, Valdivia, Los Ríos, Chile
-Tipo: cafe, establishment, food, point_of_interest
-Rating: 4.5
-Teléfono: (63) 222 0606
-Horario: lunes: 8:00–22:30 | martes: 8:00–22:30 | miércoles: 8:00–22:30 | jueves: 8:00–22:30 | viernes: 8:00–22:30 | sábado: 9:00–22:30 | domingo: 11:00–19:00
-Web: https://cosasricas.qrfour.com/app/menu/MzEx

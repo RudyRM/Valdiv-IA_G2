@@ -1,7 +1,0 @@
-Nombre: Restaurant Rincón de los Ríos
-Dirección: Mercado Municipal de Valdivia, Yungay 425 - Local 208, Local 208, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, food, point_of_interest, restaurant
-Rating: 3.9
-Teléfono: 9 8869 8129
-Horario: lunes: 10:00–18:00 | martes: 10:00–18:00 | miércoles: 10:00–18:00 | jueves: 10:00–18:00 | viernes: 10:00–18:00 | sábado: 11:00–18:00 | domingo: 11:00–18:00
-Web: https://www.instagram.com/rincondelosrios.cl/

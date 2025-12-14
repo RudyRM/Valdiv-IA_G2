@@ -1,7 +1,0 @@
-Nombre: MedChina Valdivia | Yi Dao Salud
-Dirección: Vicente Pérez Rosales 560, 5110537 Valdivia, Los Ríos, Chile
-Tipo: establishment, health, point_of_interest
-Rating: 5
-Teléfono: 9 8236 3807
-Horario: lunes: 10:00–13:00, 15:00–20:00 | martes: 10:00–13:00, 15:00–20:00 | miércoles: 10:00–13:00, 15:00–20:00 | jueves: 10:00–13:00, 15:00–20:00 | viernes: 10:00–13:00, 15:00–20:00 | sábado: Cerrado | domingo: Cerrado
-Web: https://linktr.ee/yidaosalud

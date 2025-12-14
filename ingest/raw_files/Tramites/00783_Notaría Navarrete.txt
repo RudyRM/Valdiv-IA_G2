@@ -1,7 +1,0 @@
-Nombre: Notaría Navarrete
-Dirección: Independencia 548, 5110655 Valdivia, Los Ríos, Chile
-Tipo: establishment, finance, point_of_interest
-Rating: 3.3
-Teléfono: (63) 224 9717
-Horario: lunes: 9:00–13:30, 15:00–17:00 | martes: 9:00–13:30, 15:00–17:00 | miércoles: 9:00–13:30, 15:00–17:00 | jueves: 9:00–13:30, 15:00–17:00 | viernes: 9:00–13:30, 15:00–17:00 | sábado: Cerrado | domingo: Cerrado
-Web: https://notarianavarrete.cl/

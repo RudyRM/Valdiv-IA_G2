@@ -1,7 +1,0 @@
-Nombre: Cervecería Elfo Del Bosque
-Dirección: Infanta Elena 3590, Valdivia, Los Ríos, Chile
-Tipo: bar, establishment, food, point_of_interest, restaurant
-Rating: 4.8
-Teléfono: 9 6396 8721
-Horario: lunes: 17:30–23:15 | martes: 17:30–23:15 | miércoles: 17:30–23:15 | jueves: 18:00–0:15 | viernes: 18:00–0:15 | sábado: 18:00–0:15 | domingo: Cerrado
-Web: 

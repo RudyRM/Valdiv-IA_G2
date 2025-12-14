@@ -1,7 +1,0 @@
-Nombre: Mall Chino (la familia)
-Dirección: San Martín 231, 5170287 Los Lagos, Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, shopping_mall
-Rating: 5
-Teléfono: 
-Horario: lunes: 9:30–20:00 | martes: 9:30–20:00 | miércoles: 9:30–20:00 | jueves: 9:30–20:00 | viernes: 9:30–20:00 | sábado: 9:30–20:00 | domingo: 11:00–19:00
-Web: 

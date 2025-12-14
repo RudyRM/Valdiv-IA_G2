@@ -1,7 +1,0 @@
-Nombre: Cecosf Mulato
-Dirección: Av. Argentina 3663, 5100533 Valdivia, Los Ríos, Chile
-Tipo: establishment, health, hospital, point_of_interest
-Rating: 2.8
-Teléfono: (63) 263 1100
-Horario: 
-Web: 

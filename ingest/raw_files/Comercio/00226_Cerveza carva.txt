@@ -1,7 +1,0 @@
-Nombre: Cerveza carva
-Dirección: Eugenio Matte 92, 2210561 Valdivia, Los Ríos, Chile
-Tipo: bar, establishment, food, point_of_interest, restaurant
-Rating: 4.9
-Teléfono: 9 9642 2736
-Horario: lunes: 18:00–21:00 | martes: 18:00–21:00 | miércoles: 18:00–21:00 | jueves: 18:00–21:00 | viernes: 18:00–21:00 | sábado: Cerrado | domingo: Cerrado
-Web: 

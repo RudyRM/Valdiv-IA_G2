@@ -1,7 +1,0 @@
-Nombre: Muelle Schuster - Un Viaje Histórico
-Dirección: Valdivia, Los Ríos, Chile
-Tipo: establishment, museum, point_of_interest
-Rating: 4.6
-Teléfono: 9 9316 6255
-Horario: lunes: 14:00–20:00 | martes: 14:00–20:00 | miércoles: 14:00–20:00 | jueves: 14:00–20:00 | viernes: 14:00–20:00 | sábado: 14:00–20:00 | domingo: Cerrado
-Web: 

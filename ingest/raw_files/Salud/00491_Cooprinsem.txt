@@ -1,7 +1,0 @@
-Nombre: Cooprinsem
-Dirección: Av. Pedro Aguirre Cerda 974, Valdivia, Los Ríos, Chile
-Tipo: establishment, health, pharmacy, point_of_interest, store, veterinary_care
-Rating: 4.6
-Teléfono: (63) 223 0422
-Horario: lunes: 8:00–13:00, 14:30–17:00 | martes: 8:00–13:00, 14:30–17:00 | miércoles: 8:00–13:00, 14:30–17:00 | jueves: 8:00–13:00, 14:30–17:00 | viernes: 8:00–13:00, 14:30–17:00 | sábado: 8:30–12:30 | domingo: Cerrado
-Web: http://cooprinsem.cl/

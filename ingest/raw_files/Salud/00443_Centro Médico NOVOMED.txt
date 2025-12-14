@@ -1,7 +1,0 @@
-Nombre: Centro Médico NOVOMED
-Dirección: Beauchef 1042, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, health, hospital, point_of_interest
-Rating: 2.6
-Teléfono: (63) 252 2770
-Horario: lunes: 8:00–22:00 | martes: 8:00–22:00 | miércoles: 8:00–22:00 | jueves: 8:00–22:00 | viernes: 8:00–22:00 | sábado: 8:00–18:00 | domingo: Cerrado
-Web: http://facebook.com/centromediconovomed

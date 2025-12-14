@@ -1,7 +1,0 @@
-Nombre: Farmacia Cruz Verde
-Dirección: Av. Simpson 499, Valdivia, Los Ríos, Chile
-Tipo: establishment, health, pharmacy, point_of_interest, store
-Rating: 
-Teléfono: 
-Horario: 
-Web: 

@@ -1,7 +1,0 @@
-Nombre: Mistura Limeña Valdivia
-Dirección: Av. Ramón Picarte 3560, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, food, point_of_interest, restaurant
-Rating: 4.4
-Teléfono: 9 4125 9806
-Horario: lunes: 12:00–24:00 | martes: 12:00–24:00 | miércoles: 12:00–24:00 | jueves: 12:00–24:00 | viernes: 12:00–24:00 | sábado: 12:00–24:00 | domingo: 12:00–22:00
-Web: https://www.misturalimena.com/

@@ -1,7 +1,0 @@
-Nombre: Supermercados Trébol Valdivia (Simpson)
-Dirección: Av. Simpson 499, 5090000 Valdivia, Los Ríos, Chile
-Tipo: convenience_store, establishment, food, grocery_or_supermarket, point_of_interest, store, supermarket
-Rating: 4.3
-Teléfono: 
-Horario: lunes: 8:30–21:00 | martes: 8:30–21:00 | miércoles: 8:30–21:00 | jueves: 8:30–21:00 | viernes: 8:30–21:30 | sábado: 8:30–21:30 | domingo: 9:00–20:00
-Web: https://www.supertrebol.cl/

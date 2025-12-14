@@ -1,7 +1,0 @@
-Nombre: La Petite Cafétéria
-Dirección: Av. Simpson 997, 5090240 Valdivia, Los Ríos, Chile
-Tipo: cafe, establishment, food, point_of_interest
-Rating: 4.7
-Teléfono: 9 4891 5298
-Horario: lunes: 8:00–20:00 | martes: 8:00–20:00 | miércoles: 8:00–20:00 | jueves: 8:00–20:00 | viernes: 8:00–20:00 | sábado: 9:00–20:00 | domingo: Cerrado
-Web: http://instagram.com/lapetitecafeteria

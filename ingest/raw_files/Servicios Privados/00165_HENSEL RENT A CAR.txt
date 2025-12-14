@@ -1,7 +1,0 @@
-Nombre: HENSEL RENT A CAR
-Dirección: Valle de La Luna 1476, 5090000 Valdivia, Los Ríos, Chile
-Tipo: car_rental, establishment, point_of_interest
-Rating: 4.9
-Teléfono: 9 9422 0822
-Horario: lunes: 6:00–23:30 | martes: 6:00–23:30 | miércoles: 6:00–23:30 | jueves: 6:00–23:30 | viernes: 6:00–23:30 | sábado: Abierto 24 horas | domingo: 7:00–22:00
-Web: https://www.instagram.com/henselrentacar

@@ -1,7 +1,0 @@
-Nombre: Dominga Bistro
-Dirección: 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, food, point_of_interest, restaurant
-Rating: 4.1
-Teléfono: 9 4149 0899
-Horario: lunes: 12:30–23:30 | martes: 12:30–23:30 | miércoles: 12:30–23:30 | jueves: 12:30–23:30 | viernes: 12:30–0:30 | sábado: 12:30–0:30 | domingo: 12:30–16:30
-Web: http://www.domingabistro.cl/

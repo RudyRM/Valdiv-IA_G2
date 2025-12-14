@@ -1,7 +1,0 @@
-Nombre: Punto Uno Valdivia
-Dirección: Errázuriz 2169, B, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, gym, health, point_of_interest
-Rating: 5
-Teléfono: 9 9967 2675
-Horario: lunes: 7:00–22:00 | martes: 7:00–22:00 | miércoles: 7:00–22:00 | jueves: 7:00–22:00 | viernes: 7:00–22:00 | sábado: Cerrado | domingo: Cerrado
-Web: 

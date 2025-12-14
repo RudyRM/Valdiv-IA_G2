@@ -1,7 +1,0 @@
-Nombre: Farmacia Bueras
-Dirección: Coronel Santiago Bueras 1984, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, health, pharmacy, point_of_interest, store
-Rating: 4.6
-Teléfono: 9 4888 2055
-Horario: lunes: 9:00–19:00 | martes: 9:00–19:00 | miércoles: 9:00–19:00 | jueves: 9:00–19:00 | viernes: 9:00–19:00 | sábado: 10:00–14:00 | domingo: Cerrado
-Web: http://www.facebook.com/farmaciabueras

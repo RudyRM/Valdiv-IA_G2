@@ -1,7 +1,0 @@
-Nombre: Terminal Taxis Colectivos Línea 150
-Dirección: Pablo Neruda S/N, Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest
-Rating: 3
-Teléfono: (63) 228 0971
-Horario: lunes: 9:00–14:00 | martes: 9:00–14:00 | miércoles: 9:00–14:00 | jueves: 9:00–14:00 | viernes: 9:00–14:00 | sábado: Cerrado | domingo: Cerrado
-Web: 

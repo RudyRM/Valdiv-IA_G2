@@ -1,7 +1,0 @@
-Nombre: Restaurant La Grulla
-Dirección: Av. Ramón Picarte 3701, 5101516 Valdivia, Los Ríos, Chile
-Tipo: establishment, food, point_of_interest, restaurant
-Rating: 4.1
-Teléfono: 9 3304 3790
-Horario: lunes: 10:00–1:00 | martes: 10:00–1:00 | miércoles: 10:00–1:00 | jueves: 10:00–1:00 | viernes: 10:00–2:00 | sábado: 12:00–2:00 | domingo: 12:00–24:00
-Web: https://lagrullaspa.cl/

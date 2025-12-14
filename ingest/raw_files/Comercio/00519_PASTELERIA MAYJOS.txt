@@ -1,7 +1,0 @@
-Nombre: PASTELERIA MAYJOS
-Dirección: Av. Francia 2651, local 7, 5090000 Valdivia, Los Ríos, Chile
-Tipo: bakery, establishment, food, point_of_interest, store
-Rating: 5
-Teléfono: 9 8612 3063
-Horario: lunes: 10:00–20:00 | martes: 10:00–20:00 | miércoles: 10:00–20:00 | jueves: 10:00–20:00 | viernes: 10:00–20:00 | sábado: 10:00–20:00 | domingo: 10:00–18:00
-Web: http://www.pasteleriamayjos.cl/

@@ -1,7 +1,0 @@
-Nombre: Parque Urbano El Bosque
-Dirección: Av. Simpson 301, Valdivia, Los Ríos, Chile
-Tipo: establishment, park, point_of_interest, tourist_attraction
-Rating: 4.8
-Teléfono: 9 5890 2860
-Horario: lunes: Cerrado | martes: 10:00–19:00 | miércoles: 10:00–19:00 | jueves: 10:00–19:00 | viernes: 10:00–19:00 | sábado: 10:00–19:00 | domingo: 10:00–19:00
-Web: 

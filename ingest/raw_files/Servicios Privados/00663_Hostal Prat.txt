@@ -1,7 +1,0 @@
-Nombre: Hostal Prat
-Dirección: Av. Arturo Prat 595, 5110245 Valdivia, Los Ríos, Chile
-Tipo: establishment, lodging, point_of_interest
-Rating: 4.2
-Teléfono: (63) 222 2020
-Horario: lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Abierto 24 horas | domingo: Abierto 24 horas
-Web: http://www.hostalprat.cl/

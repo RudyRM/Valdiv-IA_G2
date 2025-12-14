@@ -1,7 +1,0 @@
-Nombre: FThaus - valdivia
-Dirección: Carlos Haverbeck 1696, 5090131 Valdivia, Los Ríos, Chile
-Tipo: establishment, gym, health, point_of_interest
-Rating: 4.9
-Teléfono: 9 5178 5213
-Horario: lunes: 8:00–21:00 | martes: 8:00–21:00 | miércoles: 8:00–21:00 | jueves: 8:00–21:00 | viernes: 8:00–21:00 | sábado: 10:00–16:00 | domingo: Cerrado
-Web: 

@@ -1,7 +1,0 @@
-Nombre: Libreria Cervantes
-Dirección: Chacabuco 347, 5110438 Valdivia, Los Ríos, Chile
-Tipo: book_store, establishment, point_of_interest, store
-Rating: 4
-Teléfono: (63) 221 2453
-Horario: 
-Web: 

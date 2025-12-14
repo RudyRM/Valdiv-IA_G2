@@ -1,7 +1,0 @@
-Nombre: Ferretería Mailen
-Dirección: San Luis 4060, 5091289 Valdivia, Los Ríos, Chile
-Tipo: establishment, hardware_store, point_of_interest, store
-Rating: 5
-Teléfono: 
-Horario: 
-Web: 

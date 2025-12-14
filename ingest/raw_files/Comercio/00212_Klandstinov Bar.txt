@@ -1,7 +1,0 @@
-Nombre: Klandstinov Bar
-Dirección: Maipú 137, Valdivia, Los Ríos, Chile
-Tipo: bar, establishment, point_of_interest
-Rating: 4.9
-Teléfono: 
-Horario: lunes: 18:30–4:00 | martes: 18:30–4:00 | miércoles: 18:30–4:00 | jueves: 18:30–4:00 | viernes: 18:30–5:00 | sábado: 20:00–5:00 | domingo: Cerrado
-Web: 

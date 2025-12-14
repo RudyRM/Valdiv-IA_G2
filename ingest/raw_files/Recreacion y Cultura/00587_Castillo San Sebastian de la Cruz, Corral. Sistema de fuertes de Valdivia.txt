@@ -1,7 +1,0 @@
-Nombre: Castillo San Sebastian de la Cruz, Corral. Sistema de fuertes de Valdivia
-Dirección: 5190030 Corral, Los Ríos, Chile
-Tipo: establishment, point_of_interest, tourist_attraction
-Rating: 4.7
-Teléfono: (63) 247 1800
-Horario: lunes: 9:00–17:30 | martes: 9:00–17:30 | miércoles: 9:00–17:30 | jueves: 9:00–17:30 | viernes: 9:00–17:30 | sábado: 9:00–17:30 | domingo: Cerrado
-Web: https://patrimonio.bienes.cl/patrimonio/castillo-san-sebastian-de-la-cruz/

@@ -1,7 +1,0 @@
-Nombre: Dr. Marcos Saldías Otorrinolaringólogo
-Dirección: Beauchef 925, 5110683 Valdivia, Los Ríos, Chile
-Tipo: doctor, establishment, health, point_of_interest
-Rating: 4.4
-Teléfono: 
-Horario: lunes: 9:00–10:45 | martes: Cerrado | miércoles: 9:00–10:45 | jueves: 9:00–10:45 | viernes: 9:00–10:45 | sábado: 9:00–19:00 | domingo: 9:00–19:00
-Web: https://www.instagram.com/centromedicolostorreones/

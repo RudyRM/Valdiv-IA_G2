@@ -1,7 +1,0 @@
-Nombre: Club Tierra de Oz
-Dirección: Carampangue 236, 5110266 Valdivia, Los Ríos, Chile
-Tipo: bar, establishment, food, night_club, point_of_interest, restaurant
-Rating: 4
-Teléfono: 9 8285 3325
-Horario: lunes: 22:30–5:00 | martes: 18:00–2:00 | miércoles: 18:00–4:00 | jueves: 18:00–4:00 | viernes: 18:00–5:00 | sábado: 18:00–5:00 | domingo: Cerrado
-Web: https://www.facebook.com/clubozvaldivia/

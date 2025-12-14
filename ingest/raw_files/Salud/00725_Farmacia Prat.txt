@@ -1,7 +1,0 @@
-Nombre: Farmacia Prat
-Dirección: Letelier 236, 5110419 Valdivia, Los Ríos, Chile
-Tipo: establishment, health, pharmacy, point_of_interest, store
-Rating: 4.8
-Teléfono: (63) 221 3604
-Horario: lunes: 9:30–19:00 | martes: 9:30–19:00 | miércoles: 9:30–19:00 | jueves: 9:30–19:00 | viernes: 9:30–19:00 | sábado: 9:30–13:30 | domingo: Cerrado
-Web: 

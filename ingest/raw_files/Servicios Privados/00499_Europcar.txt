@@ -1,7 +1,0 @@
-Nombre: Europcar
-Dirección: Vicente Pérez Rosales 674, Valdivia, Los Ríos, Chile
-Tipo: car_rental, establishment, point_of_interest
-Rating: 4.1
-Teléfono: (63) 255 8660
-Horario: lunes: 8:30–13:30, 15:00–18:00 | martes: 8:30–13:30, 15:00–18:00 | miércoles: 8:30–13:30, 15:00–18:00 | jueves: 8:30–13:30, 15:00–18:00 | viernes: 8:30–13:30, 15:00–17:00 | sábado: Cerrado | domingo: Cerrado
-Web: http://www.europcar.cl/

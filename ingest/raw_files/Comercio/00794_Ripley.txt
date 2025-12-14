@@ -1,7 +1,0 @@
-Nombre: Ripley
-Dirección: Arauco 530, Valdivia, Los Ríos, Chile
-Tipo: clothing_store, department_store, electronics_store, establishment, furniture_store, home_goods_store, point_of_interest, shoe_store, store
-Rating: 3.8
-Teléfono: 
-Horario: lunes: 10:00–20:00 | martes: 10:00–20:00 | miércoles: 10:00–20:00 | jueves: 10:00–20:00 | viernes: 10:00–20:00 | sábado: 10:00–20:00 | domingo: 10:00–20:00
-Web: https://simple.ripley.cl/

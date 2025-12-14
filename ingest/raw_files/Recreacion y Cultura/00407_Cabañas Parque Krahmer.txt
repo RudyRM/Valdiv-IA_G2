@@ -1,7 +1,0 @@
-Nombre: Cabañas Parque Krahmer
-Dirección: Rodolfo Beckdorf 1797, 5091502 Valdivia, Los Ríos, Chile
-Tipo: establishment, lodging, point_of_interest
-Rating: 5
-Teléfono: 9 5429 5879
-Horario: 
-Web: 

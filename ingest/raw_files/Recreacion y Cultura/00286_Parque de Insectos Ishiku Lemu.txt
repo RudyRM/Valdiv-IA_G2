@@ -1,7 +1,0 @@
-Nombre: Parque de Insectos Ishiku Lemu
-Dirección: El Colegual s/n, Punucapa, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, park, point_of_interest
-Rating: 4.8
-Teléfono: 9 7163 4447
-Horario: lunes: Cerrado | martes: Cerrado | miércoles: Cerrado | jueves: Cerrado | viernes: Cerrado | sábado: 11:00–18:00 | domingo: 11:00–18:00
-Web: http://www.ishikulemu.cl/

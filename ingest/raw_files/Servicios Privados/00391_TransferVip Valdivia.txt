@@ -1,7 +1,0 @@
-Nombre: TransferVip Valdivia
-Dirección: Puelche 2418, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest
-Rating: 4.8
-Teléfono: 9 9705 9363
-Horario: lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Abierto 24 horas | domingo: Abierto 24 horas
-Web: http://www.transfervip.cl/

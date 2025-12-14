@@ -1,7 +1,0 @@
-Nombre: CorreosChile Valdivia Centro
-Dirección: Bernardo O'Higgins 575, Valdivia, Los Ríos, Chile
-Tipo: establishment, finance, point_of_interest, post_office
-Rating: 2.1
-Teléfono: 
-Horario: lunes: 9:00–18:00 | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 9:00–18:00 | sábado: 9:30–13:00 | domingo: Cerrado
-Web: http://www.correos.cl/

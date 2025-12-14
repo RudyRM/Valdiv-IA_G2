@@ -1,7 +1,0 @@
-Nombre: Casas y Parque Prochelle
-Dirección: Av. Los Robles 4, 5110288 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, tourist_attraction
-Rating: 4.5
-Teléfono: 
-Horario: 
-Web: https://www.monumentos.gob.cl/monumentos/monumentos-historicos/casas-prochelle-i-ii-parque-prochelle

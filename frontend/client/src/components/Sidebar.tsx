@@ -17,7 +17,6 @@ import {
   FiHash,
 } from "react-icons/fi";
 import { useState } from "react";
-import { CategorySelector } from "./CategorySelector";
 
 // Definimos los tipos de sesión aquí también para las props
 type ChatMsg = { role: "user" | "assistant"; content: string };
@@ -36,10 +35,6 @@ interface SidebarProps {
   onNewChat: () => void;
   onSelectSession: (sessionId: string) => void;
   isMobile?: boolean; // <-- Prop para detectar móvil
-
-  categories: string[];
-  selectedCategories: string[];
-  onChangeCategories: (values: string[]) => void;
 }
 
 const Sidebar: React.FC<SidebarProps> = ({
@@ -50,9 +45,6 @@ const Sidebar: React.FC<SidebarProps> = ({
   onNewChat,
   onSelectSession,
   isMobile, // <-- Recibimos la prop
-  categories,
-  selectedCategories,
-  onChangeCategories,
 }) => {
   const navigate = useNavigate();
   const [showUserMenu, setShowUserMenu] = useState(false);
@@ -291,6 +283,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                     )}
                   </HStack>
                 )}
+
               </HStack>
             </Button>
 

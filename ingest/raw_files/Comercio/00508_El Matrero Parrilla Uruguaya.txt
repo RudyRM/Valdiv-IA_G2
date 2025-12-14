@@ -1,7 +1,0 @@
-Nombre: El Matrero Parrilla Uruguaya
-Dirección: Yungay 176, 5110224 Valdivia, Los Ríos, Chile
-Tipo: establishment, food, point_of_interest, restaurant
-Rating: 4.5
-Teléfono: (63) 238 6139
-Horario: lunes: Cerrado | martes: 17:00–23:00 | miércoles: 13:00–16:00, 19:00–23:00 | jueves: 13:00–16:00, 19:00–23:00 | viernes: 13:00–16:00, 19:00–23:00 | sábado: 13:00–23:00 | domingo: 13:00–21:00
-Web: 

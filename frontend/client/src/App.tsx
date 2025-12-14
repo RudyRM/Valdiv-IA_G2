@@ -7,15 +7,18 @@ import Register from "./pages/register/Register";
 import Login from "./pages/login/Login";
 import Us from "./pages/Us/Us";
 import ProtectedRoute from "./auth/ProtectedRoute";
+import Admin from "./pages/admin/Admin";
 
 const App: React.FC = () => {
   return (
     <Routes>
       {/* Rutas públicas */}
       <Route path="/" element={<Home />} />
+      <Route path="/admin" element={<Admin />} />
       <Route path="/us" element={<Us />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+
 
       {/* Rutas protegidas */}
       <Route
@@ -35,7 +38,9 @@ const App: React.FC = () => {
           </ProtectedRoute>
         }
       />
-    </Routes>
+
+
+    </Routes> 
   );
 };
 

@@ -1,7 +1,0 @@
-Nombre: Santo Café
-Dirección: O'Higgins S/N, 5090000 Valdivia, Los Ríos, Chile
-Tipo: cafe, establishment, food, point_of_interest, store
-Rating: 4.7
-Teléfono: 
-Horario: lunes: 8:00–20:30 | martes: 8:00–20:30 | miércoles: 8:00–20:30 | jueves: 8:00–20:30 | viernes: 8:00–20:30 | sábado: 10:30–20:30 | domingo: 9:30–20:30
-Web: 

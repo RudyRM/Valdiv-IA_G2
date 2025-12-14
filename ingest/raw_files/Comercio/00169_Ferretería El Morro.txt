@@ -1,7 +1,0 @@
-Nombre: Ferretería El Morro
-Dirección: Toribio Medina Bajo - 5A, 5110970 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, store
-Rating: 4.6
-Teléfono: (63) 243 2920
-Horario: lunes: 9:00–13:00, 15:00–18:30 | martes: 9:00–13:00, 15:00–18:30 | miércoles: 9:00–13:00, 15:00–18:30 | jueves: 9:00–13:00, 15:00–18:30 | viernes: 9:00–13:00, 15:00–18:30 | sábado: 9:00–13:00 | domingo: Cerrado
-Web: 

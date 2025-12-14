@@ -1,7 +1,0 @@
-Nombre: Cafetería Mi Cafecito
-Dirección: Caupolicán 443, local 11, 5090000 Valdivia, Los Ríos, Chile
-Tipo: cafe, establishment, food, point_of_interest
-Rating: 4.6
-Teléfono: 
-Horario: lunes: 9:00–19:30 | martes: 9:00–19:30 | miércoles: 9:00–19:30 | jueves: 9:00–19:30 | viernes: 9:00–19:30 | sábado: 9:00–19:00 | domingo: Cerrado
-Web: https://www.instagram.com/micafecito_valdivia

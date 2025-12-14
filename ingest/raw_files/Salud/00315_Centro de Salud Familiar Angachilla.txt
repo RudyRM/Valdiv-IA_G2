@@ -1,7 +1,0 @@
-Nombre: Centro de Salud Familiar Angachilla
-Dirección: Sta. Martina 3821, Valdivia, Los Ríos, Chile
-Tipo: establishment, health, point_of_interest
-Rating: 2.9
-Teléfono: (63) 222 0316
-Horario: lunes: 8:00–23:30 | martes: 8:00–23:30 | miércoles: 8:00–23:30 | jueves: 8:00–23:30 | viernes: 8:00–23:30 | sábado: 8:30–23:30 | domingo: 8:30–23:30
-Web: 

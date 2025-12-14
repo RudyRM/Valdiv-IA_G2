@@ -1,7 +1,0 @@
-Nombre: Parque Guillermo Harnecker
-Dirección: Av. Pedro Montt 779, Valdivia, Los Ríos, Chile
-Tipo: establishment, park, point_of_interest, tourist_attraction
-Rating: 4.5
-Teléfono: (63) 222 0299
-Horario: lunes: 8:00–21:00 | martes: 8:00–21:00 | miércoles: 8:00–21:00 | jueves: 8:00–21:00 | viernes: 8:00–21:00 | sábado: 8:00–21:00 | domingo: 8:00–21:00
-Web: 

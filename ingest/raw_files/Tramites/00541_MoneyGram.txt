@@ -1,7 +1,0 @@
-Nombre: MoneyGram
-Dirección: Coronel Santiago Bueras 1931, 5579001 Valdivia, Los Ríos, Chile
-Tipo: establishment, finance, point_of_interest
-Rating: 1
-Teléfono: 600 950 2020
-Horario: lunes: 6:00–22:00 | martes: 6:00–22:00 | miércoles: 6:00–22:00 | jueves: 6:00–22:00 | viernes: 6:00–22:00 | sábado: 6:00–22:00 | domingo: Cerrado
-Web: https://www.moneygram.com/cl/es?utm_source=google&utm_medium=organic&utm_campaign=gbp

@@ -1,7 +1,0 @@
-Nombre: Librería "Encuentro Libros" | Valdivia
-Dirección: Anfión Muñoz 360, 5090000 Valdivia, Los Ríos, Chile
-Tipo: book_store, establishment, point_of_interest, store
-Rating: 5
-Teléfono: 9 4885 0565
-Horario: lunes: 12:00–20:30 | martes: 12:00–20:30 | miércoles: 12:00–20:30 | jueves: 12:00–20:30 | viernes: 12:00–20:30 | sábado: 12:00–20:30 | domingo: 14:30–20:30
-Web: https://www.instagram.com/encuentrolibros_valdivia?igsh=OWE3ZTd2MnJhaTNh

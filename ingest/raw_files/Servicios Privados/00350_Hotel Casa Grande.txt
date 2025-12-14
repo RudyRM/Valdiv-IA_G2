@@ -1,7 +1,0 @@
-Nombre: Hotel Casa Grande
-Dirección: Carlos Anwandter 880, 5110424 Valdivia, Los Ríos, Chile
-Tipo: establishment, lodging, point_of_interest
-Rating: 3.7
-Teléfono: (63) 220 2035
-Horario: 
-Web: 

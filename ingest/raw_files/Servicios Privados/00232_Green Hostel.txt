@@ -1,7 +1,0 @@
-Nombre: Green Hostel
-Dirección: Janequeo 480, 5110239 Valdivia, Los Ríos, Chile
-Tipo: establishment, lodging, point_of_interest
-Rating: 4.5
-Teléfono: (45) 248 9948
-Horario: lunes: 7:00–23:30 | martes: 7:00–23:30 | miércoles: 7:00–23:30 | jueves: 7:00–23:30 | viernes: 7:00–23:30 | sábado: 7:00–23:30 | domingo: 7:00–23:00
-Web: https://www.greenhostelvaldivia.cl/

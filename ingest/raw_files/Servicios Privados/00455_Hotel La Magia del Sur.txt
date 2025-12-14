@@ -1,7 +1,0 @@
-Nombre: Hotel La Magia del Sur
-Dirección: Camilo Henríquez 734, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, lodging, point_of_interest
-Rating: 3.6
-Teléfono: 9 3687 9321
-Horario: 
-Web: http://hotellamagiadelsur.cl/

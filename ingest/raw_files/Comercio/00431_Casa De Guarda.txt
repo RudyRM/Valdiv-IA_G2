@@ -1,7 +1,0 @@
-Nombre: Casa De Guarda
-Dirección: Independencia 170, Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, store
-Rating: 3.8
-Teléfono: 9 8857 8871
-Horario: lunes: 10:00–19:00 | martes: 10:00–19:00 | miércoles: 10:00–19:00 | jueves: 10:00–19:00 | viernes: 10:00–19:00 | sábado: 10:00–19:00 | domingo: 10:00–19:00
-Web: 

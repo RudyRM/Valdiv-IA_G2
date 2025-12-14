@@ -1,7 +1,0 @@
-Nombre: Ferretería Copsan
-Dirección: René Schneider 339, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, store
-Rating: 4.6
-Teléfono: 9 5324 4128
-Horario: lunes: 8:30–13:00, 15:00–18:45 | martes: 8:30–13:00, 15:00–18:45 | miércoles: 8:30–13:00, 15:00–18:45 | jueves: 8:30–13:00, 15:00–18:45 | viernes: 8:30–13:00, 15:00–18:45 | sábado: 9:30–13:00 | domingo: Cerrado
-Web: https://www.instagram.com/copsan_ltda/

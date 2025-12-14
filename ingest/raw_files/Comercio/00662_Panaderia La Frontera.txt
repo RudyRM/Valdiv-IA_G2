@@ -1,7 +1,0 @@
-Nombre: Panaderia La Frontera
-Dirección: Pje. 1-f 3001-3049, Valdivia, Los Ríos, Chile
-Tipo: bakery, establishment, food, point_of_interest, store
-Rating: 4.2
-Teléfono: 
-Horario: lunes: 9:00–20:30 | martes: 9:00–20:30 | miércoles: 9:00–20:30 | jueves: 9:00–20:30 | viernes: 9:00–20:30 | sábado: 9:00–20:30 | domingo: 9:00–20:30
-Web: 

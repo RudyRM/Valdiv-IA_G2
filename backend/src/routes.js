@@ -3,11 +3,14 @@ import authRoutes from './routes/auth.routes.js';
 import chatRoutes from './routes/chat.routes.js'; // Contiene /chat y /chat_wsp
 import historyRoutes from './routes/history.routes.js'; // CREA ESTE ARCHIVO
 import audioRoutes from './adapters/audio/audio.js'; // Legacy, mantenlo si funciona
+import usersRoutes from './routes/admin.routes.js';
 
 const router = Router();
 
 // Rutas Públicas
 router.use('/', authRoutes); // Expone /login y /create_user
+
+router.use('/users_admin', usersRoutes);
 
 // Rutas Protegidas y Funcionales
 router.use('/', chatRoutes);     

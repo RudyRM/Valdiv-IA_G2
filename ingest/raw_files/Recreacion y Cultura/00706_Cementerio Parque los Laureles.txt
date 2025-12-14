@@ -1,7 +1,0 @@
-Nombre: Cementerio Parque los Laureles
-Dirección: Av. Ramón Picarte 3999, Valdivia, Los Ríos, Chile
-Tipo: cemetery, establishment, point_of_interest
-Rating: 4.3
-Teléfono: (63) 221 0551
-Horario: lunes: 9:00–13:00, 15:00–18:00 | martes: 9:00–13:00, 15:00–18:00 | miércoles: 9:00–13:00, 15:00–18:00 | jueves: 9:00–13:00, 15:00–18:00 | viernes: 9:00–13:00, 15:00–18:00 | sábado: 9:00–13:00, 15:00–18:00 | domingo: 9:00–18:00
-Web: http://www.parquesdechile.cl/

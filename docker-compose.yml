@@ -4,12 +4,8 @@ services:
     container_name: ${GROUP}_${PROJECT}_backend
     ports:
       - "4005:4005"
-    env_file:
-      - ./backend/.env
-    depends_on:
-      - mongo
-      - redis
-      - context-server
+    environment:
+      - NODE_ENV=production
     restart: always
     networks:
       - red_taller_software

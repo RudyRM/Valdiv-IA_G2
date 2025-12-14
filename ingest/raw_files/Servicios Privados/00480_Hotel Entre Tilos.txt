@@ -1,7 +1,0 @@
-Nombre: Hotel Entre Tilos
-Dirección: Carlos Anwandter 624, Casa 4, 5110311 Valdivia, Los Ríos, Chile
-Tipo: establishment, lodging, point_of_interest
-Rating: 4.6
-Teléfono: (63) 223 2359
-Horario: 
-Web: http://hotelentretilos.com/

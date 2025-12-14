@@ -1,7 +1,0 @@
-Nombre: Reten Niebla - Carabineros de Chile
-Dirección: Del Castillo 1060 - Niebla, Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, police
-Rating: 
-Teléfono: (63) 256 3139
-Horario: 
-Web: 

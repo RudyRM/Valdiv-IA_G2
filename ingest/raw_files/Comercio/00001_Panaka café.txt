@@ -1,7 +1,0 @@
-Nombre: Panaka café
-Dirección: Caupolicán 110, 5110241 Valdivia, Los Ríos, Chile
-Tipo: cafe, establishment, food, point_of_interest
-Rating: 4.9
-Teléfono: 9 5416 4113
-Horario: lunes: 8:00–20:00 | martes: 8:00–20:00 | miércoles: 8:00–20:00 | jueves: 8:00–20:00 | viernes: 8:00–20:00 | sábado: 10:00–16:00 | domingo: Cerrado
-Web: https://www.instagram.com/panaka_cafe/

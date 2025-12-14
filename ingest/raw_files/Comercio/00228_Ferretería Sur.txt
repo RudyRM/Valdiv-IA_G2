@@ -1,7 +1,0 @@
-Nombre: Ferretería Sur
-Dirección: Av. Ramón Picarte 529, Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, store
-Rating: 4.1
-Teléfono: (63) 221 3048
-Horario: lunes: 9:00–18:00 | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 9:00–18:00 | sábado: 9:30–13:30 | domingo: Cerrado
-Web: http://www.ferreteriasur.cl/

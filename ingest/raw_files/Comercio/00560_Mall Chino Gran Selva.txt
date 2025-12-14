@@ -1,7 +1,0 @@
-Nombre: Mall Chino Gran Selva
-Dirección: Beauchef 855, 5110683 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, shopping_mall
-Rating: 4.4
-Teléfono: 
-Horario: lunes: 10:00–21:00 | martes: 10:00–21:00 | miércoles: 10:00–21:00 | jueves: 10:00–21:00 | viernes: 10:00–21:00 | sábado: 10:00–21:00 | domingo: 10:00–21:00
-Web: 

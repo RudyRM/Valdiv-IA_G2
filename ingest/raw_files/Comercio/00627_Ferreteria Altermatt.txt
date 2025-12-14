@@ -1,7 +1,0 @@
-Nombre: Ferreteria Altermatt
-Dirección: Valparaíso 257, Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, store
-Rating: 4.4
-Teléfono: (63) 221 4762
-Horario: lunes: 8:30–13:00, 15:00–18:30 | martes: 8:30–13:00, 15:00–18:30 | miércoles: 8:30–13:00, 15:00–18:30 | jueves: 8:30–13:00, 15:00–18:30 | viernes: 8:30–13:00, 15:00–18:30 | sábado: 9:00–13:30 | domingo: Cerrado
-Web: https://www.altermatt.cl/inicio

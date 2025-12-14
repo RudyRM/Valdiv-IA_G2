@@ -1,7 +1,0 @@
-Nombre: Centro Médico Fisiomeds Osorno
-Dirección: Manuel Baquedano 1020, 5290798 Osorno, Los Lagos, Chile
-Tipo: establishment, health, hospital, point_of_interest
-Rating: 3.9
-Teléfono: (64) 262 5024
-Horario: lunes: 8:00–20:00 | martes: 8:00–20:00 | miércoles: 8:00–20:00 | jueves: 8:00–20:00 | viernes: 8:00–20:00 | sábado: Cerrado | domingo: Cerrado
-Web: https://www.facebook.com/Fisiomeds-Osorno-1091709640935268

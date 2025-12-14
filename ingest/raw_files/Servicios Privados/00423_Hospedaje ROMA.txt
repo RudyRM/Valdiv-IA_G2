@@ -1,7 +1,0 @@
-Nombre: Hospedaje ROMA
-Dirección: Baquedano 408, 5110828 Valdivia, Los Ríos, Chile
-Tipo: establishment, lodging, point_of_interest
-Rating: 4.6
-Teléfono: 9 3891 8719
-Horario: 
-Web: 

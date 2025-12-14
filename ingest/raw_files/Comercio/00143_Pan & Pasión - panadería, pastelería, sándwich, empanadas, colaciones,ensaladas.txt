@@ -1,7 +1,0 @@
-Nombre: Pan & Pasión - panadería, pastelería, sándwich, empanadas, colaciones,ensaladas
-Dirección: Carampangue 508, local 3, 5090000 Valdivia, Los Ríos, Chile
-Tipo: bakery, cafe, establishment, food, point_of_interest, store
-Rating: 4.3
-Teléfono: 9 8320 4910
-Horario: lunes: 7:30–21:00 | martes: 7:30–21:00 | miércoles: 7:30–21:00 | jueves: 7:30–21:00 | viernes: 7:30–21:00 | sábado: 8:15–21:00 | domingo: 10:00–20:30
-Web: 

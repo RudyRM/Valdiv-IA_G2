@@ -1,7 +1,0 @@
-Nombre: Farmacias del Dr. Simi
-Dirección: Av. Pedro Montt 4300, Local 7, 5091249 Valdivia, Los Ríos, Chile
-Tipo: establishment, health, pharmacy, point_of_interest, store
-Rating: 3.6
-Teléfono: (2) 2871 7007
-Horario: lunes: 9:00–20:00 | martes: 9:00–20:00 | miércoles: 9:00–20:00 | jueves: 9:00–20:00 | viernes: 9:00–20:00 | sábado: 9:30–19:45 | domingo: 9:30–18:45
-Web: https://www.drsimi.cl/

@@ -1,7 +1,0 @@
-Nombre: Playa Curiñanco.
-Dirección: Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, tourist_attraction
-Rating: 4.7
-Teléfono: 
-Horario: 
-Web: 

@@ -1,7 +1,0 @@
-Nombre: descansa isla teja
-Dirección: los laureles - isla teja 270, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, lodging, point_of_interest
-Rating: 5
-Teléfono: 9 7495 2471
-Horario: 
-Web: https://www.instagram.com/descansa_islateja/

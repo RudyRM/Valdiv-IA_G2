@@ -1,7 +1,0 @@
-Nombre: Parque de las Esculturas Guillermo Franco Espinoza
-Dirección: Parque Saval, Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, tourist_attraction
-Rating: 4.7
-Teléfono: 
-Horario: 
-Web: 

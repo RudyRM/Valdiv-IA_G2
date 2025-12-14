@@ -1,7 +1,0 @@
-Nombre: Dejavu Cocina y Bar
-Dirección: Isla Teja - Saelzer 61, 5090000 Valdivia, Los Ríos, Chile
-Tipo: bar, establishment, food, point_of_interest, restaurant
-Rating: 4.3
-Teléfono: (63) 220 1200
-Horario: lunes: 12:30–24:00 | martes: 12:30–24:00 | miércoles: 12:30–24:00 | jueves: 12:30–24:00 | viernes: 12:30–1:00 | sábado: 12:30–1:00 | domingo: 12:30–20:00
-Web: https://queresto.com/Dejavuislateja?fbclid=PAY2xjawGjjLdleHRuA2FlbQIxMQABpojF36SmI5K8M08zwMR_aTHavt8dTGMpzYw9T0Pzhqr86eaCHZ1_tkQJnQ_aem_rm50ZM2Gru3qA2bx9WX3Dg

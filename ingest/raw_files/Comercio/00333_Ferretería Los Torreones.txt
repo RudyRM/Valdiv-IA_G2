@@ -1,7 +1,0 @@
-Nombre: Ferretería Los Torreones
-Dirección: Los Torreones N 250, 5111932 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, store
-Rating: 4.9
-Teléfono: 9 6909 2902
-Horario: lunes: 10:00–19:00 | martes: 10:00–19:00 | miércoles: 10:00–19:00 | jueves: 10:00–19:00 | viernes: 10:00–19:00 | sábado: 10:00–14:00 | domingo: Cerrado
-Web: http://www.ferreterialostorreones.com/

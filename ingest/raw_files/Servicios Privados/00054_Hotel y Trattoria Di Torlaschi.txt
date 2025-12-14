@@ -1,7 +1,0 @@
-Nombre: Hotel y Trattoria Di Torlaschi
-Dirección: Yerbas Buenas 283, 5110696 Valdivia, Los Ríos, Chile
-Tipo: establishment, lodging, point_of_interest
-Rating: 4.5
-Teléfono: (63) 222 4103
-Horario: lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Abierto 24 horas | domingo: Abierto 24 horas
-Web: http://www.hotelditorlaschi.cl/?utm_source=GoogleBusiness&utm_medium=BotonWeb&utm_campaign=ClickBotonWeb

@@ -1,7 +1,0 @@
-Nombre: FERRETERIA PORTAL DEL SOL VALDIVIA
-Dirección: Regidor Roberto Fernández Muñoz 4433, 5090000 Valdivia, Los Ríos, Chile
-Tipo: book_store, clothing_store, establishment, home_goods_store, point_of_interest, store
-Rating: 5
-Teléfono: 9 4251 5229
-Horario: lunes: 9:00–20:00 | martes: 9:00–20:00 | miércoles: 9:00–20:00 | jueves: 9:00–20:00 | viernes: 9:00–20:00 | sábado: 9:00–20:00 | domingo: Cerrado
-Web: 

@@ -1,7 +1,0 @@
-Nombre: Café Latinoamericano
-Dirección: Carlos Anwandter 583, 5110239 Valdivia, Los Ríos, Chile
-Tipo: cafe, establishment, food, point_of_interest
-Rating: 4.6
-Teléfono: 9 4436 3783
-Horario: lunes: Cerrado | martes: 9:00–21:00 | miércoles: 9:00–21:00 | jueves: 9:00–21:00 | viernes: 9:00–21:00 | sábado: 15:00–20:00 | domingo: Cerrado
-Web: 

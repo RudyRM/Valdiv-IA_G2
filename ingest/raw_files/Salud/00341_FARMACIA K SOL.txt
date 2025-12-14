@@ -1,7 +1,0 @@
-Nombre: FARMACIA K SOL
-Dirección: Av. Ramón Picarte 2621, 5100923 Valdivia, Los Ríos, Chile
-Tipo: establishment, health, pharmacy, point_of_interest, store
-Rating: 3.6
-Teléfono: (63) 221 0953
-Horario: lunes: 10:30–14:00, 16:00–21:00 | martes: 10:30–14:00, 16:00–21:00 | miércoles: 10:30–14:00, 16:00–21:00 | jueves: 10:30–14:00, 16:00–21:00 | viernes: 10:30–14:00, 16:00–21:00 | sábado: 10:30–14:00, 16:00–21:00 | domingo: Cerrado
-Web: 

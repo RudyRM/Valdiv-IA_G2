@@ -1,7 +1,0 @@
-Nombre: Galería Benjamín
-Dirección: Chacabuco 112, Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, shopping_mall
-Rating: 4.2
-Teléfono: 9 9200 6367
-Horario: lunes: 9:00–17:00 | martes: 9:00–15:00 | miércoles: 9:00–15:00 | jueves: 9:00–15:00 | viernes: 9:00–15:00 | sábado: Cerrado | domingo: Cerrado
-Web: 

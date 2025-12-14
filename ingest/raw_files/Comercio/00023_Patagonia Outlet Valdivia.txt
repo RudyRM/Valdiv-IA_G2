@@ -1,7 +1,0 @@
-Nombre: Patagonia Outlet Valdivia
-Dirección: Av. Ramón Picarte 3185, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest, shopping_mall
-Rating: 
-Teléfono: 9 6706 5519
-Horario: lunes: 11:00–19:00 | martes: 11:00–19:00 | miércoles: 11:00–19:00 | jueves: 11:00–19:00 | viernes: 11:00–19:00 | sábado: 11:00–19:00 | domingo: Cerrado
-Web: 

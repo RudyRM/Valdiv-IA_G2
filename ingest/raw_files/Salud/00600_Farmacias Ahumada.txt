@@ -1,7 +1,0 @@
-Nombre: Farmacias Ahumada
-Dirección: Errázuriz 1040, Valdivia, Los Ríos, Chile
-Tipo: establishment, health, pharmacy, point_of_interest, store
-Rating: 
-Teléfono: 600 222 4000
-Horario: lunes: 10:00–20:30 | martes: 10:00–20:30 | miércoles: 10:00–20:30 | jueves: 10:00–20:30 | viernes: 10:00–20:30 | sábado: 10:00–20:30 | domingo: 10:00–20:30
-Web: https://www.farmaciasahumada.cl/

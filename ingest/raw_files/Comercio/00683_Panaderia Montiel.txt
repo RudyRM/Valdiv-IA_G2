@@ -1,7 +1,0 @@
-Nombre: Panaderia Montiel
-Dirección: San Luis 986, 5090277 Valdivia, Los Ríos, Chile
-Tipo: establishment, food, grocery_or_supermarket, point_of_interest, store
-Rating: 4.9
-Teléfono: 
-Horario: lunes: 9:30–20:00 | martes: 9:30–20:00 | miércoles: 9:30–20:00 | jueves: 9:30–20:00 | viernes: 9:30–20:00 | sábado: 9:30–20:00 | domingo: Cerrado
-Web: 

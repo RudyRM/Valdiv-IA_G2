@@ -1,7 +1,0 @@
-Nombre: El Cubanito
-Dirección: Don Bosco 2792, 5100655 Valdivia, Los Ríos, Chile
-Tipo: bakery, establishment, food, point_of_interest, store
-Rating: 4.4
-Teléfono: (63) 220 6270
-Horario: lunes: 7:30–20:30 | martes: 7:30–20:30 | miércoles: 7:30–20:30 | jueves: 7:30–20:30 | viernes: 7:30–20:30 | sábado: 7:30–20:30 | domingo: 7:30–20:30
-Web: 

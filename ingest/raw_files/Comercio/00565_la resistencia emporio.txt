@@ -1,7 +1,0 @@
-Nombre: la resistencia emporio
-Dirección: Yungay 646, 5090000 Valdivia, Los Ríos, Chile
-Tipo: bakery, establishment, food, point_of_interest, store
-Rating: 4.3
-Teléfono: (63) 222 2470
-Horario: lunes: 8:00–21:30 | martes: 8:00–21:30 | miércoles: 8:00–21:30 | jueves: 8:00–21:30 | viernes: 8:00–21:30 | sábado: 12:00–20:00 | domingo: 12:00–20:00
-Web: 

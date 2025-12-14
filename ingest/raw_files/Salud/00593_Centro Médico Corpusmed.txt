@@ -1,7 +1,0 @@
-Nombre: Centro Médico Corpusmed
-Dirección: Cochrane 480, 5110707 Valdivia, Los Ríos, Chile
-Tipo: doctor, establishment, health, point_of_interest
-Rating: 3.4
-Teléfono: 9 3444 3516
-Horario: lunes: 9:00–19:00 | martes: 9:00–19:00 | miércoles: 9:00–19:00 | jueves: 9:00–19:00 | viernes: 9:00–19:00 | sábado: Cerrado | domingo: Cerrado
-Web: 

@@ -1,7 +1,0 @@
-Nombre: ProVida AFP
-Dirección: Independencia 533, 5110467 Valdivia, Los Ríos, Chile
-Tipo: establishment, finance, point_of_interest
-Rating: 1.6
-Teléfono: 600 201 0150
-Horario: lunes: 8:30–16:30 | martes: 8:30–16:30 | miércoles: 8:30–16:30 | jueves: 8:30–16:30 | viernes: 8:30–13:30 | sábado: Cerrado | domingo: Cerrado
-Web: https://www.provida.cl/

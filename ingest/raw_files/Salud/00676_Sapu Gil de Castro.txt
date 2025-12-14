@@ -1,7 +1,0 @@
-Nombre: Sapu Gil de Castro
-Dirección: Av. Ramón Picarte 2500, 5100716 Valdivia, Los Ríos, Chile
-Tipo: doctor, establishment, health, point_of_interest
-Rating: 3
-Teléfono: 800 432 111
-Horario: 
-Web: 

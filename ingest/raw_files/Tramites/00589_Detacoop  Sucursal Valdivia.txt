@@ -1,7 +1,0 @@
-Nombre: Detacoop | Sucursal Valdivia
-Dirección: Chacabuco 399, 5110438 Valdivia, Los Ríos, Chile
-Tipo: establishment, finance, point_of_interest
-Rating: 
-Teléfono: (63) 265 4252
-Horario: lunes: 9:00–14:00, 14:45–17:30 | martes: 9:00–14:00, 14:45–17:30 | miércoles: 9:00–14:00, 14:45–17:30 | jueves: 9:00–14:00, 14:45–17:30 | viernes: 9:00–16:15 | sábado: Cerrado | domingo: Cerrado
-Web: 

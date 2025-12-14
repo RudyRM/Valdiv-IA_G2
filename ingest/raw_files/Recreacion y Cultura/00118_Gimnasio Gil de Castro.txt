@@ -1,7 +1,0 @@
-Nombre: Gimnasio Gil de Castro
-Dirección: General Mackenna esquina Andres Bello,Valdivia, Región de los Ríos, Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest
-Rating: 4.2
-Teléfono: 9 5865 3256
-Horario: 
-Web: 

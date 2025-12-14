@@ -1,7 +1,0 @@
-Nombre: Farmacia Central de Homeopatía
-Dirección: Chacabuco 217, Local 17, 5110359 Valdivia, Los Ríos, Chile
-Tipo: drugstore, establishment, health, pharmacy, point_of_interest, store
-Rating: 5
-Teléfono: (63) 220 1718
-Horario: lunes: 10:15–13:30, 15:30–19:30 | martes: 10:15–13:30, 15:30–19:30 | miércoles: 10:15–13:30, 15:30–19:30 | jueves: 10:15–13:30, 15:30–19:30 | viernes: 10:15–13:30, 15:30–19:30 | sábado: 10:00–14:00 | domingo: Cerrado
-Web: 

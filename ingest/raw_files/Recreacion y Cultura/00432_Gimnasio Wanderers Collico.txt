@@ -1,7 +1,0 @@
-Nombre: Gimnasio Wanderers Collico
-Dirección: Demmerer, Valdivia, Los Ríos, Chile
-Tipo: establishment, point_of_interest
-Rating: 4.4
-Teléfono: 9 5003 5525
-Horario: lunes: 8:00–24:00 | martes: 8:00–24:00 | miércoles: 8:00–24:00 | jueves: 8:00–24:00 | viernes: 8:00–24:00 | sábado: 8:00–24:00 | domingo: 8:00–24:00
-Web: 

@@ -1,7 +1,0 @@
-Nombre: KeDulce Panadería y pastelería.
-Dirección: Errázuriz 1827, 5091761 Valdivia, Los Ríos, Chile
-Tipo: bakery, establishment, food, point_of_interest, store
-Rating: 5
-Teléfono: 9 5721 1002
-Horario: 
-Web: 

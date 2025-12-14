@@ -1,7 +1,0 @@
-Nombre: Soc Ordenes E Hijos
-Dirección: Av. Ramón Picarte 1655, 5110883 Valdivia, Los Ríos, Chile
-Tipo: establishment, hardware_store, point_of_interest, store
-Rating: 4.5
-Teléfono: (63) 221 6340
-Horario: lunes: 9:00–13:00, 15:00–19:00 | martes: 9:00–13:00, 15:00–19:00 | miércoles: 9:00–13:00, 15:00–19:00 | jueves: 9:00–13:00, 15:00–19:00 | viernes: 9:00–13:00, 15:00–19:00 | sábado: 9:00–14:00 | domingo: Cerrado
-Web: 

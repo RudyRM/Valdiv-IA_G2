@@ -1,7 +1,0 @@
-Nombre: Terminal L11
-Dirección: Valdivia, Los Ríos, Chile
-Tipo: bus_station, establishment, point_of_interest, transit_station
-Rating: 1
-Teléfono: 
-Horario: 
-Web: 

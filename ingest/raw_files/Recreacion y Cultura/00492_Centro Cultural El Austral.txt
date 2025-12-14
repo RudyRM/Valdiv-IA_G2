@@ -1,7 +1,0 @@
-Nombre: Centro Cultural El Austral
-Dirección: Yungay 733, Valdivia, Los Ríos, Chile
-Tipo: establishment, museum, point_of_interest, tourist_attraction
-Rating: 4.6
-Teléfono: (63) 221 3658
-Horario: lunes: Cerrado | martes: 14:25–17:25 | miércoles: 14:25–17:25 | jueves: 14:25–17:25 | viernes: 14:25–17:25 | sábado: Cerrado | domingo: Cerrado
-Web: 

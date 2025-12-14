@@ -1,7 +1,0 @@
-Nombre: 18 de Septiembre Caja de Compensación
-Dirección: O'Higgins 250, Valdivia, Los Ríos, Chile
-Tipo: establishment, finance, point_of_interest
-Rating: 2.6
-Teléfono: (63) 236 0361
-Horario: lunes: 9:00–16:00 | martes: 9:00–16:00 | miércoles: 9:00–16:00 | jueves: 9:00–16:00 | viernes: 9:00–15:00 | sábado: Cerrado | domingo: Cerrado
-Web: http://www.caja18.cl/

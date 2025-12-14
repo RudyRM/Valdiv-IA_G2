@@ -1,7 +1,0 @@
-Nombre: Express de Lider
-Dirección: Av. Ramón Picarte 640, Valdivia, Los Ríos, Chile
-Tipo: establishment, food, grocery_or_supermarket, point_of_interest, store, supermarket
-Rating: 4.2
-Teléfono: 600 400 9000
-Horario: lunes: 8:00–21:30 | martes: 8:00–21:30 | miércoles: 8:00–21:30 | jueves: 8:00–21:30 | viernes: 8:00–21:30 | sábado: 8:00–21:30 | domingo: 8:30–21:00
-Web: http://www.lider.cl/tiendas

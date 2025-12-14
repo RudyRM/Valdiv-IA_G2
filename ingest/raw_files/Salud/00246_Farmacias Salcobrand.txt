@@ -1,7 +1,0 @@
-Nombre: Farmacias Salcobrand
-Dirección: Errázuriz N° 999, Local J1096a, 5090088 Valdivia, Los Ríos, Chile
-Tipo: establishment, health, pharmacy, point_of_interest, store
-Rating: 3.4
-Teléfono: 600 360 6000
-Horario: lunes: 9:00–20:30 | martes: 9:00–20:30 | miércoles: 9:00–20:30 | jueves: 9:00–20:30 | viernes: 9:00–20:30 | sábado: 10:00–20:30 | domingo: 10:00–20:30
-Web: https://salcobrand.cl/?utm_campaign=ficha-google&utm_content=local-756&utm_medium=organic+search&utm_source=google-local

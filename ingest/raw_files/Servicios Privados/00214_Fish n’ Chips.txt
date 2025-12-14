@@ -1,7 +1,0 @@
-Nombre: Fish n’ Chips
-Dirección: Yungay 130, 5090000 Valdivia, Los Ríos, Chile
-Tipo: establishment, food, point_of_interest, restaurant
-Rating: 4.3
-Teléfono: 9 8429 5562
-Horario: lunes: 12:30–23:00 | martes: 12:30–23:00 | miércoles: 12:30–23:00 | jueves: 12:30–24:00 | viernes: 12:30–1:00 | sábado: 12:30–1:00 | domingo: 12:30–19:00
-Web: https://queresto.com/FISHVALDIVIA

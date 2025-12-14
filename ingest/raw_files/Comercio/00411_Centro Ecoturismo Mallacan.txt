@@ -1,7 +1,0 @@
-Nombre: Centro Ecoturismo Mallacan
-Dirección: Valdivia, Los Ríos, Chile
-Tipo: establishment, park, point_of_interest
-Rating: 4.9
-Teléfono: 
-Horario: 
-Web: 

@@ -1,7 +1,0 @@
-Nombre: Feria Fluvial de Valdivia
-Dirección: Av. Arturo Prat, Valdivia, Los Ríos, Chile
-Tipo: establishment, food, point_of_interest
-Rating: 4.5
-Teléfono: 
-Horario: lunes: 7:00–17:00 | martes: 7:00–17:00 | miércoles: 7:00–17:00 | jueves: 7:00–17:00 | viernes: 7:00–17:00 | sábado: 8:00–16:30 | domingo: 8:00–16:00
-Web: 
