@@ -43,6 +43,7 @@ const Chat: React.FC = () => {
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [isColaborador, setIsColaborador] = useState<boolean | null>(null);
 
+
   // Estado del Sidebar (inicia abierto en desktop)
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
