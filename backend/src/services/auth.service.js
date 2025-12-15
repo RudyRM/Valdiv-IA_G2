@@ -46,7 +46,7 @@ export class AuthService {
     const token = jwt.sign(
       { user_id: user.id, email: user.email, colaborador: user.colaborador },
       process.env.JWT_SECRET,
-      { expiresIn: '1h' }
+      { expiresIn: '30m' }
     );
 
     // Actualizar último login (Fire and forget, no bloqueamos la respuesta por esto)

@@ -12,6 +12,7 @@ import Header from "../../components/Header";
 import MessageList from "../../components/MessageList";
 import MessageInput from "../../components/MessageInput";
 import { FiMenu } from "react-icons/fi"; // Icono para el botón
+import { useNavigate } from "react-router-dom";
 
 type ChatMsg = { role: "user" | "assistant"; content: string };
 // Definimos un tipo simple para la sesión
@@ -62,6 +63,8 @@ const Chat: React.FC = () => {
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const token = localStorage.getItem("token");
 
+  const navigate = useNavigate()
+  
   // --- 🔹 Obtener email del usuario
   useEffect(() => {
     const userData = localStorage.getItem("user");
@@ -181,6 +184,10 @@ const Chat: React.FC = () => {
       const payloadText = await res.text();
       const data = payloadText ? JSON.parse(payloadText) : null;
 
+      if (!res.ok || data?.status === "error") {
+        navigate('/login');
+      }
+      
       const assistantMessage: ChatMsg =
         !res.ok || data?.status === "error"
           ? {
@@ -188,7 +195,6 @@ const Chat: React.FC = () => {
               content: `⚠️ ${data?.error || "Error desconocido"}`,
             }
           : { role: "assistant", content: data?.reply || "(sin respuesta)" };
-
       setMessages((prev) => [...prev, assistantMessage]);
 
       // 4️⃣ Guardar respuesta del asistente en DB

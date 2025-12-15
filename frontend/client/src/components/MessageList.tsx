@@ -3,6 +3,8 @@ import { motion } from "framer-motion";
 import { MutableRefObject } from "react";
 import loboMarino from "../assets/lobo-marino-cara.png";
 import sealSound from "../assets/seal-sound.mp3";
+import { HStack, IconButton, Tooltip } from "@chakra-ui/react";
+import { FiRefreshCw, FiThumbsUp, FiThumbsDown } from "react-icons/fi";
 
 type ChatMsg = { role: "user" | "assistant"; content: string };
 
@@ -26,6 +28,19 @@ const playSound = () => {
   });
 };
 
+const onRetry = (messageIndex: number) => {
+  // TODO: reintentar respuesta
+};
+
+const onLike = (messageIndex: number) => {
+  // TODO: feedback positivo
+};
+
+const onDislike = (messageIndex: number) => {
+  // TODO: feedback negativo
+};
+
+
 const MessageList: React.FC<MessageListProps> = ({
   messages,
   isLoading,
@@ -45,82 +60,164 @@ const MessageList: React.FC<MessageListProps> = ({
         scrollbarColor: "rgba(0,0,0,0.15) transparent",
       }}
     >
-      {messages.map((msg, idx) => (
-        <Flex
-          key={idx}
-          justify={msg.role === "user" ? "flex-end" : "flex-start"}
-          align="flex-end"
-          gap={3}
-        >
-          {/* Assistant avatar con zoom */}
-          {msg.role === "assistant" && (
-            <MotionBox
-              w="40px"
-              h="40px"
-              minW="40px"
-              borderRadius="full"
-              overflow="hidden"
-              boxShadow="0 2px 6px rgba(0,0,0,0.15)"
-              display="flex"
-              alignItems="center"
-              justifyContent="center"
-              bgGradient="radial(circle at center, #38A169, #2F855A)"
-              whileHover={{ scale: 1.15 }}
-              transition={{ type: "spring", stiffness: 300, damping: 20 }}
-              cursor="pointer"
-              onClick={playSound} // 🔊 Aquí se ejecuta el sonido
-            >
-              <MotionImage
-                src={loboMarino}
-                alt="Asistente lobo marino"
-                w="100%"
-                h="100%"
-                objectFit="contain"
-                whileHover={{ scale: 1.1 }}
-                transition={{ type: "spring", stiffness: 250, damping: 18 }}
-              />
-            </MotionBox>
-          )}
+{messages.map((msg, idx) => (
+  <Flex
+    key={idx}
+    justify={msg.role === "user" ? "flex-end" : "flex-start"}
+    align="flex-end"
+    gap={3}
+  >
+    {/* Assistant avatar */}
+    {msg.role === "assistant" && (
+      <MotionBox
+        w="40px"
+        h="40px"
+        minW="40px"
+        borderRadius="full"
+        overflow="hidden"
+        boxShadow="0 2px 6px rgba(0,0,0,0.15)"
+        display="flex"
+        alignItems="center"
+        justifyContent="center"
+        bgGradient="radial(circle at center, #38A169, #2F855A)"
+        whileHover={{ scale: 1.15 }}
+        transition={{ type: "spring", stiffness: 300, damping: 20 }}
+        cursor="pointer"
+        onClick={playSound}
+      >
+        <MotionImage
+          src={loboMarino}
+          alt="Asistente lobo marino"
+          w="100%"
+          h="100%"
+          objectFit="contain"
+          whileHover={{ scale: 1.1 }}
+          transition={{ type: "spring", stiffness: 250, damping: 18 }}
+        />
+      </MotionBox>
+    )}
 
-          {/* Message bubble */}
-          <MotionBox
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            bg={msg.role === "user" ? "green.400" : "gray.50"}
-            color={msg.role === "user" ? "white" : "gray.800"}
-            borderRadius={
-              msg.role === "user"
-                ? "18px 18px 4px 18px"
-                : "18px 18px 18px 4px"
-            }
-            px={4}
-            py={3}
-            maxW={{ base: "85%", md: "70%" }}
-            boxShadow={
-              msg.role === "user"
-                ? "0 3px 8px rgba(72,187,120,0.25)"
-                : "0 1px 3px rgba(0,0,0,0.08)"
-            }
-            border={
-              msg.role === "assistant" ? "1px solid rgba(0,0,0,0.05)" : "none"
-            }
-            _hover={{
-              transform: "translateY(-2px)",
-              transition: "all 0.15s ease",
-            }}
+    {/* Message + acciones */}
+    {msg.role === "assistant" ? (
+      <Flex
+        direction="column"
+        align="flex-start"
+        gap={1}
+        maxW={{ base: "85%", md: "70%" }}
+        w="100%"
+      >
+        {/* Bubble asistente */}
+        <MotionBox
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25, ease: "easeOut" }}
+          bg="gray.50"
+          color="gray.800"
+          borderRadius="18px 18px 18px 4px"
+          px={4}
+          py={3}
+          w="100%"
+          boxShadow="0 1px 3px rgba(0,0,0,0.08)"
+          border="1px solid rgba(0,0,0,0.05)"
+          _hover={{
+            transform: "translateY(-2px)",
+            transition: "all 0.15s ease",
+          }}
+        >
+          <Text
+            whiteSpace="pre-wrap"
+            fontSize="15px"
+            lineHeight="1.6"
+            wordBreak="break-word"
           >
-            <Text
-              whiteSpace="pre-wrap"
-              fontSize="15px"
-              lineHeight="1.6"
-              wordBreak="break-word"
-            >
-              {msg.content}
-            </Text>
+            {msg.content}
+          </Text>
+        </MotionBox>
+
+        {/* Botones de acción estilo avatar */}
+        <Flex gap={2} pl={2}>
+          {/* Retry */}
+          <MotionBox
+            w="28px"
+            h="28px"
+            borderRadius="full"
+            display="flex"
+            alignItems="center"
+            justifyContent="center"
+            bg="gray.100"
+            cursor="pointer"
+            whileHover={{ scale: 1.15, backgroundColor: "#E2E8F0" }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => onRetry(idx)}
+          >
+            <FiRefreshCw size={14} color="#1A202C" />
+          </MotionBox>
+
+          {/* Like */}
+          <MotionBox
+            w="28px"
+            h="28px"
+            borderRadius="full"
+            display="flex"
+            alignItems="center"
+            justifyContent="center"
+            bg="gray.100"
+            cursor="pointer"
+            whileHover={{ scale: 1.15, backgroundColor: "#E2E8F0" }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => onLike(idx)}
+          >
+            <FiThumbsUp size={14} color="#1A202C" />
+          </MotionBox>
+
+          {/* Dislike */}
+          <MotionBox
+            w="28px"
+            h="28px"
+            borderRadius="full"
+            display="flex"
+            alignItems="center"
+            justifyContent="center"
+            bg="gray.100"
+            cursor="pointer"
+            whileHover={{ scale: 1.15, backgroundColor: "#E2E8F0" }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => onDislike(idx)}
+          >
+            <FiThumbsDown size={14} color="#1A202C" />
           </MotionBox>
         </Flex>
-      ))}
+      </Flex>
+    ) : (
+      /* Bubble usuario */
+      <MotionBox
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.25, ease: "easeOut" }}
+        bg="green.400"
+        color="white"
+        borderRadius="18px 18px 4px 18px"
+        px={4}
+        py={3}
+        maxW={{ base: "85%", md: "70%" }}
+        boxShadow="0 3px 8px rgba(72,187,120,0.25)"
+        _hover={{
+          transform: "translateY(-2px)",
+          transition: "all 0.15s ease",
+        }}
+      >
+        <Text
+          whiteSpace="pre-wrap"
+          fontSize="15px"
+          lineHeight="1.6"
+          wordBreak="break-word"
+        >
+          {msg.content}
+        </Text>
+      </MotionBox>
+    )}
+  </Flex>
+))}
 
       {/* Loader “Pensando…” */}
       {isLoading && (
