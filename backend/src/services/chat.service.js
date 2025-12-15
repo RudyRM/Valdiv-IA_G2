@@ -13,7 +13,8 @@ export class ChatService {
     // 1. Estado del flujo
     const stateRaw = await redis.get(redisKey);
     if (stateRaw) {
-      return await flujoColaborador(user, sessionId, message, categories);
+      const messageclean = message.trim();
+      return await flujoColaborador(user, sessionId, messageclean, categories);
     }
 
     // 2. Paso intermedio: análisis CRUD vía OLLAMA
@@ -37,11 +38,12 @@ export class ChatService {
 
       case "agregar":
         await redis.set(redisKey, JSON.stringify({
-          mode: "agregar",
-          step: "esperando_formulario"
+        mode: "agregar",
+        step: "nombre",
+        data: {}
         }));
         return { reply: PROMPTS.AGREGAR_INFO };
-
+        
       case "editar":
       case "eliminar":
         return { reply: `Solicitud para ${classification} información recibida.` };

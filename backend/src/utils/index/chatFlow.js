@@ -1,85 +1,131 @@
-    import { redis } from '../../config/redis.js'; // cliente Redis compartido
-    import { v4 as uuidv4 } from 'uuid';
-    import { generateEmbedding } from './embeddingService.js'; // tu función de embeddings
+    import { redis } from "../../config/redis.js";
+    import { ingestUserInfo } from "../context/ingestService.js";
 
-    // --- Función para guardar negocio en Redis ---
-    async function saveRedisAndIndex(data) {
-    if (!data["nombre empresa"]) {
-        throw new Error("Falta nombre de empresa para guardar en Redis");
-    }
+    export async function flujoColaborador(user, sessionId, message, categories) {
+        const redisKey = `state:${user.id}:${sessionId}`;
+        const state = JSON.parse(await redis.get(redisKey));
 
-    const nombreLower = data["nombre empresa"].toLowerCase();
+        // Seguridad
+        if (!state || state.mode !== "agregar") {
+            await redis.del(redisKey);
+            return { reply: "Estado inválido, reiniciando flujo." };
+        }
 
-    // 1️⃣ Guardamos el negocio en Redis como string JSON
-    const timestamp = new Date();
-    const businessKey = `business:${nombreLower}`;
-    const value = { ...data, created_at: timestamp };
-    await redis.set(businessKey, JSON.stringify(value));
-    console.log("Negocio guardado en Redis:", businessKey, value);
-
-    // 2️⃣ Creamos un embedding y lo indexamos en docs_idx
-    const textForEmbedding = Object.entries(data)
-        .map(([k, v]) => `${k}: ${v}`)
-        .join(" | ");
-
-    const embedding = await generateEmbedding(textForEmbedding);
-
-    const indexKey = `docs_idx:${uuidv4()}`;
-    await redis.set(indexKey, JSON.stringify({
-        text: textForEmbedding,
-        embedding,
-        metadata: value
-    }));
-
-    console.log("Negocio indexado en Redis:", indexKey);
-
-    return value;
-    }
-
-    // --- Flujo de modificar locales ---
-    export async function flujoColaborador(user, sessionId, userMsg, categories = []) {
-    const redisKey = `state:${user.id}:${sessionId}`;
-
-    // CANCELACIÓN DEL FLUJO
-    if (userMsg.trim().toLowerCase() === "/cancelar") {
-        await redis.del(redisKey);
-        return { reply: "El flujo de agregar información ha sido cancelado." };
-    }
-
-    // Recuperamos estado actual del flujo
-    const stateRaw = await redis.get(redisKey);
-    const state = stateRaw ? JSON.parse(stateRaw) : null;
-
-    if (!state) {
-        return { reply: "No hay flujo activo. Por favor, envía tu solicitud nuevamente." };
-    }
-
-    // --- Flujo de agregar ---
-    if (state.mode === "agregar") {
-        const data = state.data || {};
+        if (message.toLowerCase() === "cancelar") {
+            await redis.del(redisKey);
+            return { reply: "Operación cancelada ❌" };
+        }
 
         switch (state.step) {
-        case "esperando_formulario":
-            // Parsear los datos del formulario enviado por el usuario
-            const lines = userMsg.split("\n").map(l => l.split(":").map(t => t.trim()));
-            lines.forEach(([key, value]) => {
-            if (key && value) data[key.toLowerCase()] = value;
-            });
 
-            // Guardar en Redis y crear embedding
-            await saveRedisAndIndex(data);
+            case "nombre": {
+                state.data.nombre = message;
+                state.step = "direccion";
+                await redis.set(redisKey, JSON.stringify(state));
+                return {
+                    reply: `¡Excelente! 😊 ahora cuéntame, ¿dónde está ubicado tu local? 📌`
+                };
+            }
 
-            // Limpiar estado en Redis
-            await redis.del(redisKey);
+            case "direccion": {
+                state.data.direccion = message;
+                state.step = "horarios";
+                await redis.set(redisKey, JSON.stringify(state));
+                return {
+                    reply: `¡Perfecto! 😊 Ahora dime, ¿cuáles son los horarios en los que atiende tu local? 🕜`
+                };
+            }
 
+            case "horarios": {
+                state.data.horarios = message;
+                state.step = "telefono";
+                await redis.set(redisKey, JSON.stringify(state));
+                return {
+                    reply: `Anotado 🧐 ¿Tienes algún número de teléfono de contacto? escríbelo para que te puedan identificar. 📱👇 
+                (Si no tienes, puedes enviar un guión "-")`
+                };
+            }
+
+            case "telefono": {
+                state.data.telefono = message;
+                state.step = "web";
+                await redis.set(redisKey, JSON.stringify(state));
+                return {
+                    reply: `¡Bien! Ya queda poco... ¿Tienes algún sitio web? (Si no tienes, puedes enviar un guión "-").`
+                };
+            }
+
+            case "web": {
+                state.data.web = message;
+                state.step = "extra";
+                await redis.set(redisKey, JSON.stringify(state));
+                return {
+                    reply: `Por último... ¿Hay alguna información extra que desees añadir? 🤔 (Por ejemplo, si son un local vegano, si son pet friendly, etc...).`
+                };
+            }
+
+            case "extra": {
+            state.data.extra = message;
+            state.step = "confirmacion";
+            await redis.set(redisKey, JSON.stringify(state));
             return {
-            reply: `¡Perfecto! 🎉 El local **${data["nombre empresa"] || "desconocido"}** fue agregado correctamente a la base de datos y ya puede ser consultado.`
-            };
+                reply: `
+¿Confirmas que la información está correcta?
 
-        default:
-            return { reply: "Paso desconocido del flujo." };
+Nombre: ${state.data.nombre}
+Dirección: ${state.data.direccion}
+Horarios: ${state.data.horarios}
+Teléfono: ${state.data.telefono}
+Web: ${state.data.web}
+Información extra: ${state.data.extra}
+
+Responde "sí" para confirmar o "no" para cancelar.
+                `
+            };
+            }
+
+            // -------------------------
+            // 4. Confirmación final
+            // -------------------------
+            case "confirmacion": {
+            const normalized = message.toLowerCase();
+
+            if (normalized.includes("sí") || normalized.includes("si")) {
+                await ingestUserInfo({
+                user,
+                content: `
+Nombre: ${state.data.nombre}
+Dirección: ${state.data.direccion}
+Horarios: ${state.data.horarios}
+Teléfono: ${state.data.telefono}
+Web: ${state.data.web}
+Información extra: ${state.data.extra}
+`,
+                metadata: {
+                    categoria: categories?.[0] ?? "local_usuario",
+                    fuente: "usuario",
+                    formato: "chat",
+                    userId: user.id
+                }
+                });
+            if (normalized.includes("no")) {
+                await redis.del(redisKey);
+                return { reply: "Perfecto, no se guardó la información 👍, cancelando..." };
+            }
+
+                await redis.del(redisKey);
+                return { reply: "Información agregada correctamente ✅" };
+            }
+
+            
+            await redis.del(redisKey);
+            return { reply: "Operación cancelada." };
+            }
+
+            default:
+            await redis.del(redisKey);
+            return { reply: "Flujo desconocido. Reiniciando." };
         }
     }
 
-    return { reply: "Flujo no manejado." };
-    }
+
