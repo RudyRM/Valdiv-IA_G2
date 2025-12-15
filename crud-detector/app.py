@@ -38,7 +38,7 @@ Clasifica el mensaje del usuario exclusivamente en una de estas categorías:
 - eliminar
 - otro
 
-Responde con la palabra exacta, sin explicaciones y sin texto adicional.
+Responde con la palabra exacta, sin explicaciones, sin caracreres y sin texto adicional.
 """
 
 

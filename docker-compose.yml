@@ -206,6 +206,26 @@ services:
       - "org.uach.service=crud-detector-api"
       - "logging=promtail"
 
+  ingest_user:
+    build:
+      context: .
+      dockerfile: backend/src/utils/index/ingest/Dockerfile
+    container_name: ${GROUP}_${PROJECT}_ingest_user
+    ports:
+      - "8010:8010"
+    depends_on:
+      - redis
+    env_file:
+      - backend/src/utils/index/ingest/.env
+    networks:
+      - red_taller_software
+    restart: always
+    labels:
+      - "org.uach.group=${GROUP}"
+      - "org.uach.project=${PROJECT}"
+      - "org.uach.service=ingest_user"
+      - "logging=promtail"
+
 volumes:
   mongo_data:
   postgres_data:

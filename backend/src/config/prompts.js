@@ -16,10 +16,15 @@ export const PROMPTS = {
     Contexto: ${context}
   `,
   
-  AGREGAR_INFO: `**¡Vamos a agregar un nuevo local!** 📝
-Te iré pidiendo la información paso a paso.
-Todo lo que escribas se guardará y se mostrará **tal como lo envíes**, así que procura escribirlo con cuidado y de forma clara ✍️.
+AGREGAR_INFO: 
+`🎉 **¡Vamos a agregar un nuevo local!** 📝
+
+Te guiaré paso a paso para registrar tu local.  
+✅ Todo lo que escribas se guardará tal como lo envíes, así que procura ser claro y evitar caracteres y palabras extra.
+
 ---
-**Para comenzar:**  
-👉 ¿Cuál es el nombre de tu local?`
+
+**Para empezar:**  
+🏷️ **Nombre del local:** ¿Cómo se llama tu local?
+`
 };
