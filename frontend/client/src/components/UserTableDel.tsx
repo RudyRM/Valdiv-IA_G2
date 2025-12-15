@@ -1,14 +1,19 @@
 import { 
+  Dialog,
   Table, 
   Button, 
   Spinner, 
   Box, 
   HStack, 
   VStack, 
-  Text 
+  Text,
+  Input,
+  InputGroup,
+  List,
 } from "@chakra-ui/react";
-import { useState, useEffect, useMemo } from "react";
-import { FiCheck, FiX } from "react-icons/fi";
+import { toaster } from "./ui/toaster"; 
+import { useState, useEffect, useMemo, useRef } from "react";
+import { FiCheck, FiX, FiSearch, FiTrash2 } from "react-icons/fi";
 
 type User = {
   id: number;
@@ -25,11 +30,16 @@ const UserTable = () => {
   const [selectedUserId, setSelectedUserId] = useState<number | null>(null);
   const [pendingChanges, setPendingChanges] = useState<Record<number, boolean>>({});
   const [saving, setSaving] = useState(false);
+  const [search, setSearch] = useState("");
+  const [isSuggestOpen, setIsSuggestOpen] = useState(false);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+
 
   useEffect(() => {
     const fetchUsers = async () => {
       try {
-        const res = await fetch(`${API_URL}/api/users`, {
+        const res = await fetch(`${API_URL}/api/users_admin`, {
           headers: {
             "Content-Type": "application/json",
           },
@@ -55,6 +65,72 @@ const UserTable = () => {
     () => userList.find(u => u.id === selectedUserId) || null,
     [userList, selectedUserId]
   );
+
+    useEffect(() => {
+    if (!selectedUser) {
+      setIsDeleteOpen(false);
+    }
+  }, [selectedUser]);
+
+  const normalized = (s: string) =>
+    s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+  const suggestions = useMemo(() => {
+    const q = normalized(search.trim());
+    if (!q) return [];
+    return userList
+      .filter(u => normalized(u.name).includes(q))
+      .slice(0, 8); // máximo 8 sugerencias
+  }, [search, userList]);
+
+  const filteredUsers = useMemo(() => {
+    const q = normalized(search.trim());
+    if (!q) return userList;
+    return userList.filter(u => normalized(u.name).includes(q));
+  }, [search, userList]);
+
+  const handleDeleteUser = async (userId: number) => {
+    try {
+      setDeleting(true);
+
+      const res = await fetch(`${API_URL}/api/users_admin/${userId}`, {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+      });
+
+      if (!res.ok) throw new Error("Error al eliminar usuario");
+
+      setUserList(prev => prev.filter(u => u.id !== userId));
+      setSelectedUserId(null);
+      setPendingChanges(prev => {
+        const copy = { ...prev };
+        delete copy[userId];
+        return copy;
+      });
+
+      setIsDeleteOpen(false);
+
+      toaster.create({
+        title: "Usuario eliminado",
+        description: "El usuario fue eliminado correctamente.",
+        type: "success",
+        duration: 3000,
+        closable: true,
+      });
+    } catch (err) {
+      console.error(err);
+
+      toaster.create({
+        title: "Error",
+        description: "No se pudo eliminar el usuario.",
+        type: "error",
+        duration: 4000,
+        closable: true,
+      });
+    } finally {
+      setDeleting(false);
+    }
+  };
 
   const handleSelectUser = (id: number) => {
     setSelectedUserId(id);
@@ -87,7 +163,7 @@ const UserTable = () => {
     try {
       setSaving(true);
 
-      const res = await fetch(`${API_URL}/api/users/colaborador-batch`, {
+      const res = await fetch(`${API_URL}/api/users_admin/colaborador-batch`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -117,6 +193,60 @@ const UserTable = () => {
 
   return (
     <VStack align="stretch" spacing={4}>
+      <Box w="80vh" position="relative">
+        <InputGroup
+          startElement={<FiSearch />}
+        >
+          <Input
+            placeholder="Buscar usuario por nombre..."
+            value={search}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setIsSuggestOpen(true);
+            }}
+            onFocus={() => setIsSuggestOpen(true)}
+            onBlur={() => setTimeout(() => setIsSuggestOpen(false), 120)}
+            ps="2.5rem" // deja espacio al icono
+          />
+        </InputGroup>
+
+        {isSuggestOpen && suggestions.length > 0 && (
+          <Box
+            position="absolute"
+            top="44px"
+            left={0}
+            right={0}
+            borderWidth="1px"
+            borderRadius="md"
+            bg="white"
+            shadow="md"
+            zIndex={10}
+            maxH="240px"
+            overflowY="auto"
+          >
+            <List.Root>
+              {suggestions.map((u) => (
+                <List.Item
+                  key={u.id}
+                  px={3}
+                  py={2}
+                  _hover={{ bg: "gray.100" }}
+                  cursor="pointer"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => {
+                    setSearch(u.name);
+                    handleSelectUser(u.id);
+                    setIsSuggestOpen(false);
+                  }}
+                >
+                  <Text fontWeight="semibold">{u.name}</Text>
+                  <Text fontSize="xs" color="gray.500">{u.email}</Text>
+                </List.Item>
+              ))}
+            </List.Root>
+          </Box>
+        )}
+      </Box>
       <HStack align="flex-start" spacing={4}>
         {/* Tabla */}
         <Table.ScrollArea
@@ -131,46 +261,38 @@ const UserTable = () => {
               <Table.Row>
                 <Table.ColumnHeader w="2fr">Usuario</Table.ColumnHeader>
                 <Table.ColumnHeader w="2fr">Correo</Table.ColumnHeader>
-                <Table.ColumnHeader w="1fr">Tipo de usuario</Table.ColumnHeader>
+                <Table.ColumnHeader w="1fr">Acción</Table.ColumnHeader>
               </Table.Row>
             </Table.Header>
-
-            <Table.Body>
-              {userList.map(user => {
-                const isColab = user.colaborador;
-                const isSelected = user.id === selectedUserId;
-
-                return (
+              <Table.Body>
+                {filteredUsers.map(user => (
                   <Table.Row key={user.id}>
                     <Table.Cell>{user.name}</Table.Cell>
                     <Table.Cell>{user.email}</Table.Cell>
                     <Table.Cell>
                       <Button
                         w="full"
-                        shadow="md"
-                        onClick={() => handleSelectUser(user.id)}
-                        bg={isColab ? "green.400" : "gray.100"}
-                        color={isColab ? "white" : "black"}
-                        _hover={{
-                          bg: isColab ? "green.500" : "gray.200",
+                        colorScheme="red"
+                        variant="outline"
+                        leftIcon={<FiTrash2 />}
+                        onClick={() => {
+                          setSelectedUserId(user.id);
+                          setIsDeleteOpen(true);
                         }}
-                        variant={isSelected ? "outline" : "solid"}
-                        borderColor={isSelected ? "green.500" : "transparent"}
                       >
-                        {isColab ? "Colaborador" : "Usuario"}
+                        Eliminar
                       </Button>
                     </Table.Cell>
                   </Table.Row>
-                );
-              })}
-            </Table.Body>
+                ))}
+              </Table.Body>
           </Table.Root>
         </Table.ScrollArea>
 
         {/* Panel derecho */}
         <Box
           w="260px"
-          minH="80vh"
+          minH="200px"
           borderWidth="1px"
           borderRadius="md"
           shadow="md"
@@ -180,7 +302,7 @@ const UserTable = () => {
           {selectedUser ? (
             <VStack align="stretch" spacing={3}>
               <Text fontWeight="bold" fontSize="lg">
-                ¿Desea eliminar usuario?
+                Editar rol
               </Text>
               <Text fontSize="sm" color="gray.600">
                 {selectedUser.name} <br />
@@ -189,21 +311,25 @@ const UserTable = () => {
                 </Box>
               </Text>
 
+              <Text fontSize="sm" mt={2}>
+                Estado actual:{" "}
+                <Box
+                  as="span"
+                  fontWeight="bold"
+                  color={selectedUser.colaborador ? "green.500" : "gray.600"}
+                >
+                  {selectedUser.colaborador ? "Colaborador" : "Usuario"}
+                </Box>
+              </Text>
+
               <HStack spacing={3} mt={2}>
                 <Button
-                  leftIcon={<FiCheck />}
-                  backgroundColor="#4ade80"
-                  
+                  leftIcon={<FiTrash2 />}
+                  colorScheme="red"
+                  variant="outline"
+                  onClick={() => setIsDeleteOpen(true)}
                 >
-                  {/*onClick={() => /*Eliminar usuario*/}
-                  Si
-                </Button><Button
-                  leftIcon={<FiX />}
-                  backgroundColor="gray.100"
-                  color="black"
-                >
-                  {/*onClick={() => /*Quitar selecion*/}
-                  No
+                  Eliminar usuario
                 </Button>
               </HStack>
 
@@ -215,7 +341,7 @@ const UserTable = () => {
             </VStack>
           ) : (
             <Text fontSize="sm" color="gray.500">
-              Selecciona un usuario en la tabla para eliminarlo.
+              Selecciona un usuario en la tabla para editar su rol.
             </Text>
           )}
         </Box>
@@ -224,7 +350,7 @@ const UserTable = () => {
       {/* Botón Guardar Cambios */}
       <Box textAlign="bottom">
         <Button
-          backgroundColor="#4ade80"
+          colorScheme="green"
           onClick={handleSaveChanges}
           isDisabled={!hasChanges || saving}
           isLoading={saving}
@@ -232,6 +358,44 @@ const UserTable = () => {
           Guardar cambios
         </Button>
       </Box>
+      <Dialog.Root open={isDeleteOpen} onOpenChange={(e) => setIsDeleteOpen(e.open)}>
+        <Dialog.Backdrop />
+        <Dialog.Positioner>
+          <Dialog.Content>
+            <Dialog.Header>
+              <Text fontSize="lg" fontWeight="bold">
+                Confirmar eliminación
+              </Text>
+            </Dialog.Header>
+
+            <Dialog.Body>
+              ¿Seguro que deseas eliminar a{" "}
+              <Box as="span" fontWeight="bold">
+                {selectedUser?.name}
+              </Box>
+              ?
+              <Text fontSize="sm" color="red.500" mt={2}>
+                Esta acción no se puede deshacer.
+              </Text>
+            </Dialog.Body>
+
+            <Dialog.Footer>
+              <Button variant="outline" onClick={() => setIsDeleteOpen(false)}>
+                Cancelar
+              </Button>
+              <Button
+                colorScheme="red"
+                ml={3}
+                isLoading={deleting}
+                isDisabled={!selectedUser}
+                onClick={() => selectedUser && handleDeleteUser(selectedUser.id)}
+              >
+                Eliminar
+              </Button>
+            </Dialog.Footer>
+          </Dialog.Content>
+        </Dialog.Positioner>
+      </Dialog.Root>    
     </VStack>
   );
 };

@@ -5,10 +5,17 @@ import {
   Box, 
   HStack, 
   VStack, 
-  Text 
+  Text,
+  Input,
+  InputGroup,
+  InputElement,
+  List,
+  ListItem,
 } from "@chakra-ui/react";
 import { useState, useEffect, useMemo } from "react";
-import { FiCheck, FiX } from "react-icons/fi";
+import { FiCheck, FiX, FiSearch} from "react-icons/fi";
+import { toaster } from "./ui/toaster"; 
+
 
 type User = {
   id: number;
@@ -25,6 +32,8 @@ const UserTable = () => {
   const [selectedUserId, setSelectedUserId] = useState<number | null>(null);
   const [pendingChanges, setPendingChanges] = useState<Record<number, boolean>>({});
   const [saving, setSaving] = useState(false);
+  const [search, setSearch] = useState("");
+  const [isSuggestOpen, setIsSuggestOpen] = useState(false);
 
   useEffect(() => {
     const fetchUsers = async () => {
@@ -55,6 +64,23 @@ const UserTable = () => {
     () => userList.find(u => u.id === selectedUserId) || null,
     [userList, selectedUserId]
   );
+
+  const normalized = (s: string) =>
+    s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+  const suggestions = useMemo(() => {
+    const q = normalized(search.trim());
+    if (!q) return [];
+    return userList
+      .filter(u => normalized(u.name).includes(q))
+      .slice(0, 8); // máximo 8 sugerencias
+  }, [search, userList]);
+
+  const filteredUsers = useMemo(() => {
+    const q = normalized(search.trim());
+    if (!q) return userList;
+    return userList.filter(u => normalized(u.name).includes(q));
+  }, [search, userList]);
 
   const handleSelectUser = (id: number) => {
     setSelectedUserId(id);
@@ -89,19 +115,30 @@ const UserTable = () => {
 
       const res = await fetch(`${API_URL}/api/users_admin/colaborador-batch`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ changes }),
       });
 
-      if (!res.ok) {
-        throw new Error("Error al guardar cambios");
-      }
+      const data = await res.json().catch(() => null);
+      if (!res.ok) throw new Error(data?.error || "Error al guardar cambios");
 
       setPendingChanges({});
-    } catch (err) {
-      console.error(err);
+
+      toaster.create({
+        title: "Cambios guardados",
+        description: "Se actualizó el rol de los usuarios.",
+        type: "success",
+        duration: 3000,
+        closable: true,
+      });
+    } catch (err: any) {
+      toaster.create({
+        title: "Error",
+        description: err?.message ?? "No se pudieron guardar los cambios.",
+        type: "error",
+        duration: 4000,
+        closable: true,
+      });
     } finally {
       setSaving(false);
     }
@@ -117,6 +154,60 @@ const UserTable = () => {
 
   return (
     <VStack align="stretch" spacing={4}>
+      <Box w="80vh" position="relative">
+        <InputGroup
+          startElement={<FiSearch />}
+        >
+          <Input
+            placeholder="Buscar usuario por nombre..."
+            value={search}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setIsSuggestOpen(true);
+            }}
+            onFocus={() => setIsSuggestOpen(true)}
+            onBlur={() => setTimeout(() => setIsSuggestOpen(false), 120)}
+            ps="2.5rem" // deja espacio al icono
+          />
+        </InputGroup>
+
+        {isSuggestOpen && suggestions.length > 0 && (
+          <Box
+            position="absolute"
+            top="44px"
+            left={0}
+            right={0}
+            borderWidth="1px"
+            borderRadius="md"
+            bg="white"
+            shadow="md"
+            zIndex={10}
+            maxH="240px"
+            overflowY="auto"
+          >
+            <List.Root>
+              {suggestions.map((u) => (
+                <List.Item
+                  key={u.id}
+                  px={3}
+                  py={2}
+                  _hover={{ bg: "gray.100" }}
+                  cursor="pointer"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => {
+                    setSearch(u.name);
+                    handleSelectUser(u.id);
+                    setIsSuggestOpen(false);
+                  }}
+                >
+                  <Text fontWeight="semibold">{u.name}</Text>
+                  <Text fontSize="xs" color="gray.500">{u.email}</Text>
+                </List.Item>
+              ))}
+            </List.Root>
+          </Box>
+        )}
+      </Box>
       <HStack align="flex-start" spacing={4}>
         {/* Tabla */}
         <Table.ScrollArea
@@ -136,7 +227,7 @@ const UserTable = () => {
             </Table.Header>
 
             <Table.Body>
-              {userList.map(user => {
+              {filteredUsers.map(user => {
                 const isColab = user.colaborador;
                 const isSelected = user.id === selectedUserId;
 
