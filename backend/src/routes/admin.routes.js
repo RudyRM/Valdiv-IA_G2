@@ -291,4 +291,45 @@ router.post("/organizations-with-collaborator", async (req, res, next) => {
   }
 });
 
+router.post('/feedback/general', authenticateToken, async (req, res, next) => {
+  let client;
+  try {
+    const { comment } = req.body;
+    // Extraemos el ID del usuario desde el token decodificado por el middleware
+    const userId = req.user.user_id || req.user.id; 
+
+    // 1. Validación de Payload
+    if (!comment || typeof comment !== 'string' || comment.trim().length === 0) {
+      return res.status(400).json({ error: 'El comentario es obligatorio' });
+    }
+
+    // 2. Conexión y Ejecución
+    client = await user_db.connect();
+    
+    // No necesitamos BEGIN/COMMIT explícito para un solo INSERT, 
+    // pero mantenemos el try/finally para liberar el cliente.
+    
+    const query = `
+      INSERT INTO general_feedback (user_id, comment, created_at)
+      VALUES ($1, $2, NOW())
+      RETURNING id, created_at
+    `;
+    
+    const result = await client.query(query, [userId, comment]);
+
+    // 3. Respuesta Exitosa
+    res.status(201).json({
+      message: 'Feedback recibido correctamente',
+      data: result.rows[0]
+    });
+
+  } catch (err) {
+    console.error('[Feedback Error]:', err);
+    next(err); // Pasa el error a tu middleware de manejo de errores global
+  } finally {
+    // CRÍTICO: Liberar el cliente al pool
+    if (client) client.release();
+  }
+});
+
 export default router;

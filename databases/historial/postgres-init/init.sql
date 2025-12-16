@@ -63,3 +63,18 @@ CREATE TRIGGER trg_ensure_user_is_colaborador
 BEFORE INSERT OR UPDATE ON collaborators
 FOR EACH ROW
 EXECUTE FUNCTION ensure_user_is_colaborador();
+
+CREATE TABLE general_feedback (
+    id SERIAL PRIMARY KEY,              -- O AUTO_INCREMENT en MySQL
+    user_id VARCHAR(255) NOT NULL,      -- Coincide con el email o ID de tu usuario
+    comment TEXT NOT NULL,
+    status VARCHAR(50) DEFAULT 'pending', -- 'pending', 'reviewed', 'archived'
+    device_info VARCHAR(255),           -- Opcional: Para saber si vino de mobile/desktop
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Índice para búsquedas rápidas por usuario
+CREATE INDEX idx_feedback_user ON general_feedback(user_id);
+
+-- Índice para filtrar por estado (útil para un panel de administración)
+CREATE INDEX idx_feedback_status ON general_feedback(status);
