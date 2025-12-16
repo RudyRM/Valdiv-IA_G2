@@ -37,7 +37,7 @@ class UserIngestRequest(BaseModel):
     content: str
     categoria: str | None = "local_usuario"
     user_id: str | None = None
-    fuente: str | None = "usuario"
+    fuente: str | None = "colaborador"
     formato: str | None = "chat"
     extra_metadata: dict | None = None
 
@@ -95,7 +95,7 @@ def ingest_user(req: UserIngestRequest):
         content=req.content,
         categoria=req.categoria or "local_usuario",
         user_id=req.user_id,
-        fuente=req.fuente or "usuario",
+        fuente=req.fuente,
         formato=req.formato or "chat",
         extra_metadata=req.extra_metadata
     )

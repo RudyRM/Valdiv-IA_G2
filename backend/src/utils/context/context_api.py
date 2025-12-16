@@ -25,7 +25,7 @@ ALLOW_ORIGINS = os.getenv("ALLOW_ORIGINS", "*").split(",")
 # Campos en el índice de RediSearch (Ajustar según tu esquema real)
 VECTOR_FIELD = "content_vector" # O el nombre que tenga tu campo vectorial
 TEXT_FIELD = "content"          # O "text", según como guardaste los datos
-SOURCE_FIELD = "source"
+SOURCE_FIELD = "fuente"
 CATEGORIES_FIELD = "categories"
 
 if not API_KEY:
@@ -66,6 +66,7 @@ class ContextResp(BaseModel):
     chunks: List[ContextChunk]
     indexes_used: List[str]
     total_chars: int
+    sources: List[str] = []
 
 # ----------------------- UTILIDADES -----------------------
 def clean_text(s: str) -> str:
@@ -205,10 +206,17 @@ async def get_context(req: ContextReq):
         ))
 
     full_context = "\n---\n".join(context_parts)
+    
+    sources = []
+
+    for ch in final_chunks:
+        if ch.source not in sources:
+            sources.append(ch.source)
 
     return ContextResp(
         context=full_context,
         chunks=final_chunks,
         indexes_used=indexes,
-        total_chars=current_chars
+        total_chars=current_chars,
+        sources=sources,
     )

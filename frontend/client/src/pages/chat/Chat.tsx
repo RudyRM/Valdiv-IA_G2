@@ -19,6 +19,7 @@ import FeedbackModal from "../../components/FeedbackModal";
 type ChatMsg = { 
   role: "user" | "assistant"; 
   content: string;
+  fuentes?: string[];
   _id?: string;          // Nuevo campo opcional
   feedback?: "like" | "dislike"; // Nuevo campo opcional
 };
@@ -224,7 +225,8 @@ const handleSend = async () => {
 
       const assistantMessage: ChatMsg = { 
           role: "assistant", 
-          content: assistantContent 
+          content: assistantContent,
+          fuentes: data?.sources  || [] 
           // Nota: Aquí aún no tenemos el ID de la BDD para el asistente
       };
       

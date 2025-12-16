@@ -49,8 +49,11 @@ export class ChatService {
     // -----------------------------------------------------------
     switch (classification) {
 
-      case "consulta":
-        return await this._handleRAGQuery(message, categories);
+      case "consulta": {
+        const result = await this._handleRAGQuery(message, categories);
+        console.log("Respuesta RAG generada:", result);
+        return result; 
+      }
 
       case "agregar":
         await redis.set(redisKey, JSON.stringify({
@@ -130,9 +133,10 @@ export class ChatService {
   }
 
   async _handleRAGQuery(message, categories, isWsp = false) {
+    // Asegurar categorías (incluye local_usuario)
     const searchCategories = Array.isArray(categories) ? [...categories] : [];
     if (!searchCategories.includes("local_usuario")) {
-        searchCategories.push("local_usuario");
+      searchCategories.push("local_usuario");
     }
 
     const ctx = await fetchContext(message, {
@@ -144,18 +148,37 @@ export class ChatService {
     });
 
     if (!ctx?.context?.trim()) {
-      return { 
+      return {
         reply: "No encontré información suficiente sobre eso en Valdivia. ¿Puedes ser más específico?",
-        sources: []
+        sources: [],
+        chunks: [],
+        indexes_used: ctx?.indexes_used ?? [],
+        total_chars: ctx?.total_chars ?? 0,
       };
     }
 
     const systemPrompt = PROMPTS.RAG_SYSTEM_VALDIVIA(ctx.context);
     const reply = await askChatGPT([
       { role: "system", content: systemPrompt },
-      { role: "user", content: message }
+      { role: "user", content: message },
     ]);
 
-    return { reply, sources: isWsp ? ctx.chunks : ctx.indexes_used };
+    // 🔥 Armar fuentes robusto: usa ctx.sources si viene,
+    // si no, las arma desde chunks (fuente/source)
+    const sourcesFromChunks = (ctx.chunks ?? [])
+      .map((ch) => ch.fuente ?? ch.source)
+      .filter(Boolean);
+
+    const sources = Array.from(
+      new Set([...(ctx.sources ?? []), ...sourcesFromChunks])
+    );
+
+    return {
+      reply,
+      sources,                       // ✅ fuentes reales
+      chunks: ctx.chunks ?? [],       // opcional (debug)
+      indexes_used: ctx.indexes_used ?? [],
+      total_chars: ctx.total_chars ?? 0,
+    };
   }
 }

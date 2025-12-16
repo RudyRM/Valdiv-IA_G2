@@ -12,5 +12,6 @@ export async function fetchContext(query, opts = {}) {
     max_chars: opts.max_chars ?? 6000,
   };
   const res = await axios.post(CONTEXT_URL, payload, { timeout: TIMEOUT_MS });
+  console.log("✅ Respuesta de Context API:", res.data);
   return res.data; // { context, chunks, indexes_used, total_chars }
 }

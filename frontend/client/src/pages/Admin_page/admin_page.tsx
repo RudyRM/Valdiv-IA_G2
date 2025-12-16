@@ -75,7 +75,6 @@ const frameworks =
     { label: <HStack><FiUserX/>Eliminar de usuarios</HStack>, value: "del_user"},
     { label: <HStack><FiFilePlus/>Agregar Local</HStack>, value: "add_local"},
     { label: <HStack><FiFileText/>Modificar local</HStack>, value: "local_mod"},
-    { label: <HStack><FiCheckCircle/>Datos por verificar</HStack>, value:"local_ver"}
   ]
 
 const components = {
@@ -83,7 +82,6 @@ const components = {
   del_user: () => <UserTableDel/>,
   add_local: () => <LocalUpload/>,
   local_mod: () => <LocalTableMod/>,
-  local_ver: () => <LocalTableVer/>
 }
 
 export default Admin_page;
