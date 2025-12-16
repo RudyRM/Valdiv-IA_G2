@@ -10,6 +10,8 @@ export class AuthService {
       throw { status: 400, message: 'Faltan campos obligatorios' };
     }
 
+    const cleanEmail = email.toLowerCase().trim();
+
     // Hash seguro (Cost factor 10 es estándar, súbelo a 12 si tienes hardware de sobra)
     const passwordHash = await bcrypt.hash(password, 10);
 
@@ -19,7 +21,7 @@ export class AuthService {
       RETURNING id, name, email, created_at;
     `;
     
-    const { rows } = await user_db.query(insertQuery, [name, email, passwordHash]);
+    const { rows } = await user_db.query(insertQuery, [name, cleanEmail, passwordHash]);
     return rows[0];
   }
 
@@ -28,9 +30,11 @@ export class AuthService {
       throw { status: 400, message: 'Email y password son obligatorios' };
     }
 
+    const cleanEmail = email.toLowerCase().trim();
+    
     const result = await user_db.query(
       'SELECT id, email, password_hash, colaborador, is_active FROM users WHERE email=$1',
-      [email]
+      [cleanEmail]
     );
 
     if (result.rowCount === 0) throw { status: 401, message: 'Credenciales inválidas' };
