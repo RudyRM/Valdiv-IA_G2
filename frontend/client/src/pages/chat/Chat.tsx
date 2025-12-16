@@ -5,6 +5,7 @@ import {
   Button,
   useBreakpointValue,
   Box,
+  useDisclosure,
 } from "@chakra-ui/react";
 import { Toaster } from "../../components/ui/toaster";
 import Sidebar from "../../components/Sidebar";
@@ -13,6 +14,7 @@ import MessageList from "../../components/MessageList";
 import MessageInput from "../../components/MessageInput";
 import { FiMenu } from "react-icons/fi"; // Icono para el botón
 import { useNavigate } from "react-router-dom";
+import FeedbackModal from "../../components/FeedbackModal";
 
 type ChatMsg = { 
   role: "user" | "assistant"; 
@@ -335,43 +337,81 @@ const handleSend = async () => {
       }
     }
   };
-// --- 🔹 NUEVA FUNCIÓN: Manejo de Feedback (Like/Dislike)
-  const handleFeedback = async (index: number, type: "like" | "dislike") => {
-    const targetMsg = messages[index];
-    
-    // Optimistic UI Update: Actualizamos la interfaz inmediatamente
-    const updatedMessages = [...messages];
-    updatedMessages[index] = { ...targetMsg, feedback: type };
-    setMessages(updatedMessages);
 
-    // Validación: Necesitamos el ID del mensaje para actualizarlo en BDD
-    if (!targetMsg._id) {
-        console.warn("No se puede guardar feedback: El mensaje no tiene ID.");
-        // Aquí podrías intentar buscarlo por session_id + timestamp si fuera crítico
-        return; 
+  const { 
+    open: isDislikeOpen,
+    onOpen: onDislikeOpen, 
+    onClose: onDislikeClose 
+  } = useDisclosure();
+  
+  // Guardamos el índice o ID del mensaje que se está evaluando
+  const [targetDislikeIndex, setTargetDislikeIndex] = useState<number | null>(null);
+
+  // --- Lógica Principal de Feedback ---
+  const handleFeedback = (index: number, type: "like" | "dislike") => {
+    const msg = messages[index];
+    if (!msg._id) return; // Validación de seguridad
+
+    if (type === "like") {
+      // SI ES LIKE: Enviamos directo (comportamiento rápido)
+      updateFeedbackState(index, "like");
+      sendFeedbackAPI(msg._id, "like");
+    } else {
+      // SI ES DISLIKE: Abrimos el modal y esperamos confirmación
+      setTargetDislikeIndex(index);
+      onDislikeOpen();
     }
+  };
 
+  // --- Función auxiliar para llamar a la API ---
+  const sendFeedbackAPI = async (
+    msgId: string, 
+    rating: "like" | "dislike", 
+    details?: { reason: string; comment: string }
+  ) => {
     try {
-      // Asumiendo un endpoint REST estándar para actualizar recursos
-      const res = await fetch(`${API_URL}/api/messages/${targetMsg._id}/feedback`, {
-        method: "PUT", // O PATCH
+      await fetch(`${API_URL}/api/messages/${msgId}/feedback`, {
+        method: "PUT",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({ 
-          rating: type,
-          timestamp: new Date()
+          rating,
+          ...details // Esparce reason y comment si existen
         }),
       });
-
-      if (!res.ok) {
-        console.error("Error al guardar feedback en el servidor");
-        // Opcional: Revertir el estado visual si falla
-      }
     } catch (error) {
-      console.error("Error de red al enviar feedback:", error);
+      console.error("Error enviando feedback:", error);
     }
+  };
+
+  // --- Función auxiliar para actualizar UI (Optimistic) ---
+  const updateFeedbackState = (index: number, type: "like" | "dislike") => {
+    setMessages((prev) => {
+      const newMsgs = [...prev];
+      newMsgs[index] = { ...newMsgs[index], feedback: type };
+      return newMsgs;
+    });
+  };
+
+  // --- Handler cuando el usuario confirma el Dislike en el Modal ---
+  const handleSubmitDislike = (reason: string, comment: string) => {
+    if (targetDislikeIndex === null) return;
+
+    const msg = messages[targetDislikeIndex];
+    
+    // 1. Actualizamos UI visualmente a "Dislike"
+    updateFeedbackState(targetDislikeIndex, "dislike");
+
+    // 2. Enviamos a la API con los detalles
+    if (msg._id) {
+      sendFeedbackAPI(msg._id, "dislike", { reason, comment });
+    }
+
+    // 3. Cerramos modal y limpiamos selección
+    onDislikeClose();
+    setTargetDislikeIndex(null);
   };
 
   // --- 🔹 NUEVA FUNCIÓN: Reintentar Respuesta
@@ -399,40 +439,16 @@ const handleSend = async () => {
     }
   };
 
-  return (
+return (
     <Flex direction="row" h="100vh" position="relative" bg="white">
-      {/* Botón flotante para ABRIR (solo en móvil y si está cerrado) */}
       {isMobile && !isSidebarOpen && (
-        <Button
-          onClick={() => setIsSidebarOpen(true)}
-          position="absolute"
-          top={4}
-          left={4}
-          zIndex={1050} // Encima del contenido, debajo del sidebar (1000)
-          variant="outline"
-          bg="white"
-          boxShadow="md"
-          borderRadius="full"
-          p={0}
-          w="44px"
-          h="44px"
-        >
+        <Button onClick={() => setIsSidebarOpen(true)} position="absolute" top={4} left={4} zIndex={1050} variant="outline" bg="white" boxShadow="md" borderRadius="full" p={0} w="44px" h="44px">
           <FiMenu size={22} />
         </Button>
       )}
 
-      {/* Overlay (fondo oscuro) para CERRAR (solo en móvil y si está abierto) */}
       {isMobile && isSidebarOpen && (
-        <Box
-          position="absolute"
-          top={0}
-          left={0}
-          right={0}
-          bottom={0}
-          bg="blackAlpha.500" // Fondo oscuro semitransparente
-          zIndex={900} // Debajo del sidebar (1000), encima del contenido
-          onClick={() => setIsSidebarOpen(false)} // Cierra al hacer clic
-        />
+        <Box position="absolute" top={0} left={0} right={0} bottom={0} bg="blackAlpha.500" zIndex={900} onClick={() => setIsSidebarOpen(false)} />
       )}
 
       <Sidebar
@@ -442,24 +458,23 @@ const handleSend = async () => {
         currentSessionId={currentSessionId}
         onNewChat={handleNewChat}
         onSelectSession={handleSelectSession}
-        isMobile={isMobile} // Pasamos la prop 'isMobile'
+        isMobile={isMobile}
       />
 
       <Flex direction="column" flex="1" bg="white" w="100%" h="100%">
         <Toaster />
         <Header />
 
-        {/* Contenedor principal de chat ajustado */}
+        {/* 2. Contenedor del Chat */}
         <VStack
-          w={{ base: "100%", md: "70%" }} // Ancho responsivo
-          mx="auto" // Centrado en desktop
+          w={{ base: "100%", md: "70%" }}
+          mx="auto"
           h="100%"
-          flex="1" // Asegura que llene el espacio
+          flex="1"
           align="stretch"
-          spacing={0} // Sin espacio entre MessageList y MessageInput
-          overflow="hidden" // El overflow se maneja dentro de MessageList
+          spacing={0}
+          overflow="hidden"
         >
-          {/* MessageList ahora es flexible y maneja su propio scroll */}
           <MessageList
             messages={messages}
             isLoading={isLoading}
@@ -468,7 +483,8 @@ const handleSend = async () => {
             onRetry={handleRetry}
           />
 
-          {/* MessageInput se renderiza abajo. Ya tiene position:sticky */}
+          {/* ❌ ELIMINADO DE AQUÍ: El modal estorbaba el flujo flex */}
+
           <MessageInput
             input={input}
             setInput={setInput}
@@ -479,6 +495,16 @@ const handleSend = async () => {
           />
         </VStack>
       </Flex>
+
+      <FeedbackModal
+        isOpen={isDislikeOpen}
+        onClose={() => {
+          onDislikeClose();
+          setTargetDislikeIndex(null);
+        }}
+        onSubmit={handleSubmitDislike}
+      />
+      
     </Flex>
   );
 };

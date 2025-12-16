@@ -72,30 +72,31 @@ export class HistoryService {
     return { session: { ...session, messages } };
   }
 
-  async addFeedback(messageId, rating) {
-    // 1. Validación estricta
+
+  async addFeedback(messageId, rating, details = {}) {
+    // 1. Validaciones
     if (!messageId) throw { status: 400, message: 'ID del mensaje es requerido' };
-    if (!['like', 'dislike'].includes(rating)) {
-      throw { status: 400, message: 'Rating inválido. Use "like" o "dislike"' };
+    
+    // 2. Construir el objeto de feedback
+    const feedbackData = {
+      rating: rating,
+      timestamp: new Date()
+    };
+
+    // Si es dislike y trae detalles, los mezclamos en el objeto
+    if (rating === 'dislike' && details) {
+      feedbackData.reason = details.reason || 'other'; // Ej: 'slow_response'
+      feedbackData.comment = details.comment || '';    // Texto opcional
     }
 
-    // 2. Ejecución contra MongoDB
+    // 3. Persistencia Atómica
     const result = await chats_db.collection('messages').updateOne(
-      { _id: new ObjectId(messageId) }, // Casteo crítico de String a ObjectId
-      {
-        $set: {
-          feedback: {
-            rating: rating,
-            timestamp: new Date() // Timestamp del servidor para integridad de datos
-          }
-        }
-      }
+      { _id: new ObjectId(messageId) },
+      { $set: { feedback: feedbackData } }
     );
 
-    if (result.matchedCount === 0) {
-      throw { status: 404, message: 'Mensaje no encontrado' };
-    }
+    if (result.matchedCount === 0) throw { status: 404, message: 'Mensaje no encontrado' };
 
-    return { status: 'success', messageId, rating };
+    return { status: 'success', messageId, ...feedbackData };
   }
 }
