@@ -12,9 +12,11 @@ import { Link, useNavigate } from "react-router-dom";
 import {
   FiMenu,
   FiX,
-  FiMessageSquare,
+  FiHome,
+  FiArrowLeft,
   FiSearch,
   FiSettings,
+  FiMessageSquare,
   FiLogOut,
   FiHash,
   FiEdit3,
@@ -139,7 +141,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                 justifyContent="center"
                 _hover={{ bg: hoverBg }}
               >
-                <Box as={FiMessageSquare} w={6} h={6} color="green" />
+                <Box as={FiHome} w={6} h={6} color="green" />
               </Button>
             )}
 
@@ -152,7 +154,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               justifyContent="center"
               _hover={{ bg: hoverBg }}
             >
-              <Box as={isOpen ? FiX : FiMenu} w={6} h={6} color={textColor} />
+              <Box as={isOpen ? FiArrowLeft : FiMenu} w={6} h={6} color={textColor} />
             </Button>
           </Box>
 
@@ -183,29 +185,6 @@ const Sidebar: React.FC<SidebarProps> = ({
             {isOpen ? "Buscar conversación" : null}
           </Button>
 
-          {/* --- Filtros --- */}
-          {isOpen ? (
-            <Box mt={3} mb={2} p={2} border="1px solid" borderColor={borderColor} borderRadius="md">
-              <HStack mb={2} color="gray.600">
-                <Box as={FiHash} />
-                <Text fontSize="sm" fontWeight="bold">Categorías</Text>
-              </HStack>
-            </Box>
-          ) : (
-            <Button
-              size="sm"
-              variant="ghost"
-              _hover={{ bg: hoverBg }}
-              display="flex"
-              alignItems="center"
-              justifyContent="center"
-              onClick={toggleSidebar}
-              mt={2}
-            >
-              <Box as={FiHash} w={4} h={4} />
-            </Button>
-          )}
-
           {isOpen && (
             <Text fontSize="xs" fontWeight="bold" color="gray.500" mt={4} mb={1} pl={2}>
               Historial
@@ -218,7 +197,8 @@ const Sidebar: React.FC<SidebarProps> = ({
               const title = session.messages[0]?.content || session.session_id;
               const isActive = session.session_id === currentSessionId;
 
-              return (
+              return (<>
+              {isOpen && (
                 <Button
                   key={session.session_id}
                   size="sm"
@@ -237,6 +217,8 @@ const Sidebar: React.FC<SidebarProps> = ({
                     </Text>
                   )}
                 </Button>
+                )}
+                </>
               );
             })}
           </VStack>

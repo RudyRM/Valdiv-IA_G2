@@ -7,7 +7,7 @@ import { PROMPTS } from '../config/prompts.js';
 
 export class ChatService {
 
-  async handleWebChat(user, sessionId, message, categories) {
+  async handleWebChat(user, sessionId, message, history, categories) {
     const redisKey = `state:${user.user_id}:${sessionId}`;
 
     console.log("Sesion id", sessionId, "user: ", user);
@@ -49,11 +49,8 @@ export class ChatService {
     // -----------------------------------------------------------
     switch (classification) {
 
-      case "consulta": {
-        const result = await this._handleRAGQuery(message, categories);
-        console.log("Respuesta RAG generada:", result);
-        return result; 
-      }
+      case "consulta":
+        return await this._handleRAGQuery(message, history, categories);
 
       case "agregar":
         await redis.set(redisKey, JSON.stringify({
@@ -132,8 +129,10 @@ export class ChatService {
     return await this._handleRAGQuery(message, ["Todo"], true);
   }
 
-  async _handleRAGQuery(message, categories, isWsp = false) {
-    // Asegurar categorías (incluye local_usuario)
+  async _handleRAGQuery(message, history, categories, isWsp = false) {
+    
+    // --- CORRECCIÓN 3: Asegurar que buscamos en los datos del usuario ---
+    // Clonamos el array o creamos uno nuevo para no mutar el original
     const searchCategories = Array.isArray(categories) ? [...categories] : [];
     if (!searchCategories.includes("local_usuario")) {
       searchCategories.push("local_usuario");
@@ -157,7 +156,7 @@ export class ChatService {
       };
     }
 
-    const systemPrompt = PROMPTS.RAG_SYSTEM_VALDIVIA(ctx.context);
+    const systemPrompt = PROMPTS.RAG_SYSTEM_VALDIVIA(ctx.context, JSON.stringify(history));
     const reply = await askChatGPT([
       { role: "system", content: systemPrompt },
       { role: "user", content: message },

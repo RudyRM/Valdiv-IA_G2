@@ -63,6 +63,29 @@ export default function Us() {
           </Text>
         </VStack>
 
+
+        {/* Cliente */}
+        <Box textAlign="center">
+          <Heading fontSize="2xl" mb={6}>
+            Nuestro cliente
+          </Heading>
+          <Center>
+            <MotionBox whileHover={{ scale: 1.05 }} transition={{ type: "spring", stiffness: 250 }}>
+              <Image
+                src={client.img}
+                alt={client.name}
+                borderRadius="full"
+                boxSize={{ base: "140px", md: "180px" }}
+                objectFit="cover"
+                boxShadow="2xl"
+              />
+              <Text mt={4} fontWeight="bold" fontSize="lg">
+                {client.name}
+              </Text>
+              <Text color="gray.500">{client.role}</Text>
+            </MotionBox>
+          </Center>
+        </Box>
         {/* Grid del equipo */}
         <Grid
           templateColumns={{ base: "repeat(1, 1fr)", md: "repeat(5, 1fr)" }}
@@ -93,29 +116,6 @@ export default function Us() {
             </MotionBox>
           ))}
         </Grid>
-
-        {/* Cliente */}
-        <Box textAlign="center">
-          <Heading fontSize="2xl" mb={6}>
-            Nuestro cliente
-          </Heading>
-          <Center>
-            <MotionBox whileHover={{ scale: 1.05 }} transition={{ type: "spring", stiffness: 250 }}>
-              <Image
-                src={client.img}
-                alt={client.name}
-                borderRadius="full"
-                boxSize={{ base: "140px", md: "180px" }}
-                objectFit="cover"
-                boxShadow="2xl"
-              />
-              <Text mt={4} fontWeight="bold" fontSize="lg">
-                {client.name}
-              </Text>
-              <Text color="gray.500">{client.role}</Text>
-            </MotionBox>
-          </Center>
-        </Box>
       </Container>
     </>
   );

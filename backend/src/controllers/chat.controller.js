@@ -4,10 +4,10 @@ const chatService = new ChatService();
 
 export const chatWebController = async (req, res, next) => {
   try {
-    const { message, categories, session_id } = req.body;
+    const { message, history, categories, session_id } = req.body;
     const sessionId = session_id || "default";
     
-    const response = await chatService.handleWebChat(req.user, sessionId, message, categories);
+    const response = await chatService.handleWebChat(req.user, sessionId, message, history, categories);
     res.json(response);
   } catch (err) {
     next(err);

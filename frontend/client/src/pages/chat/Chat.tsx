@@ -32,6 +32,7 @@ type ChatSession = {
   [key: string]: any; // Para otras propiedades como user_id, etc.
 };
 
+const MAX_CONTEXT_MESSAGES = 10; // Número máximo de mensajes a enviar como contexto
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4005";
 const MAX_CHARS = parseInt(import.meta.env.VITE_MAX_CHARS || "5000");
 const WELCOME_MESSAGE: ChatMsg = {
@@ -138,7 +139,6 @@ const Chat: React.FC = () => {
   }, [userEmail, token]); // Depende de userEmail y token
 
     // --- 🔹 Enviar mensaje
-  const MAX_CONTEXT_MESSAGES = 10; // Número máximo de mensajes a enviar como contexto
 
 const handleSend = async () => {
     if (!userEmail) {
@@ -199,7 +199,7 @@ const handleSend = async () => {
       // PASO 2: Obtener respuesta del LLM
       // ---------------------------------------------------------
       const contextMessages = [...messages, userMessage].slice(-MAX_CONTEXT_MESSAGES);
-      
+      console.log(contextMessages)
       const res = await fetch(`${API_URL}/api/chat`, {
         method: "POST",
         headers: {
@@ -208,7 +208,7 @@ const handleSend = async () => {
         },
         body: JSON.stringify({ 
           message: text, 
-          context: contextMessages 
+          history: contextMessages 
         }),
       });
 
@@ -417,27 +417,125 @@ const handleSend = async () => {
   };
 
   // --- 🔹 NUEVA FUNCIÓN: Reintentar Respuesta
+// --- 🔹 Reintentar Respuesta (Retry logic)
   const handleRetry = async (index: number) => {
-    // Lógica para reintentar:
-    // 1. Obtener el último mensaje del usuario (el prompt anterior al error o respuesta mala)
-    // 2. Volver a llamar a handleSend o una lógica similar recortando el array de mensajes
+    // 1. Validaciones de seguridad
+    if (isSending || !userEmail || !token) return;
     
-    // Ejemplo simplificado:
-    const assistantMsg = messages[index];
-    if (assistantMsg.role !== 'assistant') return;
+    // Solo podemos reintentar mensajes del asistente
+    const msgToRetry = messages[index];
+    if (!msgToRetry || msgToRetry.role !== 'assistant') return;
 
-    // Borramos el mensaje del asistente actual para "reintentar"
-    const newHistory = messages.slice(0, index);
-    setMessages(newHistory);
+    // El mensaje del usuario que provocó esta respuesta es el inmediatamente anterior
+    const userMsgIndex = index - 1;
+    if (userMsgIndex < 0) return; // No hay mensaje de usuario previo
+
+    const originalUserMsg = messages[userMsgIndex];
     
-    // Disparamos la lógica de reenvío (aquí necesitarías refactorizar handleSend 
-    // para aceptar un input explícito o volver a tomar el último userMsg)
-    const lastUserMsg = newHistory[newHistory.length - 1];
-    if (lastUserMsg && lastUserMsg.role === 'user') {
-       // Set input y trigger manual o llamar a una función sendMessage(content)
-       setInput(lastUserMsg.content);
-       // Nota: Esto pone el texto en el input, el usuario debe dar Enter de nuevo.
-       // Para hacerlo automático, separa la lógica de `handleSend` del evento de UI.
+    // 2. Preparar el estado UI (Optimistic Update)
+    // "Rebobinamos" el historial: Mantenemos todo HASTA el mensaje del usuario incluido.
+    // Borramos el mensaje del asistente que vamos a reintentar (y cualquier cosa posterior si la hubiera).
+    const historyForContext = messages.slice(0, userMsgIndex + 1);
+    
+    // Actualizamos la UI inmediatamente para mostrar que estamos pensando de nuevo
+    setMessages(historyForContext); 
+    setIsLoading(true);
+    setIsSending(true);
+
+    const sessionIdToUse = currentSessionId || `${userEmail}-${Date.now()}`;
+
+    try {
+      // 3. Obtener respuesta del LLM (Reenvío)
+      // Usamos el contenido del mensaje del usuario original
+      const contextToSend = historyForContext.slice(-MAX_CONTEXT_MESSAGES);
+      
+      const res = await fetch(`${API_URL}/api/chat`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ 
+          message: originalUserMsg.content, // Reenviamos el texto original
+          history: contextToSend 
+        }),
+      });
+
+      const payloadText = await res.text();
+      const data = payloadText ? JSON.parse(payloadText) : null;
+
+      if (!res.ok || data?.status === "error") {
+        throw new Error(data?.error || "Error en reintento");
+      }
+
+      const assistantContent = data?.reply || "(sin respuesta)";
+
+      const newAssistantMessage: ChatMsg = { 
+        role: "assistant", 
+        content: assistantContent 
+      };
+
+      // Agregamos la nueva respuesta correcta a la UI
+      setMessages((prev) => [...prev, newAssistantMessage]);
+
+      // 4. Guardar SOLO la nueva respuesta correcta en la BDD
+      // Nota: No guardamos de nuevo el mensaje del usuario porque ya se guardó en el primer intento.
+      const saveAsstResp = await fetch(`${API_URL}/api/chats`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          session_id: sessionIdToUse,
+          role: "assistant",
+          content: assistantContent,
+        }),
+      });
+
+      const savedAsstData = await saveAsstResp.json();
+
+      // 5. Actualizar el ID del mensaje en el estado (para que funcione el feedback después)
+      if (savedAsstData?.data?._id) {
+        setMessages((prev) => {
+          const newMsgs = [...prev];
+          const lastIndex = newMsgs.length - 1;
+          if (lastIndex >= 0 && newMsgs[lastIndex].role === 'assistant') {
+            newMsgs[lastIndex] = { 
+              ...newMsgs[lastIndex], 
+              _id: savedAsstData.data._id 
+            };
+          }
+          return newMsgs;
+        });
+      }
+
+      // 6. Actualizar la sesión en el Sidebar
+      setSessions((prev) => {
+        const updatedSession = prev.find((s) => s.session_id === sessionIdToUse);
+        if (updatedSession) {
+          // Reemplazamos el último mensaje (el fallido) por el nuevo
+          // O más seguro: reconstruimos los mensajes de la sesión
+          const updatedMessages = [...historyForContext, newAssistantMessage];
+          updatedSession.messages = updatedMessages;
+          updatedSession.updated_at = new Date().toISOString();
+        }
+        return [...prev]; // Forzamos re-render
+      });
+
+    } catch (e) {
+      console.error("Error en retry:", e);
+      const errorMsg: ChatMsg = {
+        role: "assistant",
+        content: "⚠️ Error al reintentar. Por favor verifica tu conexión.",
+      };
+      // Si falla el reintento, mostramos el error visualmente, 
+      // pero NO lo enviamos a la API de guardado (/api/chats), 
+      // cumpliendo tu requisito de no ensuciar la BDD con errores.
+      setMessages((prev) => [...prev, errorMsg]);
+    } finally {
+      setIsSending(false);
+      setIsLoading(false);
     }
   };
 

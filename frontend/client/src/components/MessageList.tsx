@@ -1,16 +1,24 @@
 // components/MessageList.tsx
-import { VStack, Flex, Box, Text, Spinner, Image } from "@chakra-ui/react";
+import {
+  VStack,
+  Flex,
+  Box,
+  Text,
+  Spinner,
+  Image,
+} from "@chakra-ui/react";
 import { motion } from "framer-motion";
 import { MutableRefObject } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+
 import loboMarino from "../assets/lobo-marino-cara.png";
 import sealSound from "../assets/seal-sound.mp3";
 import { FiRefreshCw, FiThumbsUp, FiThumbsDown } from "react-icons/fi";
 
-// Tipo de mensaje (ahora soporta fuentes)
-export type ChatMsg = { 
-  role: "user" | "assistant"; 
-  content: string; 
-  fuentes?: string[];
+export type ChatMsg = {
+  role: "user" | "assistant";
+  content: string;
   _id?: string;
   feedback?: "like" | "dislike";
 };
@@ -27,11 +35,76 @@ const MotionBox = motion.create(Box);
 const MotionImage = motion.create(Image);
 
 const audio = new Audio(sealSound);
-
 const playSound = () => {
   audio.currentTime = 0;
-  audio.play().catch(() => console.warn("Audio bloqueado"));
+  audio.play().catch(() => {});
 };
+
+/* =========================
+   MARKDOWN RENDERING LOGIC
+   ========================= */
+
+const MarkdownRenderer = ({ content }: { content: string }) => {
+  return (
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm]}
+      components={{
+        ul: ({ children }) => (
+          <VStack align="stretch" spacing={4} mt={2}>
+            {children}
+          </VStack>
+        ),
+
+        li: ({ children, node }) => {
+          const isTopLevel = node?.position?.start?.column === 1;
+
+          // Primer nivel → TARJETA
+          if (isTopLevel) {
+            return (
+              <Box
+                bg="white"
+                borderRadius="16px"
+                border="1px solid rgba(0,0,0,0.08)"
+                boxShadow="0 4px 12px rgba(0,0,0,0.08)"
+                px={4}
+                py={3}
+              >
+                <VStack align="stretch" spacing={1}>
+                  {children}
+                </VStack>
+              </Box>
+            );
+          }
+
+          // Segundo nivel → contenido interno
+          return (
+            <Text fontSize="14px" color="gray.700" ml={2}>
+              • {children}
+            </Text>
+          );
+        },
+
+        strong: ({ children }) => (
+          <Text fontWeight="700" fontSize="15px">
+            {children}
+          </Text>
+        ),
+
+        p: ({ children }) => (
+          <Text fontSize="15px" lineHeight="1.6">
+            {children}
+          </Text>
+        ),
+      }}
+    >
+      {content}
+    </ReactMarkdown>
+  );
+};
+
+/* =========================
+   MAIN COMPONENT
+   ========================= */
 
 const MessageList: React.FC<MessageListProps> = ({
   messages,
@@ -49,10 +122,6 @@ const MessageList: React.FC<MessageListProps> = ({
       py={{ base: 4, md: 8 }}
       overflowY="auto"
       pb="100px"
-      sx={{
-        scrollbarWidth: "thin",
-        scrollbarColor: "rgba(0,0,0,0.15) transparent",
-      }}
     >
       {messages.map((msg, idx) => (
         <Flex
@@ -65,13 +134,8 @@ const MessageList: React.FC<MessageListProps> = ({
             <MotionBox
               w="40px"
               h="40px"
-              minW="40px"
               borderRadius="full"
               overflow="hidden"
-              boxShadow="0 2px 6px rgba(0,0,0,0.15)"
-              display="flex"
-              alignItems="center"
-              justifyContent="center"
               bgGradient="radial(circle at center, #38A169, #2F855A)"
               whileHover={{ scale: 1.15 }}
               cursor="pointer"
@@ -88,138 +152,60 @@ const MessageList: React.FC<MessageListProps> = ({
           )}
 
           {msg.role === "assistant" ? (
-            <Flex
-              direction="column"
-              align="flex-start"
-              gap={1}
-              maxW={{ base: "85%", md: "70%" }}
-              w="100%"
-            >
+            <Flex direction="column" gap={2} maxW="75%">
               <MotionBox
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
                 bg="gray.50"
-                color="gray.800"
                 borderRadius="18px 18px 18px 4px"
                 px={4}
                 py={3}
-                w="100%"
-                boxShadow="0 1px 3px rgba(0,0,0,0.08)"
                 border="1px solid rgba(0,0,0,0.05)"
               >
-                <Text whiteSpace="pre-wrap" fontSize="15px" lineHeight="1.6">
-                  {msg.content}
-                </Text>
+                <MarkdownRenderer content={msg.content} />
               </MotionBox>
 
-              {/* ✅ Fuentes (debajo del mensaje del asistente) */}
-              {msg.fuentes?.length ? (
-                <Flex pl={2} gap={2} wrap="wrap" align="center">
-                  <Text fontSize="12px" color="gray.500">
-                    Fuentes:
-                  </Text>
-                  {msg.fuentes.map((f, i) => (
-                    <Box
-                      key={`${f}-${i}`}
-                      fontSize="12px"
-                      px={2}
-                      py={1}
-                      bg="gray.100"
-                      borderRadius="full"
-                      color="gray.700"
-                      border="1px solid rgba(0,0,0,0.06)"
-                    >
-                      {f}
-                    </Box>
-                  ))}
-                </Flex>
-              ) : null}
-
-              {/* Botones de acción */}
               <Flex gap={2} pl={2}>
-                <MotionBox
-                  w="28px"
-                  h="28px"
-                  borderRadius="full"
-                  display="flex"
-                  alignItems="center"
-                  justifyContent="center"
-                  bg="gray.100"
-                  cursor="pointer"
-                  whileHover={{ scale: 1.15 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={() => onRetry(idx)}
-                >
-                  <FiRefreshCw size={14} color="#1A202C" />
-                </MotionBox>
+                <ActionButton onClick={() => onRetry(idx)}>
+                  <FiRefreshCw size={14} />
+                </ActionButton>
 
-                <MotionBox
-                  w="28px"
-                  h="28px"
-                  borderRadius="full"
-                  display="flex"
-                  alignItems="center"
-                  justifyContent="center"
-                  bg={msg.feedback === "like" ? "green.100" : "gray.100"}
-                  cursor="pointer"
-                  whileHover={{ scale: 1.15 }}
-                  whileTap={{ scale: 0.95 }}
+                <ActionButton
+                  active={msg.feedback === "like"}
+                  color="green"
                   onClick={() => onFeedback(idx, "like")}
                 >
-                  <FiThumbsUp
-                    size={14}
-                    color={msg.feedback === "like" ? "#38A169" : "#1A202C"}
-                  />
-                </MotionBox>
+                  <FiThumbsUp size={14} />
+                </ActionButton>
 
-                <MotionBox
-                  w="28px"
-                  h="28px"
-                  borderRadius="full"
-                  display="flex"
-                  alignItems="center"
-                  justifyContent="center"
-                  bg={msg.feedback === "dislike" ? "red.100" : "gray.100"}
-                  cursor="pointer"
-                  whileHover={{ scale: 1.15 }}
-                  whileTap={{ scale: 0.95 }}
+                <ActionButton
+                  active={msg.feedback === "dislike"}
+                  color="red"
                   onClick={() => onFeedback(idx, "dislike")}
                 >
-                  <FiThumbsDown
-                    size={14}
-                    color={msg.feedback === "dislike" ? "#E53E3E" : "#1A202C"}
-                  />
-                </MotionBox>
+                  <FiThumbsDown size={14} />
+                </ActionButton>
               </Flex>
             </Flex>
           ) : (
             <MotionBox
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
               bg="green.400"
               color="white"
               borderRadius="18px 18px 4px 18px"
               px={4}
               py={3}
-              maxW={{ base: "85%", md: "70%" }}
-              boxShadow="0 3px 8px rgba(72,187,120,0.25)"
+              maxW="75%"
             >
-              <Text whiteSpace="pre-wrap" fontSize="15px" lineHeight="1.6">
-                {msg.content}
-              </Text>
+              <Text>{msg.content}</Text>
             </MotionBox>
           )}
         </Flex>
       ))}
 
       {isLoading && (
-        <Flex justify="flex-start" align="center" gap={2} ml={1}>
-          <Box display="flex" alignItems="center" gap={2} py={2}>
-            <Spinner size="sm" color="green.400" />
-            <Text fontSize="14px" color="gray.500">
-              Pensando...
-            </Text>
-          </Box>
+        <Flex align="center" gap={2}>
+          <Spinner size="sm" color="green.400" />
+          <Text fontSize="14px" color="gray.500">
+            Pensando...
+          </Text>
         </Flex>
       )}
 
@@ -227,5 +213,43 @@ const MessageList: React.FC<MessageListProps> = ({
     </VStack>
   );
 };
+
+/* =========================
+   REUSABLE BUTTON
+   ========================= */
+
+const ActionButton = ({
+  children,
+  onClick,
+  active,
+  color,
+}: {
+  children: React.ReactNode;
+  onClick: () => void;
+  active?: boolean;
+  color?: "green" | "red";
+}) => (
+  <MotionBox
+    w="28px"
+    h="28px"
+    borderRadius="full"
+    display="flex"
+    alignItems="center"
+    justifyContent="center"
+    bg={
+      active
+        ? color === "green"
+          ? "green.100"
+          : "red.100"
+        : "gray.100"
+    }
+    cursor="pointer"
+    whileHover={{ scale: 1.15 }}
+    whileTap={{ scale: 0.95 }}
+    onClick={onClick}
+  >
+    {children}
+  </MotionBox>
+);
 
 export default MessageList;
