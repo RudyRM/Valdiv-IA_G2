@@ -1,4 +1,5 @@
 import chats_db from '../infraestructure/databases/db_chats.js'; // Tu conexión a Mongo
+import { ObjectId } from 'mongodb';
 
 export class HistoryService {
   
@@ -69,5 +70,32 @@ export class HistoryService {
       .toArray();
 
     return { session: { ...session, messages } };
+  }
+
+  async addFeedback(messageId, rating) {
+    // 1. Validación estricta
+    if (!messageId) throw { status: 400, message: 'ID del mensaje es requerido' };
+    if (!['like', 'dislike'].includes(rating)) {
+      throw { status: 400, message: 'Rating inválido. Use "like" o "dislike"' };
+    }
+
+    // 2. Ejecución contra MongoDB
+    const result = await chats_db.collection('messages').updateOne(
+      { _id: new ObjectId(messageId) }, // Casteo crítico de String a ObjectId
+      {
+        $set: {
+          feedback: {
+            rating: rating,
+            timestamp: new Date() // Timestamp del servidor para integridad de datos
+          }
+        }
+      }
+    );
+
+    if (result.matchedCount === 0) {
+      throw { status: 404, message: 'Mensaje no encontrado' };
+    }
+
+    return { status: 'success', messageId, rating };
   }
 }

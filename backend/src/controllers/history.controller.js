@@ -31,3 +31,22 @@ export const getHistoryController = async (req, res, next) => {
     next(err);
   }
 };
+
+export const saveFeedbackController = async (req, res, next) => {
+  try {
+    // Extraemos ID de params y rating del body para mantener RESTful design
+    const { id } = req.params; 
+    const { rating } = req.body;
+
+    const result = await historyService.addFeedback(id, rating);
+    
+    res.status(200).json(result);
+  } catch (err) {
+    // Si el ID no es un formato válido de Mongo, ObjectId lanzará error.
+    // Lo capturamos para no tumbar el server.
+    if (err.message && err.message.includes('Argument passed in must be a string of 12 bytes')) {
+        return res.status(400).json({ message: "Formato de ID inválido" });
+    }
+    next(err);
+  }
+};

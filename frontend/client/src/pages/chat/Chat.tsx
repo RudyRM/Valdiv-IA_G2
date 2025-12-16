@@ -14,7 +14,13 @@ import MessageInput from "../../components/MessageInput";
 import { FiMenu } from "react-icons/fi"; // Icono para el botón
 import { useNavigate } from "react-router-dom";
 
-type ChatMsg = { role: "user" | "assistant"; content: string };
+type ChatMsg = { 
+  role: "user" | "assistant"; 
+  content: string;
+  _id?: string;          // Nuevo campo opcional
+  feedback?: "like" | "dislike"; // Nuevo campo opcional
+};
+
 // Definimos un tipo simple para la sesión
 type ChatSession = {
   session_id: string;
@@ -131,7 +137,7 @@ const Chat: React.FC = () => {
     // --- 🔹 Enviar mensaje
   const MAX_CONTEXT_MESSAGES = 10; // Número máximo de mensajes a enviar como contexto
 
-  const handleSend = async () => {
+const handleSend = async () => {
     if (!userEmail) {
       alert("Error: no se ha identificado el usuario.");
       return;
@@ -147,12 +153,15 @@ const Chat: React.FC = () => {
     const isNewSession = currentSessionId === null;
     const sessionIdToUse = currentSessionId || `${userEmail}-${Date.now()}`;
 
+    // 1. UI OPTIMISTA: Agregamos mensaje de usuario (Aún sin ID)
     const userMessage: ChatMsg = { role: "user", content: text };
     setMessages((prev) => [...prev, userMessage]);
 
     try {
-      // 1️⃣ Guardar mensaje del usuario en DB
-      await fetch(`${API_URL}/api/chats`, {
+      // ---------------------------------------------------------
+      // PASO 1: Guardar mensaje del usuario en DB y RECUPERAR ID
+      // ---------------------------------------------------------
+      const saveUserResp = await fetch(`${API_URL}/api/chats`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -165,10 +174,29 @@ const Chat: React.FC = () => {
         }),
       });
 
-      // 2️⃣ Preparar contexto limitado
-      const contextMessages = [...messages, userMessage].slice(-MAX_CONTEXT_MESSAGES);
+      const savedUserData = await saveUserResp.json();
+      
+      // ✅ CRÍTICO: Actualizamos el mensaje del usuario en el estado con su nuevo _id
+      if (savedUserData?.data?._id) {
+          setMessages((prev) => {
+              const newMsgs = [...prev];
+              // Buscamos el último mensaje de usuario y le pegamos el ID
+              const lastUserMsgIndex = newMsgs.map(m => m.role).lastIndexOf('user');
+              if (lastUserMsgIndex !== -1) {
+                  newMsgs[lastUserMsgIndex] = { 
+                      ...newMsgs[lastUserMsgIndex], 
+                      _id: savedUserData.data._id 
+                  };
+              }
+              return newMsgs;
+          });
+      }
 
-      // 3️⃣ Enviar al backend incluyendo el contexto
+      // ---------------------------------------------------------
+      // PASO 2: Obtener respuesta del LLM
+      // ---------------------------------------------------------
+      const contextMessages = [...messages, userMessage].slice(-MAX_CONTEXT_MESSAGES);
+      
       const res = await fetch(`${API_URL}/api/chat`, {
         method: "POST",
         headers: {
@@ -177,7 +205,7 @@ const Chat: React.FC = () => {
         },
         body: JSON.stringify({ 
           message: text, 
-          context: contextMessages // Aquí mandamos el contexto limitado
+          context: contextMessages 
         }),
       });
 
@@ -185,20 +213,25 @@ const Chat: React.FC = () => {
       const data = payloadText ? JSON.parse(payloadText) : null;
 
       if (!res.ok || data?.status === "error") {
-        navigate('/login');
+        navigate('/login'); // O manejar error
       }
       
-      const assistantMessage: ChatMsg =
-        !res.ok || data?.status === "error"
-          ? {
-              role: "assistant",
-              content: `⚠️ ${data?.error || "Error desconocido"}`,
-            }
-          : { role: "assistant", content: data?.reply || "(sin respuesta)" };
+      const assistantContent = (!res.ok || data?.status === "error") 
+          ? `⚠️ ${data?.error || "Error desconocido"}` 
+          : (data?.reply || "(sin respuesta)");
+
+      const assistantMessage: ChatMsg = { 
+          role: "assistant", 
+          content: assistantContent 
+          // Nota: Aquí aún no tenemos el ID de la BDD para el asistente
+      };
+      
       setMessages((prev) => [...prev, assistantMessage]);
 
-      // 4️⃣ Guardar respuesta del asistente en DB
-      await fetch(`${API_URL}/api/chats`, {
+      // ---------------------------------------------------------
+      // PASO 3: Guardar respuesta del asistente en DB y RECUPERAR ID
+      // ---------------------------------------------------------
+      const saveAsstResp = await fetch(`${API_URL}/api/chats`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -211,12 +244,37 @@ const Chat: React.FC = () => {
         }),
       });
 
-      // 5️⃣ Actualizar estado local de sesiones
+      const savedAsstData = await saveAsstResp.json();
+
+      // ✅ CRÍTICO: Actualizamos el mensaje del asistente con su _id
+      if (savedAsstData?.data?._id) {
+          setMessages((prev) => {
+              const newMsgs = [...prev];
+              // El último mensaje es el del asistente que acabamos de agregar
+              const lastIndex = newMsgs.length - 1;
+              if (lastIndex >= 0 && newMsgs[lastIndex].role === 'assistant') {
+                  newMsgs[lastIndex] = { 
+                      ...newMsgs[lastIndex], 
+                      _id: savedAsstData.data._id 
+                  };
+              }
+              return newMsgs;
+          });
+      }
+
+      // ---------------------------------------------------------
+      // Actualizar sesiones (Sidebar)
+      // ---------------------------------------------------------
       if (isNewSession) {
+        // Al crear sesión nueva, aseguramos que los mensajes tengan sus IDs si es posible
+        // (Aunque para el sidebar solo importa el session_id y el preview)
         const newSession: ChatSession = {
           session_id: sessionIdToUse,
           updated_at: new Date().toISOString(),
-          messages: [userMessage, assistantMessage],
+          messages: [
+              { ...userMessage, _id: savedUserData?.data?._id }, 
+              { ...assistantMessage, _id: savedAsstData?.data?._id }
+          ],
           user_id: userEmail,
         };
         setSessions((prev) => [newSession, ...prev]);
@@ -228,11 +286,14 @@ const Chat: React.FC = () => {
             updatedSession.messages.push(userMessage, assistantMessage);
             updatedSession.updated_at = new Date().toISOString();
           }
+          // Reordenar para que la actual suba al inicio
           const otherSessions = prev.filter((s) => s.session_id !== sessionIdToUse);
-          return [updatedSession, ...otherSessions].filter(Boolean) as ChatSession[];
+          return updatedSession ? [updatedSession, ...otherSessions] : prev;
         });
       }
+
     } catch (e) {
+      console.error(e);
       const errorMsg: ChatMsg = {
         role: "assistant",
         content: "⚠️ No se pudo conectar con el servidor.",
@@ -272,6 +333,69 @@ const Chat: React.FC = () => {
       if (isMobile) {
         setIsSidebarOpen(false);
       }
+    }
+  };
+// --- 🔹 NUEVA FUNCIÓN: Manejo de Feedback (Like/Dislike)
+  const handleFeedback = async (index: number, type: "like" | "dislike") => {
+    const targetMsg = messages[index];
+    
+    // Optimistic UI Update: Actualizamos la interfaz inmediatamente
+    const updatedMessages = [...messages];
+    updatedMessages[index] = { ...targetMsg, feedback: type };
+    setMessages(updatedMessages);
+
+    // Validación: Necesitamos el ID del mensaje para actualizarlo en BDD
+    if (!targetMsg._id) {
+        console.warn("No se puede guardar feedback: El mensaje no tiene ID.");
+        // Aquí podrías intentar buscarlo por session_id + timestamp si fuera crítico
+        return; 
+    }
+
+    try {
+      // Asumiendo un endpoint REST estándar para actualizar recursos
+      const res = await fetch(`${API_URL}/api/messages/${targetMsg._id}/feedback`, {
+        method: "PUT", // O PATCH
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ 
+          rating: type,
+          timestamp: new Date()
+        }),
+      });
+
+      if (!res.ok) {
+        console.error("Error al guardar feedback en el servidor");
+        // Opcional: Revertir el estado visual si falla
+      }
+    } catch (error) {
+      console.error("Error de red al enviar feedback:", error);
+    }
+  };
+
+  // --- 🔹 NUEVA FUNCIÓN: Reintentar Respuesta
+  const handleRetry = async (index: number) => {
+    // Lógica para reintentar:
+    // 1. Obtener el último mensaje del usuario (el prompt anterior al error o respuesta mala)
+    // 2. Volver a llamar a handleSend o una lógica similar recortando el array de mensajes
+    
+    // Ejemplo simplificado:
+    const assistantMsg = messages[index];
+    if (assistantMsg.role !== 'assistant') return;
+
+    // Borramos el mensaje del asistente actual para "reintentar"
+    const newHistory = messages.slice(0, index);
+    setMessages(newHistory);
+    
+    // Disparamos la lógica de reenvío (aquí necesitarías refactorizar handleSend 
+    // para aceptar un input explícito o volver a tomar el último userMsg)
+    const lastUserMsg = newHistory[newHistory.length - 1];
+    if (lastUserMsg && lastUserMsg.role === 'user') {
+       // Set input y trigger manual o llamar a una función sendMessage(content)
+       setInput(lastUserMsg.content);
+       // Nota: Esto pone el texto en el input, el usuario debe dar Enter de nuevo.
+       // Para hacerlo automático, separa la lógica de `handleSend` del evento de UI.
     }
   };
 
@@ -340,6 +464,8 @@ const Chat: React.FC = () => {
             messages={messages}
             isLoading={isLoading}
             messagesEndRef={messagesEndRef}
+            onFeedback={handleFeedback}
+            onRetry={handleRetry}
           />
 
           {/* MessageInput se renderiza abajo. Ya tiene position:sticky */}
