@@ -34,6 +34,14 @@ const LocalUpload = () => {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
 
+  const getAdminHeaders = () => {
+    const token = localStorage.getItem("admin_token");
+    return {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    };
+  };
+
   // ✅ 1) Cargar colaboradores desde tu ruta nueva
   useEffect(() => {
     const run = async () => {
@@ -42,7 +50,10 @@ const LocalUpload = () => {
         setError(null);
 
         const res = await fetch(
-          `${API_URL}/api/users_admin/get-collabs?colaborador=true`
+          `${API_URL}/api/users_admin/get-collabs?colaborador=true`,
+          {
+            headers: getAdminHeaders(),
+          }
         );
         if (!res.ok) throw new Error("No pude cargar colaboradores");
 
@@ -80,7 +91,7 @@ const LocalUpload = () => {
         `${API_URL}/api/users_admin/organizations-with-collaborator`,
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: getAdminHeaders(),
           body: JSON.stringify({
             name: name.trim(),
             description: description.trim() || null,

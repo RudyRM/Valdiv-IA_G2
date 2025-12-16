@@ -1,8 +1,20 @@
 import { Router } from 'express';
 import user_db from '../infraestructure/databases/db_user.js';
-import { authenticateToken } from '../middleware/auth.js';
+import { adminLogin } from "../controllers/admin.controller.js";
+import { authenticateToken } from "../middleware/auth.js";
+import { requireAdmin } from "../middleware/auth.js";
 
 const router = Router();
+
+// POST /api/admin/auth/login
+router.post("/auth/login", adminLogin);
+// GET /api/admin/ping
+
+router.get("/ping", authenticateToken, requireAdmin, (req, res) => {
+  res.json({ ok: true, admin: req.user.username });
+});
+
+router.use(authenticateToken, requireAdmin);
 
 // GET /users
 router.get('/', async (req, res, next) => {

@@ -34,14 +34,19 @@ const UserTable = () => {
   const [saving, setSaving] = useState(false);
   const [search, setSearch] = useState("");
   const [isSuggestOpen, setIsSuggestOpen] = useState(false);
+  const getAdminHeaders = () => {
+  const token = localStorage.getItem("admin_token");
+    return {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    };
+  };
 
   useEffect(() => {
     const fetchUsers = async () => {
       try {
         const res = await fetch(`${API_URL}/api/users_admin`, {
-          headers: {
-            "Content-Type": "application/json",
-          },
+          headers: getAdminHeaders(),
         });
 
         if (!res.ok) {
@@ -115,7 +120,7 @@ const UserTable = () => {
 
       const res = await fetch(`${API_URL}/api/users_admin/colaborador-batch`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: getAdminHeaders(),
         body: JSON.stringify({ changes }),
       });
 

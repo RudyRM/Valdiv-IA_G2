@@ -13,6 +13,19 @@ CREATE TABLE IF NOT EXISTS users (
     reset_expiry TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS admins (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(80) UNIQUE NOT NULL,
+    password_hash TEXT NOT NULL,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMP NOT NULL DEFAULT NOW(),
+    last_login TIMESTAMP,
+    failed_logins INT DEFAULT 0,
+    reset_token TEXT,
+    reset_expiry TIMESTAMP
+);
+
 CREATE TABLE IF NOT EXISTS organizations(
   id SERIAL PRIMARY KEY,
   name VARCHAR(150) NOT NULL,

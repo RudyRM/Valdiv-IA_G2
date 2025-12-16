@@ -81,6 +81,14 @@ export default function LocalAdminTable() {
     );
   }, [collabs, collabSearch]);
 
+  const getAdminHeaders = () => {
+    const token = localStorage.getItem("admin_token");
+    return {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    };
+  };
+
   // --- Load organizations list
   useEffect(() => {
     const run = async () => {
@@ -88,7 +96,9 @@ export default function LocalAdminTable() {
         setLoadingOrgs(true);
         setError(null);
 
-        const res = await fetch(`${API_URL}/api/users_admin/organizations`);
+        const res = await fetch(`${API_URL}/api/users_admin/organizations`, {
+          headers: getAdminHeaders(),
+        });
         const data = await res.json().catch(() => null);
 
         if (!res.ok) throw new Error(data?.error || "No pude cargar locales");
@@ -109,9 +119,9 @@ export default function LocalAdminTable() {
     const run = async () => {
       try {
         setLoadingOptions(true);
-        const res = await fetch(
-          `${API_URL}/api/users_admin/get-collabs?colaborador=true`
-        );
+        const res = await fetch(`${API_URL}/api/users_admin/get-collabs?colaborador=true`, {
+          headers: getAdminHeaders(),
+        });
         const data = await res.json().catch(() => null);
         if (!res.ok) throw new Error(data?.error || "No pude cargar colaboradores");
         setCollabOptions(data.users ?? []);
@@ -154,9 +164,9 @@ export default function LocalAdminTable() {
         setLoadingDetail(true);
         setError(null);
 
-        const res = await fetch(
-          `${API_URL}/api/users_admin/organizations/${selectedOrgId}`
-        );
+        const res = await fetch(`${API_URL}/api/users_admin/organizations/${selectedOrgId}`, {
+          headers: getAdminHeaders(),
+        });
         const data = await res.json().catch(() => null);
         if (!res.ok) throw new Error(data?.error || "No pude cargar detalle del local");
 
@@ -184,16 +194,14 @@ export default function LocalAdminTable() {
 
   // --- Actions
   const refreshList = async () => {
-    const res = await fetch(`${API_URL}/api/users_admin/organizations`);
+    const res = await fetch(`${API_URL}/api/users_admin/organizations`, { headers: getAdminHeaders() });
     const data = await res.json().catch(() => null);
     if (res.ok) setOrgs(data.organizations ?? []);
   };
 
   const refreshDetail = async () => {
     if (!selectedOrgId) return;
-    const res = await fetch(
-      `${API_URL}/api/users_admin/organizations/${selectedOrgId}`
-    );
+    const res = await fetch(`${API_URL}/api/users_admin/organizations/${selectedOrgId}`, { headers: getAdminHeaders() });
     const data = await res.json().catch(() => null);
     if (res.ok) {
       setOrgDetail(data.organization);
@@ -212,7 +220,7 @@ export default function LocalAdminTable() {
         `${API_URL}/api/users_admin/organizations/${orgDetail.id}`,
         {
           method: "PATCH",
-          headers: { "Content-Type": "application/json" },
+          headers: getAdminHeaders(),
           body: JSON.stringify({
             name: draftName.trim(),
             description: draftDescription.trim() || null,
@@ -247,7 +255,7 @@ export default function LocalAdminTable() {
         `${API_URL}/api/users_admin/organizations/${orgDetail.id}/collaborators`,
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: getAdminHeaders(),
           body: JSON.stringify({ user_id: addUserId }),
         }
       );
@@ -287,7 +295,9 @@ export default function LocalAdminTable() {
 
       const res = await fetch(
         `${API_URL}/api/users_admin/organizations/${orgDetail.id}/collaborators/${userId}`,
-        { method: "DELETE" }
+        { method: "DELETE",
+          headers: getAdminHeaders(),
+        }
       );
 
       const data = await res.json().catch(() => null);
@@ -323,7 +333,9 @@ export default function LocalAdminTable() {
 
       const res = await fetch(
         `${API_URL}/api/users_admin/organizations/${orgDetail.id}`,
-        { method: "DELETE" }
+        { method: "DELETE",
+          headers: getAdminHeaders(),
+        }
       );
 
       const data = await res.json().catch(() => null);

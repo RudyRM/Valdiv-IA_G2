@@ -90,11 +90,14 @@ services:
     container_name: ${GROUP}_${PROJECT}_db_1
     env_file:
       - ./databases/historial/.env
+    environment:
+      ADMIN_USERNAME: ${ADMIN_USERNAME}
+      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH}
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./databases/historial/postgres-init/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./databases/historial/postgres-init/:/docker-entrypoint-initdb.d/
     restart: always
     networks:
       - red_taller_software
