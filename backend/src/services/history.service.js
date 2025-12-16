@@ -1,4 +1,5 @@
 import chats_db from '../infraestructure/databases/db_chats.js'; // Tu conexión a Mongo
+import { ObjectId } from 'mongodb';
 
 export class HistoryService {
   
@@ -69,5 +70,33 @@ export class HistoryService {
       .toArray();
 
     return { session: { ...session, messages } };
+  }
+
+
+  async addFeedback(messageId, rating, details = {}) {
+    // 1. Validaciones
+    if (!messageId) throw { status: 400, message: 'ID del mensaje es requerido' };
+    
+    // 2. Construir el objeto de feedback
+    const feedbackData = {
+      rating: rating,
+      timestamp: new Date()
+    };
+
+    // Si es dislike y trae detalles, los mezclamos en el objeto
+    if (rating === 'dislike' && details) {
+      feedbackData.reason = details.reason || 'other'; // Ej: 'slow_response'
+      feedbackData.comment = details.comment || '';    // Texto opcional
+    }
+
+    // 3. Persistencia Atómica
+    const result = await chats_db.collection('messages').updateOne(
+      { _id: new ObjectId(messageId) },
+      { $set: { feedback: feedbackData } }
+    );
+
+    if (result.matchedCount === 0) throw { status: 404, message: 'Mensaje no encontrado' };
+
+    return { status: 'success', messageId, ...feedbackData };
   }
 }

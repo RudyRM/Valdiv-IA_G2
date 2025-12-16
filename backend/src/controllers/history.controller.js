@@ -31,3 +31,17 @@ export const getHistoryController = async (req, res, next) => {
     next(err);
   }
 };
+
+export const saveFeedbackController = async (req, res, next) => {
+  try {
+    const { id } = req.params; 
+    const { rating, reason, comment } = req.body; // Extraemos todo
+
+    // Pasamos los detalles como tercer argumento
+    const result = await historyService.addFeedback(id, rating, { reason, comment });
+    
+    res.status(200).json(result);
+  } catch (err) {
+    next(err);
+  }
+};

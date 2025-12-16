@@ -5,6 +5,7 @@ import {
   Button,
   useBreakpointValue,
   Box,
+  useDisclosure,
 } from "@chakra-ui/react";
 import { Toaster } from "../../components/ui/toaster";
 import Sidebar from "../../components/Sidebar";
@@ -12,8 +13,16 @@ import Header from "../../components/Header";
 import MessageList from "../../components/MessageList";
 import MessageInput from "../../components/MessageInput";
 import { FiMenu } from "react-icons/fi"; // Icono para el botón
+import { useNavigate } from "react-router-dom";
+import FeedbackModal from "../../components/FeedbackModal";
 
-type ChatMsg = { role: "user" | "assistant"; content: string };
+type ChatMsg = { 
+  role: "user" | "assistant"; 
+  content: string;
+  _id?: string;          // Nuevo campo opcional
+  feedback?: "like" | "dislike"; // Nuevo campo opcional
+};
+
 // Definimos un tipo simple para la sesión
 type ChatSession = {
   session_id: string;
@@ -62,6 +71,8 @@ const Chat: React.FC = () => {
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const token = localStorage.getItem("token");
 
+  const navigate = useNavigate()
+  
   // --- 🔹 Obtener email del usuario
   useEffect(() => {
     const userData = localStorage.getItem("user");
@@ -128,7 +139,7 @@ const Chat: React.FC = () => {
     // --- 🔹 Enviar mensaje
   const MAX_CONTEXT_MESSAGES = 10; // Número máximo de mensajes a enviar como contexto
 
-  const handleSend = async () => {
+const handleSend = async () => {
     if (!userEmail) {
       alert("Error: no se ha identificado el usuario.");
       return;
@@ -144,12 +155,15 @@ const Chat: React.FC = () => {
     const isNewSession = currentSessionId === null;
     const sessionIdToUse = currentSessionId || `${userEmail}-${Date.now()}`;
 
+    // 1. UI OPTIMISTA: Agregamos mensaje de usuario (Aún sin ID)
     const userMessage: ChatMsg = { role: "user", content: text };
     setMessages((prev) => [...prev, userMessage]);
 
     try {
-      // 1️⃣ Guardar mensaje del usuario en DB
-      await fetch(`${API_URL}/api/chats`, {
+      // ---------------------------------------------------------
+      // PASO 1: Guardar mensaje del usuario en DB y RECUPERAR ID
+      // ---------------------------------------------------------
+      const saveUserResp = await fetch(`${API_URL}/api/chats`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -162,10 +176,29 @@ const Chat: React.FC = () => {
         }),
       });
 
-      // 2️⃣ Preparar contexto limitado
-      const contextMessages = [...messages, userMessage].slice(-MAX_CONTEXT_MESSAGES);
+      const savedUserData = await saveUserResp.json();
+      
+      // ✅ CRÍTICO: Actualizamos el mensaje del usuario en el estado con su nuevo _id
+      if (savedUserData?.data?._id) {
+          setMessages((prev) => {
+              const newMsgs = [...prev];
+              // Buscamos el último mensaje de usuario y le pegamos el ID
+              const lastUserMsgIndex = newMsgs.map(m => m.role).lastIndexOf('user');
+              if (lastUserMsgIndex !== -1) {
+                  newMsgs[lastUserMsgIndex] = { 
+                      ...newMsgs[lastUserMsgIndex], 
+                      _id: savedUserData.data._id 
+                  };
+              }
+              return newMsgs;
+          });
+      }
 
-      // 3️⃣ Enviar al backend incluyendo el contexto
+      // ---------------------------------------------------------
+      // PASO 2: Obtener respuesta del LLM
+      // ---------------------------------------------------------
+      const contextMessages = [...messages, userMessage].slice(-MAX_CONTEXT_MESSAGES);
+      
       const res = await fetch(`${API_URL}/api/chat`, {
         method: "POST",
         headers: {
@@ -174,25 +207,33 @@ const Chat: React.FC = () => {
         },
         body: JSON.stringify({ 
           message: text, 
-          context: contextMessages // Aquí mandamos el contexto limitado
+          context: contextMessages 
         }),
       });
 
       const payloadText = await res.text();
       const data = payloadText ? JSON.parse(payloadText) : null;
 
-      const assistantMessage: ChatMsg =
-        !res.ok || data?.status === "error"
-          ? {
-              role: "assistant",
-              content: `⚠️ ${data?.error || "Error desconocido"}`,
-            }
-          : { role: "assistant", content: data?.reply || "(sin respuesta)" };
+      if (!res.ok || data?.status === "error") {
+        navigate('/login'); // O manejar error
+      }
+      
+      const assistantContent = (!res.ok || data?.status === "error") 
+          ? `⚠️ ${data?.error || "Error desconocido"}` 
+          : (data?.reply || "(sin respuesta)");
 
+      const assistantMessage: ChatMsg = { 
+          role: "assistant", 
+          content: assistantContent 
+          // Nota: Aquí aún no tenemos el ID de la BDD para el asistente
+      };
+      
       setMessages((prev) => [...prev, assistantMessage]);
 
-      // 4️⃣ Guardar respuesta del asistente en DB
-      await fetch(`${API_URL}/api/chats`, {
+      // ---------------------------------------------------------
+      // PASO 3: Guardar respuesta del asistente en DB y RECUPERAR ID
+      // ---------------------------------------------------------
+      const saveAsstResp = await fetch(`${API_URL}/api/chats`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -205,12 +246,37 @@ const Chat: React.FC = () => {
         }),
       });
 
-      // 5️⃣ Actualizar estado local de sesiones
+      const savedAsstData = await saveAsstResp.json();
+
+      // ✅ CRÍTICO: Actualizamos el mensaje del asistente con su _id
+      if (savedAsstData?.data?._id) {
+          setMessages((prev) => {
+              const newMsgs = [...prev];
+              // El último mensaje es el del asistente que acabamos de agregar
+              const lastIndex = newMsgs.length - 1;
+              if (lastIndex >= 0 && newMsgs[lastIndex].role === 'assistant') {
+                  newMsgs[lastIndex] = { 
+                      ...newMsgs[lastIndex], 
+                      _id: savedAsstData.data._id 
+                  };
+              }
+              return newMsgs;
+          });
+      }
+
+      // ---------------------------------------------------------
+      // Actualizar sesiones (Sidebar)
+      // ---------------------------------------------------------
       if (isNewSession) {
+        // Al crear sesión nueva, aseguramos que los mensajes tengan sus IDs si es posible
+        // (Aunque para el sidebar solo importa el session_id y el preview)
         const newSession: ChatSession = {
           session_id: sessionIdToUse,
           updated_at: new Date().toISOString(),
-          messages: [userMessage, assistantMessage],
+          messages: [
+              { ...userMessage, _id: savedUserData?.data?._id }, 
+              { ...assistantMessage, _id: savedAsstData?.data?._id }
+          ],
           user_id: userEmail,
         };
         setSessions((prev) => [newSession, ...prev]);
@@ -222,11 +288,14 @@ const Chat: React.FC = () => {
             updatedSession.messages.push(userMessage, assistantMessage);
             updatedSession.updated_at = new Date().toISOString();
           }
+          // Reordenar para que la actual suba al inicio
           const otherSessions = prev.filter((s) => s.session_id !== sessionIdToUse);
-          return [updatedSession, ...otherSessions].filter(Boolean) as ChatSession[];
+          return updatedSession ? [updatedSession, ...otherSessions] : prev;
         });
       }
+
     } catch (e) {
+      console.error(e);
       const errorMsg: ChatMsg = {
         role: "assistant",
         content: "⚠️ No se pudo conectar con el servidor.",
@@ -269,40 +338,117 @@ const Chat: React.FC = () => {
     }
   };
 
-  return (
+  const { 
+    open: isDislikeOpen,
+    onOpen: onDislikeOpen, 
+    onClose: onDislikeClose 
+  } = useDisclosure();
+  
+  // Guardamos el índice o ID del mensaje que se está evaluando
+  const [targetDislikeIndex, setTargetDislikeIndex] = useState<number | null>(null);
+
+  // --- Lógica Principal de Feedback ---
+  const handleFeedback = (index: number, type: "like" | "dislike") => {
+    const msg = messages[index];
+    if (!msg._id) return; // Validación de seguridad
+
+    if (type === "like") {
+      // SI ES LIKE: Enviamos directo (comportamiento rápido)
+      updateFeedbackState(index, "like");
+      sendFeedbackAPI(msg._id, "like");
+    } else {
+      // SI ES DISLIKE: Abrimos el modal y esperamos confirmación
+      setTargetDislikeIndex(index);
+      onDislikeOpen();
+    }
+  };
+
+  // --- Función auxiliar para llamar a la API ---
+  const sendFeedbackAPI = async (
+    msgId: string, 
+    rating: "like" | "dislike", 
+    details?: { reason: string; comment: string }
+  ) => {
+    try {
+      await fetch(`${API_URL}/api/messages/${msgId}/feedback`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ 
+          rating,
+          ...details // Esparce reason y comment si existen
+        }),
+      });
+    } catch (error) {
+      console.error("Error enviando feedback:", error);
+    }
+  };
+
+  // --- Función auxiliar para actualizar UI (Optimistic) ---
+  const updateFeedbackState = (index: number, type: "like" | "dislike") => {
+    setMessages((prev) => {
+      const newMsgs = [...prev];
+      newMsgs[index] = { ...newMsgs[index], feedback: type };
+      return newMsgs;
+    });
+  };
+
+  // --- Handler cuando el usuario confirma el Dislike en el Modal ---
+  const handleSubmitDislike = (reason: string, comment: string) => {
+    if (targetDislikeIndex === null) return;
+
+    const msg = messages[targetDislikeIndex];
+    
+    // 1. Actualizamos UI visualmente a "Dislike"
+    updateFeedbackState(targetDislikeIndex, "dislike");
+
+    // 2. Enviamos a la API con los detalles
+    if (msg._id) {
+      sendFeedbackAPI(msg._id, "dislike", { reason, comment });
+    }
+
+    // 3. Cerramos modal y limpiamos selección
+    onDislikeClose();
+    setTargetDislikeIndex(null);
+  };
+
+  // --- 🔹 NUEVA FUNCIÓN: Reintentar Respuesta
+  const handleRetry = async (index: number) => {
+    // Lógica para reintentar:
+    // 1. Obtener el último mensaje del usuario (el prompt anterior al error o respuesta mala)
+    // 2. Volver a llamar a handleSend o una lógica similar recortando el array de mensajes
+    
+    // Ejemplo simplificado:
+    const assistantMsg = messages[index];
+    if (assistantMsg.role !== 'assistant') return;
+
+    // Borramos el mensaje del asistente actual para "reintentar"
+    const newHistory = messages.slice(0, index);
+    setMessages(newHistory);
+    
+    // Disparamos la lógica de reenvío (aquí necesitarías refactorizar handleSend 
+    // para aceptar un input explícito o volver a tomar el último userMsg)
+    const lastUserMsg = newHistory[newHistory.length - 1];
+    if (lastUserMsg && lastUserMsg.role === 'user') {
+       // Set input y trigger manual o llamar a una función sendMessage(content)
+       setInput(lastUserMsg.content);
+       // Nota: Esto pone el texto en el input, el usuario debe dar Enter de nuevo.
+       // Para hacerlo automático, separa la lógica de `handleSend` del evento de UI.
+    }
+  };
+
+return (
     <Flex direction="row" h="100vh" position="relative" bg="white">
-      {/* Botón flotante para ABRIR (solo en móvil y si está cerrado) */}
       {isMobile && !isSidebarOpen && (
-        <Button
-          onClick={() => setIsSidebarOpen(true)}
-          position="absolute"
-          top={4}
-          left={4}
-          zIndex={1050} // Encima del contenido, debajo del sidebar (1000)
-          variant="outline"
-          bg="white"
-          boxShadow="md"
-          borderRadius="full"
-          p={0}
-          w="44px"
-          h="44px"
-        >
+        <Button onClick={() => setIsSidebarOpen(true)} position="absolute" top={4} left={4} zIndex={1050} variant="outline" bg="white" boxShadow="md" borderRadius="full" p={0} w="44px" h="44px">
           <FiMenu size={22} />
         </Button>
       )}
 
-      {/* Overlay (fondo oscuro) para CERRAR (solo en móvil y si está abierto) */}
       {isMobile && isSidebarOpen && (
-        <Box
-          position="absolute"
-          top={0}
-          left={0}
-          right={0}
-          bottom={0}
-          bg="blackAlpha.500" // Fondo oscuro semitransparente
-          zIndex={900} // Debajo del sidebar (1000), encima del contenido
-          onClick={() => setIsSidebarOpen(false)} // Cierra al hacer clic
-        />
+        <Box position="absolute" top={0} left={0} right={0} bottom={0} bg="blackAlpha.500" zIndex={900} onClick={() => setIsSidebarOpen(false)} />
       )}
 
       <Sidebar
@@ -312,31 +458,33 @@ const Chat: React.FC = () => {
         currentSessionId={currentSessionId}
         onNewChat={handleNewChat}
         onSelectSession={handleSelectSession}
-        isMobile={isMobile} // Pasamos la prop 'isMobile'
+        isMobile={isMobile}
       />
 
       <Flex direction="column" flex="1" bg="white" w="100%" h="100%">
         <Toaster />
         <Header />
 
-        {/* Contenedor principal de chat ajustado */}
+        {/* 2. Contenedor del Chat */}
         <VStack
-          w={{ base: "100%", md: "70%" }} // Ancho responsivo
-          mx="auto" // Centrado en desktop
+          w={{ base: "100%", md: "70%" }}
+          mx="auto"
           h="100%"
-          flex="1" // Asegura que llene el espacio
+          flex="1"
           align="stretch"
-          spacing={0} // Sin espacio entre MessageList y MessageInput
-          overflow="hidden" // El overflow se maneja dentro de MessageList
+          spacing={0}
+          overflow="hidden"
         >
-          {/* MessageList ahora es flexible y maneja su propio scroll */}
           <MessageList
             messages={messages}
             isLoading={isLoading}
             messagesEndRef={messagesEndRef}
+            onFeedback={handleFeedback}
+            onRetry={handleRetry}
           />
 
-          {/* MessageInput se renderiza abajo. Ya tiene position:sticky */}
+          {/* ❌ ELIMINADO DE AQUÍ: El modal estorbaba el flujo flex */}
+
           <MessageInput
             input={input}
             setInput={setInput}
@@ -347,6 +495,16 @@ const Chat: React.FC = () => {
           />
         </VStack>
       </Flex>
+
+      <FeedbackModal
+        isOpen={isDislikeOpen}
+        onClose={() => {
+          onDislikeClose();
+          setTargetDislikeIndex(null);
+        }}
+        onSubmit={handleSubmitDislike}
+      />
+      
     </Flex>
   );
 };

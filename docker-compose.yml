@@ -90,11 +90,14 @@ services:
     container_name: ${GROUP}_${PROJECT}_db_1
     env_file:
       - ./databases/historial/.env
+    environment:
+      ADMIN_USERNAME: ${ADMIN_USERNAME}
+      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH}
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./databases/historial/postgres-init/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./databases/historial/postgres-init/:/docker-entrypoint-initdb.d/
     restart: always
     networks:
       - red_taller_software
@@ -123,6 +126,7 @@ services:
       - "8002:8001"
     volumes:
       - ./databases/redis_data:/data
+    # Este comando es importante para la persistencia, lo mantuve de la version nube
     command: redis-stack-server --dir /data --appendonly yes
     restart: unless-stopped
     networks:
@@ -233,7 +237,6 @@ volumes:
   ollama_models:
   redis_data:
     external: true
-
 
 networks:
   red_taller_software:
