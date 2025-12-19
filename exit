@@ -1,0 +1,78 @@
+[33m253f626[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mdevelopment[m[33m, [m[1;31morigin/development[m[33m)[m HEAD@{0}: pull origin development: Fast-forward
+[33m402891a[m HEAD@{1}: commit: Se indica la fuente de la informacion extraida
+[33mcbd3c37[m HEAD@{2}: pull origin development: Fast-forward
+[33m13f3785[m HEAD@{3}: reset: moving to HEAD
+[33m13f3785[m HEAD@{4}: commit: feature:Proceso de autenticación
+[33m261a200[m HEAD@{5}: pull origin development: Fast-forward
+[33mfdb55dc[m HEAD@{6}: commit: feature: modificacion del estado de usuario, eliminar usuarios, crear locales, editar locales
+[33m753055f[m HEAD@{7}: pull origin development: Fast-forward
+[33m554c538[m HEAD@{8}: pull origin development: Fast-forward
+[33m25c1701[m[33m ([m[1;31morigin/respaldo[m[33m)[m HEAD@{9}: checkout: moving from feature/obtener_metricas to development
+[33m347a971[m[33m ([m[1;31morigin/feature/obtener_metricas[m[33m, [m[1;32mfeature/obtener_metricas[m[33m)[m HEAD@{10}: commit: clasificacion de consulta
+[33m4b70e9f[m HEAD@{11}: checkout: moving from feature/category_selector to feature/obtener_metricas
+[33mc89a1e6[m[33m ([m[1;31morigin/feature/category_selector[m[33m, [m[1;32mfeature/category_selector[m[33m)[m HEAD@{12}: commit: arreglo de diseño en el sidebar
+[33mb8992d4[m HEAD@{13}: commit: feature: seleccion de categoria
+[33m4b70e9f[m HEAD@{14}: checkout: moving from feature/obtener_metricas to feature/category_selector
+[33m4b70e9f[m HEAD@{15}: commit: Restore CategorySelector
+[33m49b3a7b[m HEAD@{16}: pull origin development: Fast-forward
+[33m5237235[m[33m ([m[1;31morigin/feature/modificar_colaboradores[m[33m, [m[1;32mfeature/modificar_colaboradores[m[33m)[m HEAD@{17}: checkout: moving from feature/modificar_colaboradores to feature/obtener_metricas
+[33m5237235[m[33m ([m[1;31morigin/feature/modificar_colaboradores[m[33m, [m[1;32mfeature/modificar_colaboradores[m[33m)[m HEAD@{18}: commit (merge): Resuelve conflictos con development
+[33mdba3ae0[m HEAD@{19}: commit: feature: EL administrador puede cambiar los roles de los usuarios
+[33m25c1701[m[33m ([m[1;31morigin/respaldo[m[33m)[m HEAD@{20}: checkout: moving from development to feature/modificar_colaboradores
+[33m25c1701[m[33m ([m[1;31morigin/respaldo[m[33m)[m HEAD@{21}: commit: feat(admin): se añade la funcionalidad para cambiar el rol del usuario a colaborador y viceversa
+[33m9cb04d6[m HEAD@{22}: pull origin development: Fast-forward
+[33ma8b7ead[m HEAD@{23}: pull origin development: Fast-forward
+[33me92f0b7[m HEAD@{24}: pull origin development: Fast-forward
+[33md9279c7[m HEAD@{25}: pull origin development: Merge made by the 'ort' strategy.
+[33m451fcf0[m HEAD@{26}: commit: v1.53 Arreglos al sistema RAG y Categorias
+[33ma4dd752[m HEAD@{27}: commit (merge): Merge branch 'development' of github.com:Valdiv-IA-UACH/Valdiv-IA into development
+[33m44f020c[m HEAD@{28}: commit: Arreglos del sistema RAG y categorias
+[33m37ca013[m HEAD@{29}: commit: v1.52 Se realizan arreglos en routes y el servicio de contexto
+[33m5275124[m HEAD@{30}: pull origin development: Fast-forward
+[33ma978749[m HEAD@{31}: commit (merge): Merge branch 'development' of github.com:Valdiv-IA-UACH/Valdiv-IA into development
+[33m31e474b[m HEAD@{32}: reset: moving to HEAD
+[33m31e474b[m HEAD@{33}: commit: v1.5 features:Se añade busqueda por categoria
+[33mdaa4d8d[m HEAD@{34}: checkout: moving from feature/category to development
+[33maa58b66[m[33m ([m[1;31morigin/feature/category[m[33m, [m[1;32mrescue-post-reset[m[33m, [m[1;32mfeature/category[m[33m)[m HEAD@{35}: reset: moving to aa58b66124b8f889e4996dc2a1b60cc16eb7af89
+[33maa58b66[m[33m ([m[1;31morigin/feature/category[m[33m, [m[1;32mrescue-post-reset[m[33m, [m[1;32mfeature/category[m[33m)[m HEAD@{36}: checkout: moving from feature/category to feature/category
+[33maa58b66[m[33m ([m[1;31morigin/feature/category[m[33m, [m[1;32mrescue-post-reset[m[33m, [m[1;32mfeature/category[m[33m)[m HEAD@{37}: checkout: moving from development to feature/category
+[33mdaa4d8d[m HEAD@{38}: checkout: moving from feature/voice_wsp to development
+[33m3401652[m[33m ([m[1;31morigin/feature/voice_wsp[m[33m, [m[1;32mfeature/voice_wsp[m[33m)[m HEAD@{39}: reset: moving to HEAD
+[33m3401652[m[33m ([m[1;31morigin/feature/voice_wsp[m[33m, [m[1;32mfeature/voice_wsp[m[33m)[m HEAD@{40}: checkout: moving from feature/voice to feature/voice_wsp
+[33me697f60[m[33m ([m[1;31morigin/feature/voice[m[33m, [m[1;32mfeature/voice[m[33m)[m HEAD@{41}: checkout: moving from development to feature/voice
+[33mdaa4d8d[m HEAD@{42}: commit: Se añade feature de categorias
+[33maa58b66[m[33m ([m[1;31morigin/feature/category[m[33m, [m[1;32mrescue-post-reset[m[33m, [m[1;32mfeature/category[m[33m)[m HEAD@{43}: merge feature/category: Fast-forward
+[33m86852cd[m HEAD@{44}: pull origin development: Fast-forward
+[33m4bf3e19[m[33m ([m[1;32mfeature/login[m[33m, [m[1;32mcheckout[m[33m)[m HEAD@{45}: checkout: moving from feature/category to development
+[33maa58b66[m[33m ([m[1;31morigin/feature/category[m[33m, [m[1;32mrescue-post-reset[m[33m, [m[1;32mfeature/category[m[33m)[m HEAD@{46}: reset: moving to HEAD
+[33maa58b66[m[33m ([m[1;31morigin/feature/category[m[33m, [m[1;32mrescue-post-reset[m[33m, [m[1;32mfeature/category[m[33m)[m HEAD@{47}: commit: Se añade categoria para afinar la busqueda
+[33m847dcef[m[33m ([m[1;32mkintsugi[m[33m)[m HEAD@{48}: checkout: moving from kintsugi to feature/category
+[33m847dcef[m[33m ([m[1;32mkintsugi[m[33m)[m HEAD@{49}: pull origin development: Merge made by the 'ort' strategy.
+[33m3372f4e[m HEAD@{50}: commit (merge): Merge branch 'kintsugi' of github.com:Valdiv-IA-UACH/Valdiv-IA into kintsugi
+[33mf1ff354[m HEAD@{51}: commit: WIP: cambios locales en routes.js
+[33m305951b[m HEAD@{52}: pull origin feature/voice: Merge made by the 'ort' strategy.
+[33m9aea46f[m HEAD@{53}: checkout: moving from feature/voice to kintsugi
+[33me697f60[m[33m ([m[1;31morigin/feature/voice[m[33m, [m[1;32mfeature/voice[m[33m)[m HEAD@{54}: commit: Se añade accesibilidad por voz
+[33m4bf3e19[m[33m ([m[1;32mfeature/login[m[33m, [m[1;32mcheckout[m[33m)[m HEAD@{55}: checkout: moving from feature/login to feature/voice
+[33m4bf3e19[m[33m ([m[1;32mfeature/login[m[33m, [m[1;32mcheckout[m[33m)[m HEAD@{56}: checkout: moving from development to feature/login
+[33m4bf3e19[m[33m ([m[1;32mfeature/login[m[33m, [m[1;32mcheckout[m[33m)[m HEAD@{57}: pull: Fast-forward
+[33m0f92ba9[m HEAD@{58}: pull: Fast-forward
+[33ma2e169d[m HEAD@{59}: commit: se arreglan los diagramas de secuencia y paquetes
+[33m95a9666[m HEAD@{60}: commit: se arreglo el diagrama de componentes de HU-F033
+[33m4c97b7a[m HEAD@{61}: commit: Se añade documentacion de HU-F033
+[33m8bd27f2[m HEAD@{62}: pull origin development: Fast-forward
+[33m85bab01[m HEAD@{63}: commit (merge): refactoriza el backend e implementa la API para el frontend
+[33m2f96504[m HEAD@{64}: commit: Feat: implementacion e integracion del sistema rag
+[33m4e41f6d[m HEAD@{65}: checkout: moving from main to development
+[33m7aa1abb[m[33m ([m[1;32mmain[m[33m)[m HEAD@{66}: rebase (abort): returning to refs/heads/main
+[33m4e41f6d[m HEAD@{67}: reset: moving to origin/main
+[33m412eb8c[m HEAD@{68}: pull --rebase origin main (start): checkout 412eb8cd0fc68635dcb6539a742d035276911eba
+[33m7aa1abb[m[33m ([m[1;32mmain[m[33m)[m HEAD@{69}: commit (merge): Merge branch 'backend-development'
+[33mdf9431a[m HEAD@{70}: reset: moving to origin/main
+[33m3064595[m HEAD@{71}: pull origin main: Fast-forward
+[33mdd4ec28[m HEAD@{72}: checkout: moving from backend-development to main
+[33ma0babe0[m[33m ([m[1;32mbackend-development[m[33m)[m HEAD@{73}: commit: feat(chat): mejorar manejo de errores y UX
+[33mfcc97a3[m HEAD@{74}: commit: refactoriza el backend e implementa la API para el frontend
+[33mdd4ec28[m HEAD@{75}: checkout: moving from main to backend-development
+[33mdd4ec28[m HEAD@{76}: pull --rebase origin main (finish): returning to refs/heads/main
+[33md5f77e6[m HEAD@{77}: clone: from github.com:Valdiv-IA-UACH/Valdiv-IA.git

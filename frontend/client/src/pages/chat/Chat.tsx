@@ -22,6 +22,8 @@ type ChatMsg = {
   fuentes?: string[];
   _id?: string;          // Nuevo campo opcional
   feedback?: "like" | "dislike"; // Nuevo campo opcional
+  audioUrl?: string;
+  durationSec?: number;
 };
 
 // Definimos un tipo simple para la sesión
@@ -53,7 +55,7 @@ const Chat: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [isColaborador, setIsColaborador] = useState<boolean | null>(null);
-
+  const [isTranscribing, setIsTranscribing] = useState(false);
 
   // Estado del Sidebar (inicia abierto en desktop)
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
@@ -140,16 +142,19 @@ const Chat: React.FC = () => {
 
     // --- 🔹 Enviar mensaje
 
-const handleSend = async () => {
+const handleSend = async (prompt?: string) => {
+    if (isTranscribing) return;
     if (!userEmail) {
       alert("Error: no se ha identificado el usuario.");
       return;
     }
 
-    const text = input.trim();
+    const text = (prompt ?? input).trim();
     if (!text || isSending) return;
 
-    setInput("");
+    // si viene desde teclado/textarea, limpiamos input
+    if (prompt === undefined) setInput("");
+
     setIsSending(true);
     setIsLoading(true);
 
@@ -309,9 +314,153 @@ const handleSend = async () => {
     }
   };
 
+  const handleVoiceResult = async (r: { text: string; audioUrl?: string; durationSec?: number }) => {
+  if (!userEmail || !token) return;
+  if (isSending) return;
+
+  const sessionIdToUse = currentSessionId || `${userEmail}-${Date.now()}`;
+  const isNewSession = currentSessionId === null;
+
+  // 1) UI: mostramos el mensaje de usuario con audio
+  const userMsg: ChatMsg = {
+    role: "user",
+    content: (r.text || "(audio)").trim(),
+    audioUrl: r.audioUrl,
+    durationSec: r.durationSec,
+  };
+
+  setMessages((prev) => [...prev, userMsg]);
+  setIsSending(true);
+  setIsLoading(true);
+
+  try {
+    // 2) Guardar mensaje usuario en DB (incluye audio si tu backend lo soporta)
+    const saveUserResp = await fetch(`${API_URL}/api/chats`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({
+        session_id: sessionIdToUse,
+        role: "user",
+        content: userMsg.content,
+        audioUrl: userMsg.audioUrl,
+        durationSec: userMsg.durationSec,
+      }),
+    });
+
+    const savedUserData = await saveUserResp.json();
+
+    // 3) pegar _id al último user msg
+    if (savedUserData?.data?._id) {
+      setMessages((prev) => {
+        const newMsgs = [...prev];
+        const lastUserMsgIndex = newMsgs.map(m => m.role).lastIndexOf("user");
+        if (lastUserMsgIndex !== -1) {
+          newMsgs[lastUserMsgIndex] = { ...newMsgs[lastUserMsgIndex], _id: savedUserData.data._id };
+        }
+        return newMsgs;
+      });
+    }
+
+    // 4) pedir respuesta al LLM con contexto
+    // OJO: usa una versión segura del historial (evita el estado "messages" stale)
+    const historyForContext = (prev: ChatMsg[]) => [...prev].slice(-MAX_CONTEXT_MESSAGES);
+
+    // Leemos el estado más reciente con callback:
+    let contextMessages: ChatMsg[] = [];
+    setMessages((prev) => {
+      contextMessages = historyForContext(prev);
+      return prev;
+    });
+
+    const res = await fetch(`${API_URL}/api/chat`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({
+        message: userMsg.content,
+        history: contextMessages,
+      }),
+    });
+
+    const payloadText = await res.text();
+    const data = payloadText ? JSON.parse(payloadText) : null;
+
+    if (!res.ok || data?.status === "error") {
+      navigate("/login");
+      return;
+    }
+
+    const assistantMessage: ChatMsg = {
+      role: "assistant",
+      content: data?.reply || "(sin respuesta)",
+      fuentes: data?.sources || [],
+    };
+
+    setMessages((prev) => [...prev, assistantMessage]);
+
+    // 5) guardar asistente
+    const saveAsstResp = await fetch(`${API_URL}/api/chats`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({
+        session_id: sessionIdToUse,
+        role: "assistant",
+        content: assistantMessage.content,
+      }),
+    });
+
+    const savedAsstData = await saveAsstResp.json();
+
+    if (savedAsstData?.data?._id) {
+      setMessages((prev) => {
+        const newMsgs = [...prev];
+        const lastIndex = newMsgs.length - 1;
+        if (lastIndex >= 0 && newMsgs[lastIndex].role === "assistant") {
+          newMsgs[lastIndex] = { ...newMsgs[lastIndex], _id: savedAsstData.data._id };
+        }
+        return newMsgs;
+      });
+    }
+
+    // 6) sesiones sidebar
+    if (isNewSession) {
+      const newSession: ChatSession = {
+        session_id: sessionIdToUse,
+        updated_at: new Date().toISOString(),
+        messages: [
+          { ...userMsg, _id: savedUserData?.data?._id },
+          { ...assistantMessage, _id: savedAsstData?.data?._id },
+        ],
+        user_id: userEmail,
+      };
+      setSessions((prev) => [newSession, ...prev]);
+      setCurrentSessionId(sessionIdToUse);
+    } else {
+      setSessions((prev) => {
+        const updatedSession = prev.find((s) => s.session_id === sessionIdToUse);
+        if (updatedSession) {
+          updatedSession.messages.push(userMsg, assistantMessage);
+          updatedSession.updated_at = new Date().toISOString();
+        }
+        const others = prev.filter((s) => s.session_id !== sessionIdToUse);
+        return updatedSession ? [updatedSession, ...others] : prev;
+      });
+    }
+  } catch (e) {
+    console.error(e);
+    setMessages((p) => [...p, { role: "assistant", content: "⚠️ No se pudo conectar con el servidor." }]);
+  } finally {
+    setIsSending(false);
+    setIsLoading(false);
+  }
+};
+
+
+
+
 
   // --- 🔹 Enviar con Enter
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (isTranscribing) return;
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       if (!isSending) handleSend();
@@ -592,6 +741,10 @@ return (
             handleKeyDown={handleKeyDown}
             isSending={isSending}
             maxChars={MAX_CHARS}
+            onVoiceResult={handleVoiceResult}
+            isTranscribing={isTranscribing}
+            onTranscribeStart={() => setIsTranscribing(true)}
+            onTranscribeEnd={() => setIsTranscribing(false)}
           />
         </VStack>
       </Flex>

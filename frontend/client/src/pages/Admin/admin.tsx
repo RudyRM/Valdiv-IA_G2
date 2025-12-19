@@ -93,6 +93,7 @@ const Admin = () => {
             sx={{
                 "::placeholder": { color: "gray.500", opacity: 1 },
             }}
+            autoComplete="new-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleLogin()}

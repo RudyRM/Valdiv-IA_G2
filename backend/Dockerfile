@@ -1,20 +1,18 @@
-# 1. Usa una imagen base ligera
-FROM node:20-alpine AS build
+FROM node:20-bookworm
 
-# 2. Crea el directorio de trabajo
+RUN apt-get update \
+  && apt-get install -y ffmpeg python3 python3-venv python3-pip \
+  && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
-
-# 3. Copia solo los archivos necesarios para instalar dependencias
 COPY package*.json ./
-
-# 4. Instala dependencias de producción
 RUN npm ci --omit=dev
-
-# 5. Copia el resto del proyecto
 COPY . .
 
-# 6. Exponer el puerto (ajusta si es necesario)
-EXPOSE 4005
+RUN python3 -m venv /opt/venv \
+  && /opt/venv/bin/pip install --no-cache-dir faster-whisper
 
-# 7. Comando para iniciar la aplicación
+ENV PATH="/opt/venv/bin:$PATH"
+
+EXPOSE 4005
 CMD ["npm", "run", "start"]
