@@ -7,7 +7,7 @@ import {
   DialogTitle,
   DialogBody,
   DialogFooter,
-  Portal, // ✅ CAMBIO: Usamos Portal genérico para evitar errores de exportación
+  Portal,
   Button,
   VStack,
   Text,
@@ -80,7 +80,7 @@ const GeneralFeedbackModal: React.FC<GeneralFeedbackModalProps> = ({
                 onChange={(e) => setComment(e.target.value)}
                 minH="120px"
                 borderRadius="md"
-                focusBorderColor="green.400"
+                borderColor="green.400"
                 resize="none"
               />
             </VStack>

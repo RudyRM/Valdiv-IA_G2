@@ -1,154 +1,170 @@
-# 🧠 Proyecto: Valdiv-IA
+# 🧠 Valdiv-IA — DevOps README
 
-**Descripción:**  
-Valdiv-IA es un chatbot diseñado para la ciudad de **Valdivia, Chile**, que permite encontrar lugares, servicios y puntos de interés mediante lenguaje natural.  
-El sistema está compuesto por un **frontend (cliente web)** y un **backend (API REST)**, integrados para ofrecer una experiencia fluida y responsiva.  
+## 1. Visión general
 
----
+**Valdiv-IA** es una plataforma de inteligencia artificial conversacional orientada a la ciudad de **Valdivia, Chile**, desplegada como un **sistema distribuido basado en Docker Compose**.
 
-## ⚙️ Requisitos previos
+El proyecto integra frontend web, backend API, servicios de contexto (RAG), detección semántica, persistencia de datos, cache vectorial, ejecución de LLMs locales y un bot de WhatsApp como canal conversacional.
 
-Antes de comenzar, asegúrate de tener instalados los siguientes componentes:
-
-| Herramienta | Versión recomendada | Comando para verificar | Descripción |
-|--------------|--------------------|-------------------------|--------------|
-| **Node.js** | >= 18.x (LTS) | `node -v` | Entorno de ejecución JavaScript requerido por backend y herramientas del frontend. |
-| **npm** | >= 9.x | `npm -v` | Gestor de paquetes de Node.js usado para instalar dependencias y ejecutar scripts. |
-| **Git** | >= 2.x | `git --version` | Sistema de control de versiones necesario para clonar y administrar el repositorio. |
-| **Docker** | Latest | `docker --version` | Permite crear contenedores aislados para ejecutar backend y frontend. |
-| **Docker Compose** | Latest | `docker compose version` | Orquestador de contenedores que facilita la ejecución simultánea del backend y frontend. |
-
+Arquitectura **modular, reproducible y orientada a microservicios**.
 
 ---
 
-## 🧩 Clonación del repositorio
+## 2. Arquitectura y servicios
+
+| Servicio | Tecnología | Puerto | Rol |
+|--------|------------|--------|-----|
+| Frontend | React + Vite | 3005 | Cliente web |
+| Backend | Node.js + Express | 4005 | API principal |
+| Context Server | FastAPI + LangChain | 8001 | RAG / embeddings |
+| CRUD Detector API | FastAPI | 8089 | Detección semántica |
+| Ingest User | FastAPI | 8010 | Indexación de datos |
+| MongoDB | Mongo 4.4 | 27017 | Datos no estructurados |
+| PostgreSQL | Postgres 15 | 5432 | Persistencia relacional |
+| Redis Stack | Redis + UI | 6379 / 8002 | Cache + vectores |
+| Ollama | LLM Runtime | 11434 | Modelos locales |
+| WhatsApp Bot | Node.js + wwebjs | — | Canal conversacional |
+
+---
+
+## 3. Requisitos del sistema
+
+| Herramienta | Versión mínima |
+|------------|----------------|
+| Docker Engine | Latest |
+| Docker Compose (v2) | Latest |
+| Git | ≥ 2.x |
+| CPU | x86_64 |
+| RAM | ≥ 16 GB |
+| Disco | ≥ 15 GB libres |
+
+> ⚠️ **Nota:** El uso de Ollama y modelos LLM locales requiere recursos reales. Con menos RAM el sistema puede arrancar, pero el rendimiento se degrada.
+
+---
+
+## 4. Clonación del repositorio
 
 ```bash
 git clone https://github.com/Valdiv-IA-UACH/Valdiv-IA
 cd Valdiv-IA
 ```
+## 5. Levantamiento del stack principal
+Antes de levantar cualquier contenedor, **es obligatorio configurar los archivos de entorno**.  
+Todos los archivos `.env.example` deben ser **renombrados a `.env`** y sus variables ajustadas según el entorno local.
 
----
+> ⚠️ **Crítico:** Es indispensable definir una clave válida de OpenAI en la variable `OPENAI_API_KEY`.  
+> Sin esta variable, los servicios de embeddings, RAG e ingestión **no funcionarán**.
 
-## 🖥️ Frontend (Cliente)
+### 5.0 Archivos a configurar
 
-El frontend está construido con **Vite + React + TypeScript**.
+Renombrar los siguientes archivos:
 
-### 1. Ingresar al directorio del cliente
 ```bash
-cd frontend/client
+./backend/node_modules/whatsapp-web.js/.env.example
+./backend/.env.example
+./databases/historial/.env.example
+./frontend/client/.env.example
+./whatsapp/.env.example
+./crud-detector/.env.example
+./ingest/.env.example
+./.env.example
 ```
 
-### 2. Configurar variables de entorno
-Renombra el archivo de ejemplo:
-```bash
-mv .env.example .env
-```
+Ejemplo general:
 
-### 3. Instalar dependencias
-```bash
-npm install
-```
-
-### 4. Iniciar el entorno de desarrollo
-```bash
-npm run dev
-```
-
-El servidor se levantará en:
-```
-http://localhost:5173/
-```
-
-Para exponerlo en red local:
-```bash
-npm run dev -- --host
-```
-
----
-
-## ⚙️ Backend (Servidor)
-
-El backend es un **API REST** desarrollado en **Node.js + Express**, con configuración de entorno mediante `.env`.
-
-### 1. Volver al directorio raíz
-```bash
-cd ../..
-```
-
-### 2. Entrar al backend
-```bash
-cd backend
-```
-
-### 3. Configurar variables de entorno
 ```bash
 mv .env.example .env
 ```
 
-> ⚠️ Edita el archivo `.env` si tienes un token para utilizar la api de chatgpt.
+En particular, verificar que exista y esté definida la variable:
 
-### 4. Instalar dependencias
-```bash
-npm install
-```
+OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
-### 5. Ejecutar el servidor
-```bash
-npm run start
-```
-
-El backend quedará disponible en:
-```
-http://localhost:4005
-```
-
----
-
-## 🐳 Ejecución con Docker
-
-Para levantar el entorno completo con contenedores:
-
-### 1. Desde la raíz del proyecto:
-```bash
-cd Valdiv-IA
-```
-
-### 2. Construir y ejecutar los servicios:
-```bash
-docker compose up -d
-```
-
-Esto iniciará:
-- **valdiv-ia-frontend** → puerto 3005  
-- **valdiv-ia-backend** → puerto 4005  
-- **valdiv-ia-redis** → puerto 6379  
-- **valdiv-ia-mongo** → puerto 27017  
-- **valdiv-ia-postgres** → puerto 5432  
-- **valdiv-ia-context-server-1** → puerto 8001
-
-### 3. Iniciar whatsapp:
+### 5.1 Build y ejecución inicial
 
 ```bash
-cd Valdiv-IA/whatsapp/
-docker compose up -d
+docker compose up -d --build
 ```
 
-Esto iniciará:
-- **valdiv-ia-whatsapp-bot**
+Este comando:
 
-Ahora deberá escanear el qr que aparecerá en su terminal con la aplicación de whatsapp para servir de chatbot con su número telefónico.
+- Construye todas las imágenes propias
+- Descarga imágenes oficiales
+- Crea volúmenes persistentes
+- Levanta todos los servicios core
 
-```bash
-docker logs valdiv-ia-whatsapp-bot
-```
-
-Verifica los contenedores en ejecución:
+### 5.2 Verificación de contenedores
 ```bash
 docker ps
 ```
+Salida esperada (resumen):
 
-Para detenerlos:
+| valdiv-ia-frontend | Up | 0.0.0.0:3005->3005 |
+| valdiv-ia-backend | Up | 0.0.0.0:4005->4005 |
+| valdiv-ia-context-server | Up | 0.0.0.0:8001->8001 |
+| valdiv-ia-ingest_user | Up | 0.0.0.0:8010->8010 |
+| valdiv-ia-crud-detector-api | Up | 0.0.0.0:8089->8089 |
+| mongo | Up | 27017 |
+| postgres | Up | 5432 |
+| redis-stack | Up | 6379 / 8002 |
+| ollama | Up | 11434 |
+
+## 6. Inicialización manual obligatoria (one-time setup)
+### 6.1 Ingesta de datos y embeddings
+
+Este paso es obligatorio para habilitar RAG y búsquedas semánticas.
+
+```bash
+docker compose --profile manual up -d ingest_redis
+docker exec -it grupo5_valdiv-ia_ingest /bin/bash
+```
+
+Dentro del contenedor:
+
+```bash
+python3 ingest.py
+```
+
+Salida esperada:
+
+HTTP/1.1 200 OK
+Index already exists, not overwriting.
+
+### 6.2 Descarga del modelo LLM (Ollama)
+```bash
+docker exec -it grupo5_valdiv-ia_crud_detector /bin/bash
+ollama pull llama3.2
+exit
+```
+
+## 8. Bot de WhatsApp
+### 8.1 Levantar el servicio
+```bash
+cd whatsapp
+docker compose up -d --build
+```
+
+### 8.2 Autenticación vía QR
+```bash
+docker logs grupo5_valdiv-ia_whatsapp
+```
+
+Se mostrará un QR en consola
+
+Escanear con la app móvil de WhatsApp
+
+Una vez autenticado, el bot queda operativo de forma continua.
+
+## 9. Apagado del sistema
+
+Desde cada stack:
+
 ```bash
 docker compose down -v
 ```
+
+Este comando:
+
+- Detiene todos los contenedores
+- Elimina volúmenes temporales
+- Mantiene las imágenes construidas
