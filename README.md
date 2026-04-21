@@ -1,5 +1,11 @@
 # 🧠 Valdiv-IA — DevOps README
 
+## Enlace casos de prueba
+https://docs.google.com/spreadsheets/d/1D3Y3qEG3Zp-vlR9Z4v54JaPeOcD_2dJPM9JAHCzC69I/edit?usp=sharing
+
+
+
+
 ## 1. Visión general
 
 **Valdiv-IA** es una plataforma de inteligencia artificial conversacional orientada a la ciudad de **Valdivia, Chile**, desplegada como un **sistema distribuido basado en Docker Compose**.
