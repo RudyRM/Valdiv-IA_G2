@@ -39,7 +39,7 @@ const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4005";
 const MAX_CHARS = parseInt(import.meta.env.VITE_MAX_CHARS || "5000");
 const WELCOME_MESSAGE: ChatMsg = {
   role: "assistant",
-  content: "¡Hola! 👋 Soy tu asistente, ¿en qué puedo ayudarte hoy?",
+  content: "¡Hola! 👋 Soy tu asistente, encantado de conocerte, ¿en qué puedo ayudarte hoy?",
 };
 
 const Chat: React.FC = () => {
